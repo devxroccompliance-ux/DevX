@@ -1,0 +1,32 @@
+name: Update BSE filings
+
+on:
+  schedule:
+    - cron: "30 3,7,11,15 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Fetch announcements from BSE
+        run: python fetch_filings.py
+
+      - name: Save filings.json if it changed
+        run: |
+          git config user.name "filings-bot"
+          git config user.email "filings-bot@users.noreply.github.com"
+          git add filings.json
+          git diff --cached --quiet || git commit -m "Update filings.json"
+          git push
