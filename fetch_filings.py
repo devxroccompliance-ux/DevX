@@ -39,6 +39,14 @@ def fetch_page(session, page, start, end):
         "subcategory": "-1",
     }
     r = session.get(URL, params=params, headers=HEADERS, timeout=30)
+    if r.status_code == 403:
+        # BSE often blocks plain scripts: retry pretending to be a real Chrome browser
+        try:
+            from curl_cffi import requests as cr
+            r = cr.get(URL, params=params, headers=HEADERS, timeout=30,
+                       impersonate="chrome124")
+        except ImportError:
+            pass
     r.raise_for_status()
     return r.json().get("Table") or []
 
