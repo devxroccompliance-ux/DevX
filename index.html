@@ -1634,7 +1634,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
         (function () {
           var af = D().autoFile && D().autoFile[r.id];
           return (af && af.f && sub && af.d === sub)
-            ? '<a class="pdflink" href="' + pdfUrl(af.f) + '" target="_blank" rel="noopener" title="Open the PDF uploaded on BSE">PDF</a>' : '';
+            ? '<a class="pdflink" href="' + pdfUrl(af.f, af.d) + '" target="_blank" rel="noopener" title="Open the PDF uploaded on BSE">PDF</a>' : '';
         })() +
         '</div>';
 
@@ -4064,7 +4064,11 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
 
   var AUTO_KEYS = ['twc', 'dp74', 'reg29', 'ifin', 'monitor', 'investor', 'news', 'outcome', 'transcript', 'call'];
 
-  function pdfUrl(file) { return 'https://www.bseindia.com/xml-data/corpfiling/AttachLive/' + encodeURIComponent(file); }
+  /* BSE keeps today's attachments in AttachLive and older ones in AttachHis */
+  function pdfUrl(file, iso) {
+    var dt = parseISO(iso), age = dt ? Math.round((TODAY - dt) / 86400000) : 999;
+    return 'https://www.bseindia.com/xml-data/corpfiling/' + (age <= 2 ? 'AttachLive' : 'AttachHis') + '/' + encodeURIComponent(file);
+  }
 
   function autoFill() {
     if (typeof fetch !== 'function') return;
