@@ -353,6 +353,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
 .syncbar__state.is-ok .syncbar__dot{background:#22a06b; box-shadow:0 0 0 3px rgba(34,160,107,.16)}
 .syncbar__state.is-busy .syncbar__dot{background:#d9a300; box-shadow:0 0 0 3px rgba(217,163,0,.16)}
 .syncbar__state.is-off .syncbar__dot{background:#c0392b; box-shadow:0 0 0 3px rgba(192,57,43,.16)}
+  .pdflink{margin-left:8px;font-size:12px;font-weight:600;color:#2563eb;text-decoration:underline;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1630,6 +1631,11 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
       var subCell = '<div class="sub__row">' +
         '<input type="text" inputmode="numeric" class="datein" maxlength="10" placeholder="dd/mm/yyyy" data-act="sub" data-id="' + r.id + '" value="' + (sub ? shortDate(parseISO(sub)) : '') + '" aria-label="Submission date, dd/mm/yyyy">' +
         '<span class="calwrap"><svg class="calico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input type="date" class="calnative" data-cal="sub" data-id="' + r.id + '" value="' + esc(sub) + '"></span>' +
+        (function () {
+          var af = D().autoFile && D().autoFile[r.id];
+          return (af && af.f && sub && af.d === sub)
+            ? '<a class="pdflink" href="' + pdfUrl(af.f) + '" target="_blank" rel="noopener" title="Open the PDF uploaded on BSE">PDF</a>' : '';
+        })() +
         '</div>';
 
       var stCell = statusPill(stt, due, sub, snoozeUntil(r.id));
@@ -4001,49 +4007,64 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
     d.classList.remove('is-bad');
   });
 
-  /* ---- Auto-fill submission dates from filings.json (written by GitHub Actions from BSE) ---- */
-  function autoMatch(filings, qEnd, qStart) {
+  /* ---- Auto-fill submission dates from filings.json (written from BSE) ---- */
+  function autoMatch(filings, qEnd) {
     var MON = { june: 6, september: 9, december: 12, march: 3 };
-    var rules = [
-      ['transcript', /transcript/],
-      ['outcome', /(audio|recording).*(call|meet)|(call|meet).*(audio|recording)/],
-      ['investor', /investor presentation|presentation/],
-      ['news', /newspaper|publication of (financial )?results/],
-      ['monitor', /monitoring agency/],
-      ['twc', /trading window/],
-      ['shp', /31\s*\(1\)\s*\(b\)|shareholding pattern/],
-      ['igov', /27\s*\(2\)|corporate governance/],
-      ['recon', /reconciliation of share capital|pas-?6/],
-      ['dp74', /74\s*\(5\)|depositories and participants/],
-      ['reg29', /(intimation|prior intimation|notice).*board meeting|board meeting.*(intimation|notice)|regulation 29/],
-      ['ifin', /integrated filing.*financ|financial results|outcome of board meeting|results for the/]
-    ];
-    var out = {};
-    var lo = {}, hi = {};
-    var day = 86400000;
-    var endMs = qEnd.getTime();
+    var MNUM = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+    var day = 86400000, endMs = qEnd.getTime(), out = {};
+    function classify(f) {
+      var head = (f.headline || '').toLowerCase();
+      var sub = (f.subcategory || '').toLowerCase();
+      var cat = (f.category || '').toLowerCase();
+      var all = head + ' ' + sub;
+      if (/earnings call transcript/.test(sub) || /transcript/.test(head)) return 'transcript';
+      if (/analyst \/ investor meet/.test(sub) && /audio|recording/.test(head)) return 'outcome';
+      if (/analyst \/ investor meet/.test(sub) && /schedule/.test(head) && /earnings (conference )?call/.test(head)) return 'call';
+      if (/investor presentation/.test(sub) || /investor presentation|earnings presentation/.test(head)) return 'investor';
+      if (/newspaper/.test(sub + ' ' + head) && /result|financial statement/.test(head)) return 'news';
+      if (/monitoring agency/.test(all)) return 'monitor';
+      if (/closure of trading window/.test(sub) || /trading window/.test(head)) return 'twc';
+      if (/74\s*\(5\)/.test(all)) return 'dp74';
+      if (/shareholding pattern|31\s*\(1\)\s*\(b\)/.test(all) && !/sast|takeover/.test(all)) return 'shp';
+      if (/27\s*\(2\)|integrated filing.*governance/.test(all)) return 'igov';
+      if (cat === 'result' || /financial results/.test(sub)) return 'ifin';
+      if (cat === 'board meeting' && sub === 'board meeting' && /financial|results/.test(head)) return 'reg29';
+      return null;
+    }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
     filings.forEach(function (f) {
       var t = Date.parse(f.date + 'T00:00:00Z');
       if (isNaN(t)) return;
-      var txt = ((f.headline || '') + ' ' + (f.subcategory || '')).toLowerCase();
-      var key = null;
-      for (var i = 0; i < rules.length; i++) { if (rules[i][1].test(txt)) { key = rules[i][0]; break; } }
+      var key = classify(f);
       if (!key) return;
-      if (key === 'ifin' && /intimation|prior/.test(txt)) key = 'reg29';
       var dd = (t - endMs) / day;
       var from = key === 'twc' ? -14 : 1, to = key === 'twc' ? 5 : 90;
       if (dd < from || dd > to) return;
       /* if the headline names a quarter-end month+year, it must be this quarter */
+      var txt = (f.headline || '').toLowerCase();
       var m, re = /(june|september|december|march)\s*\d{0,2}\s*,?\s*(\d{4})/g, named = false, ok = false;
       while ((m = re.exec(txt))) {
         named = true;
         if (MON[m[1]] === qEnd.getUTCMonth() + 1 && +m[2] === qEnd.getUTCFullYear()) ok = true;
       }
       if (named && !ok) return;
-      if (!out[key] || f.date < out[key]) out[key] = f.date;
+      if (out[key] && f.date >= out[key].date) return;
+      var rec = { date: f.date, file: f.file || '' };
+      if (key === 'reg29') {
+        m = /scheduled on\s+(\d{2})\/(\d{2})\/(\d{4})/.exec(txt);
+        if (m) rec.extra = m[3] + '-' + m[2] + '-' + m[1];
+      } else if (key === 'call') {
+        m = /held on\s+(?:[a-z]+,\s*)?([a-z]+)\s+(\d{1,2}),?\s*(\d{4})/.exec(txt);
+        if (m && MNUM[m[1]]) rec.extra = m[3] + '-' + pad(MNUM[m[1]]) + '-' + pad(+m[2]);
+      }
+      out[key] = rec;
     });
     return out;
   }
+
+  var AUTO_KEYS = ['twc', 'dp74', 'reg29', 'ifin', 'monitor', 'investor', 'news', 'outcome', 'transcript', 'call'];
+
+  function pdfUrl(file) { return 'https://www.bseindia.com/xml-data/corpfiling/AttachLive/' + encodeURIComponent(file); }
 
   function autoFill() {
     if (typeof fetch !== 'function') return;
@@ -4055,21 +4076,45 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
       if (!co || String(co.bse) !== String(j.scrip)) return;
       var d = D();
       if (!d.subs) d.subs = {};
+      if (!d.bm) d.bm = {};
+      if (!d.call) d.call = {};
       if (!d.autoSeen) d.autoSeen = {};
-      var added = 0;
+      if (!d.autoFile) d.autoFile = {};
+      var refill = /[?&]refill=1\b/.test(location.search);
+      if (refill) {
+        /* clear only what BSE can supply; shareholding, governance, reconciliation stay as typed */
+        FYS.forEach(function (fy) {
+          quartersFor(fy).forEach(function (q) {
+            AUTO_KEYS.forEach(function (k) { delete d.subs[keyOf(fy.id, q.id, k)]; });
+            delete d.bm[fy.id + '-' + q.id]; delete d.call[fy.id + '-' + q.id];
+          });
+        });
+        d.autoSeen = {}; d.autoFile = {};
+      }
+      var added = 0, changed = refill;
       FYS.forEach(function (fy) {
         quartersFor(fy).forEach(function (q) {
           var found = autoMatch(j.filings, q.end);
           Object.keys(found).forEach(function (k) {
-            var id = keyOf(fy.id, q.id, k), iso = found[k];
-            if (d.subs[id] || d.autoSeen[id] || isFuture(iso)) return;
-            d.subs[id] = iso;
-            d.autoSeen[id] = 1;
-            added++;
+            var rec = found[k], iso = rec.date, id = keyOf(fy.id, q.id, k);
+            if (isFuture(iso)) return;
+            if (d.subs[id] === iso) {
+              if (rec.file && !d.autoFile[id]) { d.autoFile[id] = { d: iso, f: rec.file }; changed = true; }
+            } else if (!d.subs[id] && !d.autoSeen[id]) {
+              d.subs[id] = iso; d.autoSeen[id] = 1; added++; changed = true;
+              if (rec.file) d.autoFile[id] = { d: iso, f: rec.file };
+            }
+            var qk = fy.id + '-' + q.id;
+            if (rec.extra && k === 'reg29' && !d.bm[qk] && !d.autoSeen['bm:' + qk]) { d.bm[qk] = rec.extra; d.autoSeen['bm:' + qk] = 1; changed = true; }
+            if (rec.extra && k === 'call' && !d.call[qk] && !d.autoSeen['call:' + qk]) { d.call[qk] = rec.extra; d.autoSeen['call:' + qk] = 1; changed = true; }
           });
         });
       });
-      if (added) { save(); render(); toast(added + ' submission date(s) filled from BSE'); }
+      if (refill && window.history && history.replaceState) {
+        try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+      }
+      if (changed) { save(); render(); }
+      if (added || refill) toast(added + ' submission date(s) filled from BSE');
     }).catch(function () { /* offline or opened as a local file: stay silent */ });
   }
 
