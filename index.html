@@ -4062,6 +4062,17 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
     return out;
   }
 
+  /* quarterly lists (shareholding pattern, integrated governance): pick the filing for this quarter-end month */
+  function autoQtr(list, qEnd) {
+    var names = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+    var label = names[qEnd.getUTCMonth()] + ' ' + qEnd.getUTCFullYear(), best = null;
+    (list || []).forEach(function (r) {
+      if (String(r.qtr || '').trim().toLowerCase() !== label || !r.date) return;
+      if (!best || r.date < best.date) best = { date: r.date, file: '' };
+    });
+    return best;
+  }
+
   var AUTO_KEYS = ['twc', 'dp74', 'reg29', 'ifin', 'monitor', 'investor', 'news', 'outcome', 'transcript', 'call'];
 
   /* BSE keeps today's attachments in AttachLive and older ones in AttachHis */
@@ -4070,7 +4081,28 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
     return 'https://www.bseindia.com/xml-data/corpfiling/' + (age <= 2 ? 'AttachLive' : 'AttachHis') + '/' + encodeURIComponent(file);
   }
 
+  /* ?clear=1 : empty every quarterly submission date (equity), without syncing */
+  function clearQuarterDates() {
+    var d = D();
+    var keys = AUTO_KEYS.concat(['recon', 'shp', 'igov']);
+    if (!d.subs) d.subs = {};
+    FYS.forEach(function (fy) {
+      quartersFor(fy).forEach(function (q) {
+        keys.forEach(function (k) { delete d.subs[keyOf(fy.id, q.id, k)]; });
+        if (d.bm) delete d.bm[fy.id + '-' + q.id];
+        if (d.call) delete d.call[fy.id + '-' + q.id];
+      });
+    });
+    d.autoSeen = {}; d.autoFile = {};
+    save(); render();
+    if (window.history && history.replaceState) {
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    }
+    toast('All quarterly dates cleared. Press F5 to fill them from BSE.');
+  }
+
   function autoFill() {
+    if (/[?&]clear=1\b/.test(location.search)) { clearQuarterDates(); return; }
     if (typeof fetch !== 'function') return;
     fetch('filings.json?_=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       return r.ok ? r.json() : null;
@@ -4086,10 +4118,13 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
       if (!d.autoFile) d.autoFile = {};
       var refill = /[?&]refill=1\b/.test(location.search);
       if (refill) {
-        /* clear only what BSE can supply; shareholding, governance, reconciliation stay as typed */
+        /* clear everything BSE can supply so it is refilled from BSE */
+        var clearKeys = AUTO_KEYS.concat(['recon']);
+        if (j.shp && j.shp.length) clearKeys.push('shp');
+        if (j.igov && j.igov.length) clearKeys.push('igov');
         FYS.forEach(function (fy) {
           quartersFor(fy).forEach(function (q) {
-            AUTO_KEYS.forEach(function (k) { delete d.subs[keyOf(fy.id, q.id, k)]; });
+            clearKeys.forEach(function (k) { delete d.subs[keyOf(fy.id, q.id, k)]; });
             delete d.bm[fy.id + '-' + q.id]; delete d.call[fy.id + '-' + q.id];
           });
         });
@@ -4099,6 +4134,10 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
       FYS.forEach(function (fy) {
         quartersFor(fy).forEach(function (q) {
           var found = autoMatch(j.filings, q.end);
+          var sh = autoQtr(j.shp, q.end), ig = autoQtr(j.igov, q.end);
+          if (sh) found.shp = sh;
+          if (ig) found.igov = ig;
+          if (found.dp74) found.recon = { date: found.dp74.date, file: found.dp74.file };   /* filed together with the Reg 74(5) certificate */
           Object.keys(found).forEach(function (k) {
             var rec = found[k], iso = rec.date, id = keyOf(fy.id, q.id, k);
             if (isFuture(iso)) return;
