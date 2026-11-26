@@ -24,7 +24,30 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
     "Referer": "https://www.bseindia.com/",
     "Origin": "https://www.bseindia.com",
+    "sec-fetch-site": "same-site",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
 }
+
+
+URLS = [
+    "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w",
+    "https://api.bseindia.com/BseIndiaAPI/api/AnnGetData/w",
+]
+CHUNK_DAYS = 30
+
+
+def get(session, url, params):
+    r = session.get(url, params=params, headers=HEADERS, timeout=30)
+    if r.status_code == 403:
+        # BSE often blocks plain scripts: retry pretending to be a real Chrome browser
+        try:
+            from curl_cffi import requests as cr
+            r = cr.get(url, params=params, headers=HEADERS, timeout=30,
+                       impersonate="chrome124")
+        except ImportError:
+            pass
+    return r
 
 
 def fetch_page(session, page, start, end):
@@ -38,17 +61,43 @@ def fetch_page(session, page, start, end):
         "strType": "C",
         "subcategory": "-1",
     }
-    r = session.get(URL, params=params, headers=HEADERS, timeout=30)
-    if r.status_code == 403:
-        # BSE often blocks plain scripts: retry pretending to be a real Chrome browser
-        try:
-            from curl_cffi import requests as cr
-            r = cr.get(URL, params=params, headers=HEADERS, timeout=30,
-                       impersonate="chrome124")
-        except ImportError:
-            pass
+    last = None
+    for url in URLS:
+        r = get(session, url, params)
+        if r.status_code == 200:
+            try:
+                j = r.json()
+            except ValueError:
+                last = "not JSON: " + r.text[:120]
+                continue
+            if isinstance(j, dict):
+                return j.get("Table") or []
+            # BSE sometimes answers with a bare text/JSON string when there is nothing more
+            last = "no table, BSE said: " + str(j)[:120]
+            continue
+        last = "HTTP %s from %s : %s" % (r.status_code, url.split("/")[-2], r.text[:120])
+    raise RuntimeError(last)
+
+
+QLISTS = {
+    "shp": "https://api.bseindia.com/BseIndiaAPI/api/SHPQNewFormat/w",
+    "igov": "https://api.bseindia.com/BseIndiaAPI/api/Integratedfiledata/w",
+}
+
+
+def fetch_quarter_list(session, name):
+    """Shareholding pattern / integrated governance filings: one row per quarter."""
+    r = get(session, QLISTS[name], {"scripcode": SCRIP})
     r.raise_for_status()
-    return r.json().get("Table") or []
+    out = []
+    for row in (r.json().get("Table") or []):
+        stamp = str(row.get("filing_date_time") or "")
+        if stamp:
+            out.append({"qtr": str(row.get("qtr") or "").strip(),
+                        "date": stamp[:10], "time": stamp[11:19],
+                        "status": str(row.get("status") or "")})
+    return out
+
 
 
 def main():
@@ -61,35 +110,60 @@ def main():
     except requests.RequestException:
         pass
 
-    rows, page = [], 1
-    try:
-        while page <= 40:
-            chunk = fetch_page(session, page, start, end)
-            if not chunk:
-                break
-            rows.extend(chunk)
-            if len(chunk) < 50:
-                break
-            page += 1
-            time.sleep(1)
-    except Exception as exc:  # blocked, timeout, bad JSON
-        print("BSE could not be read: %s" % exc, file=sys.stderr)
-        print("Existing filings.json (if any) was left untouched.", file=sys.stderr)
-        sys.exit(1)
+    rows, errors = [], []
+    hi = end
+    while hi >= start:
+        lo = max(start, hi - timedelta(days=CHUNK_DAYS - 1))
+        page = 1
+        try:
+            while page <= 40:
+                chunk = fetch_page(session, page, lo, hi)
+                if not chunk:
+                    break
+                rows.extend(chunk)
+                if len(chunk) < 50:
+                    break
+                page += 1
+                time.sleep(1)
+        except Exception as exc:  # blocked, timeout, bad request
+            if page > 1 and "no table" in str(exc):
+                pass          # ran past the last page of this period: fine
+            else:
+                errors.append("%s..%s page %d: %s" % (lo, hi, page, exc))
+        hi = lo - timedelta(days=1)
+        time.sleep(0.5)
 
+    if errors:
+        print("Some periods failed (first 3 shown):", file=sys.stderr)
+        for e in errors[:3]:
+            print("  " + e, file=sys.stderr)
     if not rows:
-        print("BSE returned no announcements. Nothing written.", file=sys.stderr)
+        print("BSE gave no announcements. Nothing written.", file=sys.stderr)
+        print("Existing filings.json (if any) was left untouched.", file=sys.stderr)
         sys.exit(1)
 
     # merge with what we already have, so old filings are never lost
     old = {}
+    old_lists = {}
     if os.path.exists(OUT):
         try:
             with open(OUT, encoding="utf-8") as f:
-                for item in json.load(f).get("filings", []):
-                    old[item["id"]] = item
+                prev = json.load(f)
+            for item in prev.get("filings", []):
+                old[item["id"]] = item
+            for name in QLISTS:
+                old_lists[name] = prev.get(name) or []
         except Exception:
             pass
+
+    lists = {}
+    for name in QLISTS:
+        try:
+            lists[name] = fetch_quarter_list(session, name) or old_lists.get(name, [])
+            print("Read %d %s rows" % (len(lists[name]), name))
+        except Exception as exc:
+            print("Could not read %s list: %s (old data kept)" % (name, exc), file=sys.stderr)
+            lists[name] = old_lists.get(name, [])
 
     for r in rows:
         stamp = str(r.get("NEWS_DT") or r.get("DissemDT") or r.get("DT_TM") or "")
@@ -108,7 +182,8 @@ def main():
     filings = sorted(old.values(), key=lambda x: (x["date"], x["time"]))
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"scrip": SCRIP, "updated": date.today().isoformat(),
-                   "filings": filings}, f, indent=1, ensure_ascii=False)
+                   "filings": filings, "shp": lists["shp"], "igov": lists["igov"]},
+                  f, indent=1, ensure_ascii=False)
     print("Saved %d filings for scrip %s" % (len(filings), SCRIP))
 
 
