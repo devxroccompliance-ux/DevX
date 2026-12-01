@@ -423,6 +423,13 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
     </div>
   </div>
 
+  <div class="syncbar" id="bseBar">
+    <div class="syncbar__in">
+      <span id="bseWho">BSE data: checking…</span>
+      <span class="syncbar__state" id="bseState"><i class="syncbar__dot"></i><span>…</span></span>
+    </div>
+  </div>
+
   <div class="views" id="views">
     <button type="button" class="view is-on" data-stream="equity">Equity Compliances</button>
     <button type="button" class="view" data-stream="debt">Debt Compliances</button>
@@ -4081,6 +4088,15 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
     return 'https://www.bseindia.com/xml-data/corpfiling/' + (age <= 2 ? 'AttachLive' : 'AttachHis') + '/' + encodeURIComponent(file);
   }
 
+  /* small status line: when did the BSE data file last refresh? */
+  function bseBar(cls, who, label) {
+    var w = document.getElementById('bseWho'), st = document.getElementById('bseState');
+    if (!w || !st) return;
+    w.innerHTML = who;
+    st.className = 'syncbar__state ' + cls;
+    st.lastChild.textContent = label;
+  }
+
   /* ?clear=1 : empty every quarterly submission date (equity), without syncing */
   function clearQuarterDates() {
     var d = D();
@@ -4107,7 +4123,12 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
     fetch('filings.json?_=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       return r.ok ? r.json() : null;
     }).then(function (j) {
-      if (!j || !j.filings) return;
+      if (!j || !j.filings) { bseBar('is-off', 'BSE data file not found', 'Not synced'); return; }
+      var stamp = j.updated_at || j.updated || '';
+      var ageDays = j.updated ? Math.floor((TODAY - parseISO(j.updated)) / 86400000) : 999;
+      var shown = j.updated_at ? j.updated_at.replace(/^(\d{4})-(\d{2})-(\d{2})/, '$3-$2-$1') : (j.updated ? j.updated.split('-').reverse().join('-') : '—');
+      if (ageDays <= 2) bseBar('is-ok', 'BSE data last refreshed: <b>' + esc(shown) + '</b>', 'Live');
+      else bseBar('is-off', 'BSE data last refreshed: <b>' + esc(shown) + '</b> · ' + ageDays + ' days ago, auto-sync is not running', 'Stale');
       var co = activeCompany();
       if (!co || String(co.bse) !== String(j.scrip)) return;
       var d = D();
@@ -4158,7 +4179,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
       }
       if (changed) { save(); render(); }
       if (added || refill) toast(added + ' submission date(s) filled from BSE');
-    }).catch(function () { /* offline or opened as a local file: stay silent */ });
+    }).catch(function () { bseBar('is-off', 'BSE data file could not be read', 'Offline'); });
   }
 
   if (!load()) { seed(); save(); }

@@ -8,7 +8,7 @@ import json
 import os
 import sys
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 import requests
 
@@ -182,6 +182,7 @@ def main():
     filings = sorted(old.values(), key=lambda x: (x["date"], x["time"]))
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"scrip": SCRIP, "updated": date.today().isoformat(),
+                   "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
                    "filings": filings, "shp": lists["shp"], "igov": lists["igov"]},
                   f, indent=1, ensure_ascii=False)
     print("Saved %d filings for scrip %s" % (len(filings), SCRIP))
