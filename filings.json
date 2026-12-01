@@ -1,6 +1,7 @@
 {
  "scrip": "544513",
- "updated": "2026-11-26",
+ "updated": "2026-12-01",
+ "updated_at": "2026-12-01 15:08",
  "filings": [
   {
    "id": "fc15d6a8-11a8-4d5b-8807-32cae8517c91",
@@ -1216,6 +1217,24 @@
    "category": "Company Update",
    "subcategory": "General",
    "file": "d910284f-f369-4438-96dc-dea0b8f77410.pdf"
+  },
+  {
+   "id": "5b1bd267-cb06-4d19-ae29-08a0b0529f8c",
+   "date": "2026-11-30",
+   "time": "19:08:54",
+   "headline": "Credit Rating for Proposed Issue of Non Convertible Debentures",
+   "category": "Company Update",
+   "subcategory": "Credit Rating",
+   "file": "4c1c5e78-85ae-442d-816c-b5e3ee02eb24.pdf"
+  },
+  {
+   "id": "c71af8cd-7a8c-407f-acab-56c2e35cf64a",
+   "date": "2026-11-30",
+   "time": "20:19:32",
+   "headline": "Schedule of Analyst Call held on December 04, 2026",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "7553e603-59be-41b8-a3a7-f9b1b7f10a07.pdf"
   }
  ],
  "shp": [
