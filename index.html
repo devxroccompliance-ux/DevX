@@ -4210,9 +4210,11 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
       if (j.debt && j.debt.length) {
         var insl = instruments();
         insl.forEach(function (ins) {
+          /* every debt ISIN has its own BSE scrip code: filings are told apart by scrip code (config.json maps ISIN -> scrip) */
+          var sc = ins.bse || (j.debt_map && j.debt_map[ins.isin]) || '';
           var mine = j.debt.filter(function (f) {
-            return ins.bse ? String(f.scrip) === String(ins.bse)
-              : (String((j.debt_scrips || [])[0] || f.scrip) === String(f.scrip) && insl.length === 1);
+            return sc ? String(f.scrip) === String(sc)
+              : (insl.length === 1 && String((j.debt_scrips || [])[0] || f.scrip) === String(f.scrip));
           });
           if (!mine.length) return;
           var firstM = ins.from > DEBT_FROM ? ins.from : DEBT_FROM;

@@ -17,7 +17,21 @@ DAYS_BACK = int(os.environ.get("DAYS_BACK", "500"))      # first run / new debt 
 QUICK_DAYS = int(os.environ.get("QUICK_DAYS", "40"))     # normal run (every 10 minutes): only the latest days
 HEARTBEAT_MIN = 14                                      # rewrite the file at least this often so the dashboard time keeps moving
 OUT = "filings.json"
-DEBT_SCRIPS = [x.strip() for x in os.environ.get("DEBT_SCRIPS", "978033").split(",") if x.strip()]   # listed debt scrip codes
+CONFIG = "config.json"   # {"debt": [{"isin": "INE...", "scrip": "978033"}, ...]}  one line per debt ISIN
+
+
+def load_debt_map():
+    """ISIN -> BSE scrip code, from config.json (each debt ISIN has its own scrip code on BSE)."""
+    try:
+        with open(CONFIG, encoding="utf-8") as f:
+            cfg = json.load(f)
+        return {str(x["isin"]).strip(): str(x["scrip"]).strip() for x in cfg.get("debt", []) if x.get("isin") and x.get("scrip")}
+    except Exception:
+        return {"INE0VOV07051": "978033"}
+
+
+DEBT_MAP = load_debt_map()
+DEBT_SCRIPS = sorted(set(DEBT_MAP.values()))
 
 URL = "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w"
 HEADERS = {
@@ -227,7 +241,7 @@ def main():
     print("Debt announcements: %d (scrips %s)" % (len(debt), ",".join(DEBT_SCRIPS)))
 
     filings = sorted(old.values(), key=lambda x: (x["date"], x["time"]))
-    payload = {"scrip": SCRIP, "filings": filings, "debt": debt, "debt_scrips": DEBT_SCRIPS,
+    payload = {"scrip": SCRIP, "filings": filings, "debt": debt, "debt_scrips": DEBT_SCRIPS, "debt_map": DEBT_MAP,
                "shp": lists["shp"], "igov": lists["igov"]}
     same = all(prev.get(k) == payload[k] for k in payload)
     try:
