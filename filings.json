@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
  "updated": "2026-12-04",
- "updated_at": "2026-12-04 17:10",
+ "updated_at": "2026-12-04 17:25",
  "filings": [
   {
    "id": "fc15d6a8-11a8-4d5b-8807-32cae8517c91",
@@ -1601,6 +1601,15 @@
  ],
  "debt_scrips": [
   "978033"
+ ],
+ "debt_map": {
+  "INE0VOV07051": "978033"
+ },
+ "debt_inst": [
+  {
+   "isin": "INE0VOV07051",
+   "scrip": "978033"
+  }
  ],
  "shp": [
   {
