@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
- "updated": "2026-12-02",
- "updated_at": "2026-12-02 14:00",
+ "updated": "2026-12-04",
+ "updated_at": "2026-12-04 16:15",
  "filings": [
   {
    "id": "fc15d6a8-11a8-4d5b-8807-32cae8517c91",
@@ -1236,6 +1236,371 @@
    "subcategory": "Analyst / Investor Meet",
    "file": "7553e603-59be-41b8-a3a7-f9b1b7f10a07.pdf"
   }
+ ],
+ "debt": [
+  {
+   "id": "5644629d-1d2e-470a-bfb3-ab586c644b41",
+   "date": "2026-08-26",
+   "time": "17:24:42",
+   "headline": "Certificate of payment of Interest on the Non-Convertible Debentures as per Regulation 57 of the SEBI Listing Regulations.",
+   "category": "Others",
+   "subcategory": "Reg. 57 (1) - Certificate of interest payment/Principal in case of NCD",
+   "file": "3e5745ee-4d53-462d-a11c-dd84843c8af5.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "99b18e3b-b7e8-4f3f-9713-3d2c28e507ce",
+   "date": "2026-08-29",
+   "time": "10:51:16",
+   "headline": "Newspaper Publications - Pre Dispatch Notice of Annual General Meeting to be held on Friday, September 25, 2026.",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "0a0ee1fa-9469-4202-8df7-092c716d1c4d.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "d6953229-1ec6-4221-8c9f-9cdf180c4a81",
+   "date": "2026-09-01",
+   "time": "18:09:14",
+   "headline": "Notice of the 6th Annual General Meeting and the Integrated Annual Report for the financial year 2025-26",
+   "category": "Others",
+   "subcategory": "",
+   "file": "63cdf3d5-fada-4209-9f9a-a7f0a471e3db.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "059d3eec-c4e8-426c-a2fe-7929d9c9b03e",
+   "date": "2026-09-01",
+   "time": "18:26:44",
+   "headline": "Intimation Under Regulation 36(1)(b) and 58(1)(b) of the SEBI Listing Regulations",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "3dd36d89-3da1-408a-a6c3-f11bff6a12d0.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "e4263a0a-6257-4af4-925a-410d032ee4a5",
+   "date": "2026-09-02",
+   "time": "12:45:09",
+   "headline": "Newspaper Publications - Post Dispatch Notice of Annual General Meeting to be held on Friday, September 25, 2026.",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "b2d3cc34-da04-46c9-906d-82aa4b088bac.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "3eaaace5-70a8-4e52-b4a4-8830706488d8",
+   "date": "2026-09-05",
+   "time": "14:40:28",
+   "headline": "Scheduled of Analyst / Investor Meet held on September 10, 2026",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "4dca2249-2904-445f-8da9-2268a88be631.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "74a4220d-f23d-454a-b4bd-db81f0c9fba5",
+   "date": "2026-09-07",
+   "time": "17:38:22",
+   "headline": "The company has fixed Regulation 60(2) Record Date Interest Payment / Redemption / Dividend for the purpose of",
+   "category": "Others",
+   "subcategory": "",
+   "file": "cb08fa68-65a4-4c02-8112-d7602db002ab.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "dfb59adc-fd5f-41c0-b5c0-30d228e310e5",
+   "date": "2026-09-23",
+   "time": "12:48:00",
+   "headline": "Scheduled of Analyst / Investor Meet held on September 30, 2026",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "60f7a249-eff0-417c-86e9-f292a69bb330.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "1ea399de-e904-433e-95cb-2e8515faf142",
+   "date": "2026-09-24",
+   "time": "12:47:57",
+   "headline": "Closure of Trading Window",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Closure of Trading Window",
+   "file": "410c0b56-a78a-43ba-bcb3-506de9adb6ff.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "bec4b23b-adf9-4968-855c-9d14c2ff29b6",
+   "date": "2026-09-25",
+   "time": "17:53:59",
+   "headline": "Proceedings of the 6th (Sixth) Annual General Meeting of the Company",
+   "category": "AGM/EGM",
+   "subcategory": "AGM",
+   "file": "fd9bdee0-d7f3-4605-bc26-7f1f23738ccc.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "6370c5d0-3136-4622-8433-5687c704d9bf",
+   "date": "2026-09-25",
+   "time": "17:58:49",
+   "headline": "Voting Results and Consolidated Scrutinizer''s Report of the 6th (Sixth) Annual General Meeting of the Company.",
+   "category": "AGM/EGM",
+   "subcategory": "AGM",
+   "file": "2c0a4636-5d85-4614-a8d2-64236637ab27.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "bde58a80-a78a-4b04-a614-2391f7b7e609",
+   "date": "2026-09-25",
+   "time": "18:05:40",
+   "headline": "Alteration of Object Clause of Memorandum of Association and Articles of Association",
+   "category": "Company Update",
+   "subcategory": "Amendments to Memorandum & Articles of Association",
+   "file": "c2f9a841-9b64-4c87-ae5f-3755a6db9924.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "607de48e-87d4-42a4-892a-72a0a8da8974",
+   "date": "2026-09-25",
+   "time": "19:06:14",
+   "headline": "Payment of Interest to all the Non Convertible Debenture Holders as per Regulation 57 of SEBI Listing Regulations",
+   "category": "Others",
+   "subcategory": "Reg. 57 (1) - Certificate of interest payment/Principal in case of NCD",
+   "file": "82f1f242-2c34-4979-8f60-3175c65a184c.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "da1e04d3-4dd3-48bd-bd00-a37f8ebad340",
+   "date": "2026-10-01",
+   "time": "13:24:21",
+   "headline": "Half Yearly Report as per SEBI Circular dated May 22, 2024",
+   "category": "Others",
+   "subcategory": "Half Yearly Report (SEBI Circular No. CIR/IMD/DF-1/67/2017)",
+   "file": "970769f1-c76d-4777-b1e2-c0e0598ad49a.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "1d8f796d-931f-416b-b170-772e4bee75a7",
+   "date": "2026-10-06",
+   "time": "18:19:04",
+   "headline": "Certificate under Reg 74(5) of SEBI (DP) Regulations, 2018",
+   "category": "Company Update",
+   "subcategory": "Certificate under Reg. 74 (5) of SEBI (DP) Regulations, 2018",
+   "file": "08902624-f5d3-478a-80db-2d16ac05d482.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "217a34b8-5232-4ce8-8ac1-87f7d326e44c",
+   "date": "2026-10-07",
+   "time": "18:47:03",
+   "headline": "The company has fixed Regulation 60(2) Record Date Interest Payment / Redemption / Dividend for the purpose of",
+   "category": "Others",
+   "subcategory": "",
+   "file": "88110edf-f475-4e3f-b8b0-08dbecfeb695.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "96f94f8f-07bf-4d47-82a4-4261fec21226",
+   "date": "2026-10-27",
+   "time": "13:21:46",
+   "headline": "Intimation for the Meeting Scheduled to be held on Tuesday, November 03, 2026.",
+   "category": "Others",
+   "subcategory": "Reg. 50 (1) - Prior intimation about Board meeting under Regulation 50(1))",
+   "file": "23593926-669d-46c8-99b8-86bec4f3544d.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "031d1b1b-a9de-4d70-8511-eb4b185f39d6",
+   "date": "2026-10-27",
+   "time": "17:57:19",
+   "headline": "Payment of Interest to Non-Convertible Debenture holders under Regulation 57 of the SEBI Listing Regulations.",
+   "category": "Others",
+   "subcategory": "Reg. 57 (1) - Certificate of interest payment/Principal in case of NCD",
+   "file": "25ef451d-4716-48eb-8baf-3c3cfeef35ef.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "0633f072-1e39-4d87-8d0f-69406b97f760",
+   "date": "2026-10-28",
+   "time": "17:08:10",
+   "headline": "Schedule of Q2 and H1 FY27 Earnings Conference Call to be held on Wednesday, November 04, 2026 at 04:00 PM (IST).",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "0531c5b1-d35d-4722-954c-eca6ab345b8b.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "49ee61ef-e3a6-45e1-a69f-8e5657d198dc",
+   "date": "2026-11-03",
+   "time": "18:59:09",
+   "headline": "Financial Results for Quarter and Half year ended September 30, 2026",
+   "category": "Result",
+   "subcategory": "Financial Results",
+   "file": "577e9d79-e132-4eee-86cc-967816022619.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "27f57665-5022-45b5-9f92-a878ae066c92",
+   "date": "2026-11-03",
+   "time": "19:10:11",
+   "headline": "Outcome of Board Meeting dated November 03, 2026",
+   "category": "Others",
+   "subcategory": "Reg. 52 - Financial Result",
+   "file": "d01dc58b-a7fe-4d21-ae04-71e8e3270334.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "025449ef-fa59-47c7-a9ca-a08372600a7b",
+   "date": "2026-11-03",
+   "time": "19:16:04",
+   "headline": "Intimation is attached.",
+   "category": "Company Update",
+   "subcategory": "Issue of Securities",
+   "file": "da2e4b58-4ddc-4481-8f95-33fdcbd93863.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "68f6b39a-ae58-4c2a-8d41-f47f94dbdc35",
+   "date": "2026-11-03",
+   "time": "19:18:22",
+   "headline": "Intimation is attached.",
+   "category": "Company Update",
+   "subcategory": "Allotment of Equity Shares",
+   "file": "d7ab7f67-91fb-4845-b03f-ed017e14ae99.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "9ca33ce8-8216-439a-8b51-133089cf307e",
+   "date": "2026-11-04",
+   "time": "12:31:38",
+   "headline": "Newspaper Publication - Unaudited Financial Results for quarter and half year ended September 30, 2026",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "9d328be5-25f2-4f64-a6f9-8551fee9f263.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "8a329ba1-1152-48f2-a989-5c5604626840",
+   "date": "2026-11-04",
+   "time": "12:36:33",
+   "headline": "Earnings Presentation",
+   "category": "Company Update",
+   "subcategory": "Investor Presentation",
+   "file": "c86c0290-0869-4967-b341-916ab249a3af.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "9c6204ed-e4fc-45a9-b189-5825b4ad7871",
+   "date": "2026-11-04",
+   "time": "17:33:51",
+   "headline": "Press Release - Q2 and H1 FY27",
+   "category": "Company Update",
+   "subcategory": "Press Release / Media Release",
+   "file": "06f0a9f0-f92d-4d8c-97f2-e1d7b88171ae.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "29ecc09e-da86-403b-b13b-ff95f093a8b7",
+   "date": "2026-11-04",
+   "time": "17:41:04",
+   "headline": "Audio Recordings of Earnings Conference Call",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "96f1de4c-5aed-43b5-ae8e-8c2bb00a3dcf.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "898b25a5-54d8-4a19-a218-75385cc2fd3c",
+   "date": "2026-11-05",
+   "time": "10:22:58",
+   "headline": "Security Cover Certificate",
+   "category": "Others",
+   "subcategory": "Reg. 54 - Asset Cover details",
+   "file": "d75b848c-dd14-459e-a403-ba4b1db65910.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "759b6906-ef3b-4e44-b518-7d49e126ea52",
+   "date": "2026-11-05",
+   "time": "10:26:25",
+   "headline": "Statement of Utilization of issue Proceeds of Non Convertible Debentures is attached.",
+   "category": "Others",
+   "subcategory": "Reg. 52 (7) - Statement of Material Deviations in proceeds of issue of NCD / NCRP",
+   "file": "d16014c5-8471-40e5-bd41-f9bb94241649.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "d7adc19d-2b18-47d3-bbc0-8ca3c46cc0fb",
+   "date": "2026-11-06",
+   "time": "17:44:09",
+   "headline": "Transcript of Earnings Conference Call in relation to Unaudited Financial Results for quarter and half year ended September 30, 2026.",
+   "category": "Company Update",
+   "subcategory": "Earnings Call Transcript",
+   "file": "15cb8c16-6057-4974-8a87-fdcb43d76dc5.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "7d1c5fe5-1009-4230-9f38-54b88a00f922",
+   "date": "2026-11-06",
+   "time": "17:59:18",
+   "headline": "Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 - Capacity Addition",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "53eaae1b-1c83-4ed5-96dd-5d035489b125.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "2ec3039a-a295-4031-ad2e-6a82fa91f0eb",
+   "date": "2026-11-07",
+   "time": "14:48:21",
+   "headline": "The company has fixed Regulation 60(2) Record Date Interest Payment / Redemption / Dividend for the purpose of",
+   "category": "Others",
+   "subcategory": "",
+   "file": "01728704-60dd-4f61-bbdc-4907e480fc42.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "ca9c11de-5047-426f-b1c5-98602ec07c3e",
+   "date": "2026-11-24",
+   "time": "15:19:55",
+   "headline": "Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 - Capacity Addition",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "d910284f-f369-4438-96dc-dea0b8f77410.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "20acdb26-5d69-4578-b9f7-cd5f63a38cee",
+   "date": "2026-11-25",
+   "time": "19:07:30",
+   "headline": "Payment of Interest pursuant to Regulation 57 of SEBI Listing Regulations.",
+   "category": "Others",
+   "subcategory": "Reg. 57 (1) - Certificate of interest payment/Principal in case of NCD",
+   "file": "a087a4fa-4dd9-4f42-a60b-fee18e8ebef8.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "dc138e23-cd19-49f1-8e5e-b16ae9b59201",
+   "date": "2026-11-30",
+   "time": "19:08:54",
+   "headline": "Credit Rating for Proposed Issue of Non Convertible Debentures",
+   "category": "Company Update",
+   "subcategory": "Credit Rating",
+   "file": "4c1c5e78-85ae-442d-816c-b5e3ee02eb24.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "94225839-84d5-48e7-8399-8dac725507e3",
+   "date": "2026-11-30",
+   "time": "20:19:32",
+   "headline": "Schedule of Analyst Call held on December 04, 2026",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "7553e603-59be-41b8-a3a7-f9b1b7f10a07.pdf",
+   "scrip": "978033"
+  }
+ ],
+ "debt_scrips": [
+  "978033"
  ],
  "shp": [
   {
