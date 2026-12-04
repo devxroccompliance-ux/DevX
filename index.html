@@ -3178,7 +3178,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
         ? '<div class="sub__row">' +
             '<input type="text" inputmode="numeric" class="datein" maxlength="10" placeholder="dd/mm/yyyy" data-act="sub" data-id="' + r.id + '" value="' + (r.sub ? shortDate(parseISO(r.sub)) : '') + '" aria-label="Submission date, dd/mm/yyyy">' +
             '<span class="calwrap"><svg class="calico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input type="date" class="calnative" data-cal="sub" data-id="' + r.id + '" value="' + esc(r.sub) + '"></span>' +
-          '</div>'
+          pdfLinkFor(r.id, r.sub) + '</div>'
         : '<span class="mirror">' + (r.sub ? shortDate(parseISO(r.sub)) : '—') + '</span>' +
           (D().subs[keyOf(fy.id, r.p.q.id, 'ifin')] === r.sub ? pdfLinkFor(keyOf(fy.id, r.p.q.id, 'ifin'), r.sub) : '');
       return '<tr class="' + (r.stt === 'over' ? 'is-over' : '') + '">' +
@@ -3281,7 +3281,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
         '<td class="due">' + dueCell + '</td>' +
         '<td class="sub"><div class="sub__row"><input type="text" inputmode="numeric" class="datein" maxlength="10" placeholder="dd/mm/yyyy" data-act="sub" data-id="' + id + '" value="' +
           (sub ? shortDate(parseISO(sub)) : '') + '" aria-label="Submission date, dd/mm/yyyy">' +
-          '<span class="calwrap">' + CAL_SVG + '<input type="date" class="calnative" data-cal="sub" data-id="' + id + '" value="' + (sub || '') + '"></span></div></td>' +
+          '<span class="calwrap">' + CAL_SVG + '<input type="date" class="calnative" data-cal="sub" data-id="' + id + '" value="' + (sub || '') + '"></span>' + pdfLinkFor(id, sub) + '</div></td>' +
         '<td class="web"><input type="checkbox" data-web="' + id + '"' + (D().web[id] ? ' checked' : '') + ' aria-label="Website updated"></td>' +
         '<td>' + statusPill(stt, due, sub) + '</td>' +
         '</tr>';
@@ -4232,6 +4232,25 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
             });
           });
         });
+      }
+      /* back-dated debt items the owner approved on 04-12-2026 (September quarter + first half), filled once */
+      var iA = instruments().filter(function (x) { return x.isin === 'INE0VOV07051'; })[0];
+      if (iA) {
+        if (!d.dbm) d.dbm = {};
+        [
+          ['2026-27-dqq2-dq50-' + iA.id, '2026-10-27', '23593926-669d-46c8-99b8-86bec4f3544d.pdf'],
+          ['2026-27-dqq2-dq52-' + iA.id, '2026-11-03', 'd01dc58b-a7fe-4d21-ae04-71e8e3270334.pdf'],
+          ['2026-27-dqq2-dq54-' + iA.id, '2026-11-05', 'd75b848c-dd14-459e-a403-ba4b1db65910.pdf'],
+          ['2026-27-dqq2-dq527-' + iA.id, '2026-11-05', 'd16014c5-8471-40e5-bd41-f9bb94241649.pdf'],
+          ['2026-27-dhh1-mcirc', '2026-10-01', '970769f1-c76d-4777-b1e2-c0e0598ad49a.pdf']
+        ].forEach(function (a) {
+          var id = a[0];
+          if (!d.subs[id] && !d.autoSeen[id]) {
+            d.subs[id] = a[1]; d.autoSeen[id] = 1; added++; changed = true;
+            d.autoFile[id] = { d: a[1], f: a[2] };
+          } else if (d.subs[id] === a[1] && !d.autoFile[id]) { d.autoFile[id] = { d: a[1], f: a[2] }; changed = true; }
+        });
+        if (!d.dbm['2026-27-q2'] && !d.autoSeen['dbm:2026-27-q2']) { d.dbm['2026-27-q2'] = '2026-11-03'; d.autoSeen['dbm:2026-27-q2'] = 1; changed = true; }
       }
       if (refill && window.history && history.replaceState) {
         try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
