@@ -37,6 +37,11 @@ def items(j):
 
 
 def main():
+    if os.environ.get("TEST_ALERT") == "1":
+        with open("issue_body.md", "w", encoding="utf-8") as f:
+            f.write("@%s\n\nTest alert. If this reached your e-mail, alerts work. From now on you get a mail like this whenever a new BSE filing date is updated on the dashboard (BSE submission date and time, headline, PDF link)." % OWNER)
+        subprocess.check_call(["gh", "issue", "create", "--title", "DevX Compliance: test e-mail alert (from GitHub)", "--body-file", "issue_body.md"])
+        return
     new, old = load("HEAD"), load("HEAD~1")
     if not new or not old:
         print("Nothing to compare.")
@@ -47,7 +52,7 @@ def main():
     if not fresh:
         print("No new filings.")
         return
-    now = datetime.utcnow() + timedelta(hours=5, minutes=30)
+    now = datetime.utcnow() + timedelta(hours=5, minutes=30)  # noqa
     lines = ["@%s" % OWNER, "",
              "Dashboard sync found %d new BSE filing(s) at %s IST. The dashboard fills these dates by itself within a few minutes." % (len(fresh), now.strftime("%d-%m-%Y %H:%M")), ""]
     for k, lab, it in sorted(fresh, key=lambda x: (x[2].get("date", ""), x[2].get("time", ""))):

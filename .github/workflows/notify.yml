@@ -4,6 +4,11 @@ on:
   push:
     paths:
       - filings.json
+  workflow_dispatch:
+    inputs:
+      test:
+        description: send a test alert
+        default: "1"
 
 permissions:
   contents: read
@@ -23,4 +28,5 @@ jobs:
       - name: Open an issue for each new filing (GitHub e-mails you)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TEST_ALERT: ${{ github.event.inputs.test }}
         run: python .github/notify.py
