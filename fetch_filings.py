@@ -6,8 +6,11 @@ Change SCRIP below (or set the SCRIP environment variable) for another company.
 """
 import json
 import os
+import re
+import smtplib
 import sys
 import time
+from email.message import EmailMessage
 from datetime import date, datetime, timedelta
 
 import requests
@@ -159,7 +162,130 @@ def to_item(r, scrip=None):
     return item
 
 
+# ---------------------------------------------------------------- e-mail alerts
+MAIL_CFG = "mail_config.json"      # lives only on this PC (never uploaded): {"from": "...", "to": "...", "app_password": "..."}
+NOTIFIED = "notified.json"         # ids already mailed (local file)
+
+LABELS = [   # (regex on subcategory + headline, compliance name shown in the mail)
+    (r"52\s*\(\s*7\s*\)", "Debt: Regulation 52(7) - Utilization of issue proceeds"),
+    (r"reg\.?\s*54\b|asset cover|security cover", "Debt: Regulation 54 - Asset Cover Details"),
+    (r"reg\.?\s*50\b", "Debt: Regulation 50 - Prior Intimation of Board Meeting"),
+    (r"reg\.?\s*52\b", "Debt: Regulation 52(1) - Financial Results"),
+    (r"half yearly report", "Debt: ISIN Details (Half Yearly Report)"),
+    (r"reg(?:ulation|\.)?\s*\(?\s*60\b|record date", "Debt: Regulation 60 - Intimation of Record Date"),
+    (r"reg(?:ulation|\.)?\s*\(?\s*57\b|payment of interest", "Debt: Regulation 57 - Intimation of Payment of Interest"),
+]
+EQ_LABELS = [
+    (r"earnings call transcript|transcript", "Reg 30 - Earnings Call Transcript"),
+    (r"analyst / investor meet.*(audio|recording)|(audio|recording).*analyst / investor meet", "Reg 30 - Outcome of Earnings Call (Audio)"),
+    (r"analyst / investor meet.*schedule", "Reg 30 - Earnings Call intimation"),
+    (r"investor presentation|earnings presentation", "Reg 30 - Investor Presentation"),
+    (r"newspaper.*(result|financial statement)", "Reg 47 - Newspaper publication of results"),
+    (r"monitoring agency", "Reg 32 - Monitoring Agency Report"),
+    (r"closure of trading window|trading window", "PIT - Closure of Trading Window"),
+    (r"74\s*\(5\)", "Reg 74(5) DP certificate"),
+    (r"financial results", "Reg 33 - Financial Results"),
+]
+
+
+def label_for(it, debt):
+    text = ((it.get("subcategory") or "") + " " + (it.get("headline") or "")).lower()
+    for rx, name in (LABELS if debt else EQ_LABELS):
+        if re.search(rx, text):
+            return name
+    return None
+
+
+def pdf_link(it):
+    if not it.get("file"):
+        return ""
+    try:
+        age = (date.today() - datetime.strptime(it["date"], "%Y-%m-%d").date()).days
+    except ValueError:
+        age = 999
+    return "https://www.bseindia.com/xml-data/corpfiling/%s/%s" % ("AttachLive" if age <= 2 else "AttachHis", it["file"])
+
+
+def send_mail(cfg, subject, body):
+    msg = EmailMessage()
+    msg["From"] = cfg["from"]
+    msg["To"] = cfg.get("to") or cfg["from"]
+    msg["Subject"] = subject
+    msg.set_content(body)
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
+        s.login(cfg["from"], cfg["app_password"].replace(" ", ""))
+        s.send_message(msg)
+
+
+def notify(filings, debt, shp, igov):
+    """Mail every new compliance-related BSE filing once. Needs mail_config.json (made by setup_email.bat)."""
+    if not os.path.exists(MAIL_CFG):
+        return
+    try:
+        with open(MAIL_CFG, encoding="utf-8") as f:
+            cfg = json.load(f)
+    except Exception as exc:
+        print("mail_config.json unreadable: %s" % exc, file=sys.stderr)
+        return
+    items = []
+    for it in filings:
+        lab = label_for(it, False)
+        if lab:
+            items.append(("n:" + it["id"], lab, it))
+    for it in debt:
+        lab = label_for(it, True)
+        if lab:
+            items.append(("d:" + it["id"], lab, it))
+    for name, rows in (("Shareholding Pattern", shp), ("Integrated Governance Report", igov)):
+        for r in rows:
+            items.append(("q:%s:%s:%s" % (name, r.get("qtr"), r.get("date")), "%s - quarter %s" % (name, r.get("qtr")),
+                          {"date": r.get("date", ""), "time": r.get("time", ""), "headline": "", "file": ""}))
+    done = None
+    if os.path.exists(NOTIFIED):
+        try:
+            with open(NOTIFIED, encoding="utf-8") as f:
+                done = set(json.load(f))
+        except Exception:
+            done = None
+    if done is None:      # first time: remember what exists, mail only what comes later
+        with open(NOTIFIED, "w", encoding="utf-8") as f:
+            json.dump(sorted(k for k, _, _ in items), f)
+        print("E-mail alerts are on. Existing filings noted; only new ones will be mailed.")
+        return
+    fresh = [(k, lab, it) for k, lab, it in items if k not in done]
+    if not fresh:
+        return
+    now = datetime.now().strftime("%d-%m-%Y %H:%M")
+    lines = ["Dashboard sync found %d new BSE filing(s) at %s. The dashboard fills these dates by itself within a few minutes.\n" % (len(fresh), now)]
+    for k, lab, it in sorted(fresh, key=lambda x: (x[2].get("date", ""), x[2].get("time", ""))):
+        d = it.get("date", "")
+        when = "%s %s" % (d[8:10] + "-" + d[5:7] + "-" + d[:4] if len(d) == 10 else d, it.get("time", ""))
+        lines.append("- %s" % lab)
+        lines.append("  Submitted on BSE: %s" % when.strip())
+        if it.get("headline"):
+            lines.append("  BSE headline: %s" % it["headline"])
+        if pdf_link(it):
+            lines.append("  PDF: %s" % pdf_link(it))
+        lines.append("")
+    lines.append("Check the PDF if a date looks wrong. A date you type in the dashboard is never overwritten.")
+    try:
+        send_mail(cfg, "DevX Compliance: %d new filing(s) updated" % len(fresh), "\n".join(lines))
+    except Exception as exc:
+        print("E-mail not sent (will retry next run): %s" % exc, file=sys.stderr)
+        return
+    done.update(k for k, _, _ in fresh)
+    with open(NOTIFIED, "w", encoding="utf-8") as f:
+        json.dump(sorted(done), f)
+    print("E-mailed %d new filing(s)." % len(fresh))
+
+
 def main():
+    if "--test-mail" in sys.argv:
+        with open(MAIL_CFG, encoding="utf-8") as f:
+            cfg = json.load(f)
+        send_mail(cfg, "DevX Compliance: test e-mail", "E-mail alerts are working. You will get a mail here every time a new BSE filing date is updated on the dashboard.")
+        print("Test e-mail sent to %s" % (cfg.get("to") or cfg["from"]))
+        return
     end = date.today()
     full = os.environ.get("FULL") == "1"
     prev = {}
@@ -251,6 +377,7 @@ def main():
         age_min = 10 ** 6
     if same and age_min < HEARTBEAT_MIN:
         print("No new filings (file left as it is).")
+        notify(filings, debt, lists["shp"], lists["igov"])
         return
     out = {"scrip": SCRIP, "updated": date.today().isoformat(),
            "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M")}
@@ -258,6 +385,7 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
     print("Saved %d filings for scrip %s" % (len(filings), SCRIP))
+    notify(filings, debt, lists["shp"], lists["igov"])
 
 
 if __name__ == "__main__":
