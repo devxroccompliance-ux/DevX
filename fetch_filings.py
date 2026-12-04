@@ -15,7 +15,7 @@ import requests
 SCRIP = os.environ.get("SCRIP", "544513")      # Dev Accelerator Limited
 DAYS_BACK = int(os.environ.get("DAYS_BACK", "500"))      # first run / new debt scrip: read this far back
 QUICK_DAYS = int(os.environ.get("QUICK_DAYS", "40"))     # normal run (every 10 minutes): only the latest days
-HEARTBEAT_MIN = 60                                      # rewrite the file at least this often so the dashboard shows "Live"
+HEARTBEAT_MIN = 14                                      # rewrite the file at least this often so the dashboard time keeps moving
 OUT = "filings.json"
 DEBT_SCRIPS = [x.strip() for x in os.environ.get("DEBT_SCRIPS", "978033").split(",") if x.strip()]   # listed debt scrip codes
 
