@@ -13,7 +13,9 @@ from datetime import date, datetime, timedelta
 import requests
 
 SCRIP = os.environ.get("SCRIP", "544513")      # Dev Accelerator Limited
-DAYS_BACK = int(os.environ.get("DAYS_BACK", "500"))
+DAYS_BACK = int(os.environ.get("DAYS_BACK", "500"))      # first run / new debt scrip: read this far back
+QUICK_DAYS = int(os.environ.get("QUICK_DAYS", "40"))     # normal run (every 10 minutes): only the latest days
+HEARTBEAT_MIN = 60                                      # rewrite the file at least this often so the dashboard shows "Live"
 OUT = "filings.json"
 DEBT_SCRIPS = [x.strip() for x in os.environ.get("DEBT_SCRIPS", "978033").split(",") if x.strip()]   # listed debt scrip codes
 
@@ -144,7 +146,15 @@ def to_item(r, scrip=None):
 
 def main():
     end = date.today()
-    start = end - timedelta(days=DAYS_BACK)
+    full = os.environ.get("FULL") == "1"
+    prev = {}
+    if os.path.exists(OUT):
+        try:
+            with open(OUT, encoding="utf-8") as f:
+                prev = json.load(f)
+        except Exception:
+            prev = {}
+    start = end - timedelta(days=DAYS_BACK if (full or not prev.get("filings")) else QUICK_DAYS)
     session = requests.Session()
     # visit the site once so the session carries normal cookies
     try:
@@ -157,7 +167,9 @@ def main():
     debt_new, debt_ok = [], {}
     for ds in DEBT_SCRIPS:
         errs = []
-        got = fetch_rows(session, ds, start, end, errs)
+        have = any(str(x.get("scrip")) == str(ds) for x in (prev.get("debt") or []))
+        dstart = start if (have and not full) else end - timedelta(days=DAYS_BACK)   # a new ISIN's scrip is read in full once
+        got = fetch_rows(session, ds, dstart, end, errs)
         debt_ok[ds] = bool(got) or not errs
         for r in got:
             debt_new.append(to_item(r, ds))
@@ -166,7 +178,7 @@ def main():
         print("Some periods failed (first 3 shown):", file=sys.stderr)
         for e in errors[:3]:
             print("  " + e, file=sys.stderr)
-    if not rows:
+    if not rows and (errors or not prev.get("filings")):
         print("BSE gave no announcements. Nothing written.", file=sys.stderr)
         print("Existing filings.json (if any) was left untouched.", file=sys.stderr)
         sys.exit(1)
@@ -215,11 +227,21 @@ def main():
     print("Debt announcements: %d (scrips %s)" % (len(debt), ",".join(DEBT_SCRIPS)))
 
     filings = sorted(old.values(), key=lambda x: (x["date"], x["time"]))
+    payload = {"scrip": SCRIP, "filings": filings, "debt": debt, "debt_scrips": DEBT_SCRIPS,
+               "shp": lists["shp"], "igov": lists["igov"]}
+    same = all(prev.get(k) == payload[k] for k in payload)
+    try:
+        age_min = (datetime.now() - datetime.strptime(prev.get("updated_at", ""), "%Y-%m-%d %H:%M")).total_seconds() / 60
+    except ValueError:
+        age_min = 10 ** 6
+    if same and age_min < HEARTBEAT_MIN:
+        print("No new filings (file left as it is).")
+        return
+    out = {"scrip": SCRIP, "updated": date.today().isoformat(),
+           "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M")}
+    out.update({k: v for k, v in payload.items() if k != "scrip"})
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({"scrip": SCRIP, "updated": date.today().isoformat(),
-                   "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
-                   "filings": filings, "debt": debt, "debt_scrips": DEBT_SCRIPS, "shp": lists["shp"], "igov": lists["igov"]},
-                  f, indent=1, ensure_ascii=False)
+        json.dump(out, f, indent=1, ensure_ascii=False)
     print("Saved %d filings for scrip %s" % (len(filings), SCRIP))
 
 
