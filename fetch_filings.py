@@ -15,6 +15,7 @@ import requests
 SCRIP = os.environ.get("SCRIP", "544513")      # Dev Accelerator Limited
 DAYS_BACK = int(os.environ.get("DAYS_BACK", "500"))
 OUT = "filings.json"
+DEBT_SCRIPS = [x.strip() for x in os.environ.get("DEBT_SCRIPS", "978033").split(",") if x.strip()]   # listed debt scrip codes
 
 URL = "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w"
 HEADERS = {
@@ -50,12 +51,12 @@ def get(session, url, params):
     return r
 
 
-def fetch_page(session, page, start, end):
+def fetch_page(session, page, start, end, scrip=None):
     params = {
         "pageno": page,
         "strCat": "-1",
         "strPrevDate": start.strftime("%Y%m%d"),
-        "strScrip": SCRIP,
+        "strScrip": scrip or SCRIP,
         "strSearch": "P",
         "strToDate": end.strftime("%Y%m%d"),
         "strType": "C",
@@ -100,24 +101,14 @@ def fetch_quarter_list(session, name):
 
 
 
-def main():
-    end = date.today()
-    start = end - timedelta(days=DAYS_BACK)
-    session = requests.Session()
-    # visit the site once so the session carries normal cookies
-    try:
-        session.get("https://www.bseindia.com/", headers=HEADERS, timeout=30)
-    except requests.RequestException:
-        pass
-
-    rows, errors = [], []
-    hi = end
+def fetch_rows(session, scrip, start, end, errors):
+    rows, hi = [], end
     while hi >= start:
         lo = max(start, hi - timedelta(days=CHUNK_DAYS - 1))
         page = 1
         try:
             while page <= 40:
-                chunk = fetch_page(session, page, lo, hi)
+                chunk = fetch_page(session, page, lo, hi, scrip)
                 if not chunk:
                     break
                 rows.extend(chunk)
@@ -129,9 +120,47 @@ def main():
             if page > 1 and "no table" in str(exc):
                 pass          # ran past the last page of this period: fine
             else:
-                errors.append("%s..%s page %d: %s" % (lo, hi, page, exc))
+                errors.append("%s %s..%s page %d: %s" % (scrip, lo, hi, page, exc))
         hi = lo - timedelta(days=1)
         time.sleep(0.5)
+    return rows
+
+
+def to_item(r, scrip=None):
+    stamp = str(r.get("NEWS_DT") or r.get("DissemDT") or r.get("DT_TM") or "")
+    item = {
+        "id": str(r.get("NEWSID") or stamp + (r.get("HEADLINE") or "")[:20]),
+        "date": stamp[:10],
+        "time": stamp[11:19],
+        "headline": (r.get("HEADLINE") or r.get("NEWSSUB") or "").strip(),
+        "category": (r.get("CATEGORYNAME") or "").strip(),
+        "subcategory": (r.get("SUBCATNAME") or "").strip(),
+        "file": r.get("ATTACHMENTNAME") or "",
+    }
+    if scrip:
+        item["scrip"] = scrip
+    return item
+
+
+def main():
+    end = date.today()
+    start = end - timedelta(days=DAYS_BACK)
+    session = requests.Session()
+    # visit the site once so the session carries normal cookies
+    try:
+        session.get("https://www.bseindia.com/", headers=HEADERS, timeout=30)
+    except requests.RequestException:
+        pass
+
+    errors = []
+    rows = fetch_rows(session, SCRIP, start, end, errors)
+    debt_new, debt_ok = [], {}
+    for ds in DEBT_SCRIPS:
+        errs = []
+        got = fetch_rows(session, ds, start, end, errs)
+        debt_ok[ds] = bool(got) or not errs
+        for r in got:
+            debt_new.append(to_item(r, ds))
 
     if errors:
         print("Some periods failed (first 3 shown):", file=sys.stderr)
@@ -166,24 +195,30 @@ def main():
             lists[name] = old_lists.get(name, [])
 
     for r in rows:
-        stamp = str(r.get("NEWS_DT") or r.get("DissemDT") or r.get("DT_TM") or "")
-        item = {
-            "id": str(r.get("NEWSID") or stamp + (r.get("HEADLINE") or "")[:20]),
-            "date": stamp[:10],
-            "time": stamp[11:19],
-            "headline": (r.get("HEADLINE") or r.get("NEWSSUB") or "").strip(),
-            "category": (r.get("CATEGORYNAME") or "").strip(),
-            "subcategory": (r.get("SUBCATNAME") or "").strip(),
-            "file": r.get("ATTACHMENTNAME") or "",
-        }
+        item = to_item(r)
         if item["date"]:
             old[item["id"]] = item
+
+    # debt scrips: merge with old debt list (keep old rows if a fetch failed)
+    old_debt = {}
+    if os.path.exists(OUT):
+        try:
+            with open(OUT, encoding="utf-8") as f:
+                for it in (json.load(f).get("debt") or []):
+                    old_debt[it["id"]] = it
+        except Exception:
+            pass
+    for it in debt_new:
+        if it["date"]:
+            old_debt[it["id"]] = it
+    debt = sorted(old_debt.values(), key=lambda x: (x["date"], x["time"]))
+    print("Debt announcements: %d (scrips %s)" % (len(debt), ",".join(DEBT_SCRIPS)))
 
     filings = sorted(old.values(), key=lambda x: (x["date"], x["time"]))
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"scrip": SCRIP, "updated": date.today().isoformat(),
                    "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
-                   "filings": filings, "shp": lists["shp"], "igov": lists["igov"]},
+                   "filings": filings, "debt": debt, "debt_scrips": DEBT_SCRIPS, "shp": lists["shp"], "igov": lists["igov"]},
                   f, indent=1, ensure_ascii=False)
     print("Saved %d filings for scrip %s" % (len(filings), SCRIP))
 

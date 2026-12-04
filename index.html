@@ -3156,7 +3156,8 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
           sub = D().subs[id] || '';
         } else {
           due = bm || addDays(p.q.end, p.add);
-          sub = bm ? isoOf(bm) : '';           /* follows the board meeting date */
+          var fin = D().subs[keyOf(fy.id, p.q.id, 'ifin')] || '';   /* Reg 23(9) is filed with the financial results */
+          sub = fin || (bm ? isoOf(bm) : '');
         }
         var stt = sub ? (sub > isoOf(TODAY) ? 'future' : 'done') : (due < TODAY ? 'over' : 'pending');
         rows.push({ it: it, p: p, id: id, due: due, sub: sub, stt: stt, bm: bm, debt: isDebt });
@@ -3176,7 +3177,8 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
             '<input type="text" inputmode="numeric" class="datein" maxlength="10" placeholder="dd/mm/yyyy" data-act="sub" data-id="' + r.id + '" value="' + (r.sub ? shortDate(parseISO(r.sub)) : '') + '" aria-label="Submission date, dd/mm/yyyy">' +
             '<span class="calwrap"><svg class="calico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input type="date" class="calnative" data-cal="sub" data-id="' + r.id + '" value="' + esc(r.sub) + '"></span>' +
           '</div>'
-        : '<span class="mirror">' + (r.sub ? shortDate(parseISO(r.sub)) : '—') + '</span>';
+        : '<span class="mirror">' + (r.sub ? shortDate(parseISO(r.sub)) : '—') + '</span>' +
+          (D().subs[keyOf(fy.id, r.p.q.id, 'ifin')] === r.sub ? pdfLinkFor(keyOf(fy.id, r.p.q.id, 'ifin'), r.sub) : '');
       return '<tr class="' + (r.stt === 'over' ? 'is-over' : '') + '">' +
         '<td class="sr">' + (i + 1) + '</td>' +
         '<td class="item"><div class="item__n">' + esc(r.it.name) + '</div></td>' +
@@ -3372,6 +3374,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
           : '<div class="sub__row">' +
             '<input type="text" inputmode="numeric" class="datein" maxlength="10" placeholder="dd/mm/yyyy" data-act="sub" data-id="' + r.id + '" value="' + (r.sub ? shortDate(parseISO(r.sub)) : '') + '" aria-label="Submission date, dd/mm/yyyy">' +
             '<span class="calwrap"><svg class="calico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input type="date" class="calnative" data-cal="sub" data-id="' + r.id + '" value="' + esc(r.sub) + '"></span>' +
+            pdfLinkFor(r.id, r.sub) +
             '</div>') + '</td>' +
         '<td class="web"><input type="checkbox" data-web="' + r.id + '"' + (D().web[r.id] ? ' checked' : '') + ' aria-label="Website updated"></td>' +
         '<td data-l="Status">' + pill + '</td></tr>';
@@ -4080,12 +4083,39 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
     return best;
   }
 
+  /* debt announcements -> { debt60: {'2026-11': {date,file}}, debt57: {...} }; month = month the filing was made */
+  function autoDebt(list) {
+    var out = { debt60: {}, debt57: {} };
+    (list || []).forEach(function (f) {
+      var all = ((f.headline || '') + ' ' + (f.subcategory || '')).toLowerCase();
+      var key = null;
+      var r60 = /reg(?:ulation|\.)?\s*\(?\s*60\b/.test(all), r57 = /reg(?:ulation|\.)?\s*\(?\s*57\b/.test(all);
+      if (r57 && !r60) key = 'debt57';
+      else if (r60 && !r57) key = 'debt60';
+      else if (!r57 && !r60) {
+        if (/record date/.test(all)) key = 'debt60';
+        else if (/payment of interest|interest payment|intimation of payment|redemption/.test(all)) key = 'debt57';
+      }
+      if (!key || !/^\d{4}-\d{2}-\d{2}$/.test(f.date || '')) return;
+      var mo = f.date.slice(0, 7), cur = out[key][mo];
+      if (!cur || f.date < cur.date) out[key][mo] = { date: f.date, file: f.file || '' };
+    });
+    return out;
+  }
+
   var AUTO_KEYS = ['twc', 'dp74', 'reg29', 'ifin', 'monitor', 'investor', 'news', 'outcome', 'transcript', 'call'];
 
   /* BSE keeps today's attachments in AttachLive and older ones in AttachHis */
   function pdfUrl(file, iso) {
     var dt = parseISO(iso), age = dt ? Math.round((TODAY - dt) / 86400000) : 999;
     return 'https://www.bseindia.com/xml-data/corpfiling/' + (age <= 2 ? 'AttachLive' : 'AttachHis') + '/' + encodeURIComponent(file);
+  }
+
+  /* PDF link for an auto-filled date (id = key of the file record, sub = date shown) */
+  function pdfLinkFor(id, sub) {
+    var af = D().autoFile && D().autoFile[id];
+    return (af && af.f && sub && af.d === sub)
+      ? '<a class="pdflink" href="' + pdfUrl(af.f, af.d) + '" target="_blank" rel="noopener" title="Open the PDF uploaded on BSE">PDF</a>' : '';
   }
 
   /* small status line: when did the BSE data file last refresh? */
@@ -4174,6 +4204,33 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
           });
         });
       });
+      /* ---- debt (Reg 60 / Reg 57), month by month, from the debt scrip's own announcements ---- */
+      if (j.debt && j.debt.length) {
+        var insl = instruments();
+        insl.forEach(function (ins) {
+          var mine = j.debt.filter(function (f) {
+            return ins.bse ? String(f.scrip) === String(ins.bse)
+              : (String((j.debt_scrips || [])[0] || f.scrip) === String(f.scrip) && insl.length === 1);
+          });
+          if (!mine.length) return;
+          var firstM = ins.from > DEBT_FROM ? ins.from : DEBT_FROM;
+          var byKey = autoDebt(mine);
+          Object.keys(byKey).forEach(function (k) {
+            Object.keys(byKey[k]).forEach(function (mo) {
+              if (mo < firstM || mo > ins.to) return;
+              var rec = byKey[k][mo], id = 'debt-' + ins.id + '-' + k + '-' + mo;
+              if (refill) { delete d.subs[id]; delete d.autoSeen[id]; delete d.autoFile[id]; }
+              if (isFuture(rec.date)) return;
+              if (d.subs[id] === rec.date) {
+                if (rec.file && !d.autoFile[id]) { d.autoFile[id] = { d: rec.date, f: rec.file }; changed = true; }
+              } else if (!d.subs[id] && !d.autoSeen[id]) {
+                d.subs[id] = rec.date; d.autoSeen[id] = 1; added++; changed = true;
+                if (rec.file) d.autoFile[id] = { d: rec.date, f: rec.file };
+              }
+            });
+          });
+        });
+      }
       if (refill && window.history && history.replaceState) {
         try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
       }
