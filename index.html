@@ -1129,8 +1129,8 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
   function annualQuarter() { return { id: 'annual', name: 'Annual', end: utc(curFy().start + 1, 3, 31) }; }
   function activeQuarter() { return S.quarter === 'annual' ? annualQuarter() : curQuarter(); }
 
-  /* Debt stream: November 2026 through August 2029, month by month. */
-  var DEBT_FROM = '2026-11', DEBT_TO = '2029-08';
+  /* Debt stream: August 2026 through August 2029, month by month. */
+  var DEBT_FROM = '2026-08', DEBT_TO = '2029-08';
 
   function debtMonthsForQuarter(q) {
     var endY = q.end.getUTCFullYear(), endM = q.end.getUTCMonth() + 1, out = [];
@@ -1170,10 +1170,12 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
   var _debtCache = null;
   function invalidateCaches() { _debtCache = null; }
 
-  var DEFAULT_INSTRUMENTS = [{ id: 'i1', isin: 'INE0VOV07051', from: '2026-11', to: '2029-08', day60: 9, day57: 30 }];
+  var DEFAULT_INSTRUMENTS = [{ id: 'i1', isin: 'INE0VOV07051', from: '2026-08', to: '2029-08', day60: 9, day57: 30 }];
 
   function instruments() {
     if (!D().instruments || !D().instruments.length) D().instruments = JSON.parse(JSON.stringify(DEFAULT_INSTRUMENTS));
+    /* the BSE record shows this series running since August 2026: extend an older saved start */
+    D().instruments.forEach(function (x) { if (x.isin === 'INE0VOV07051' && x.from === '2026-11') x.from = DEBT_FROM; });
     return D().instruments;
   }
 
@@ -3119,7 +3121,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
     var to = ins.to || '2029-08';
     /* keep the quarter in which the series starts, and the one before it,
        so its details can still be recorded; drop anything earlier */
-    var from = ins.from || '2026-11';
+    var from = ins.from || '2026-08';
     var fyN = parseInt(from.slice(0, 4), 10), mnN = parseInt(from.slice(5, 7), 10) - 2;
     while (mnN <= 0) { mnN += 12; fyN -= 1; }
     var earliest = fyN + '-' + String(mnN).padStart(2, '0');
