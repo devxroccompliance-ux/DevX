@@ -1130,7 +1130,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
   function activeQuarter() { return S.quarter === 'annual' ? annualQuarter() : curQuarter(); }
 
   /* Debt stream: August 2026 through August 2029, month by month. */
-  var DEBT_FROM = '2026-08', DEBT_TO = '2029-08';
+  var DEBT_FROM = '2026-08', DEBT_TO = '2045-03';
 
   function debtMonthsForQuarter(q) {
     var endY = q.end.getUTCFullYear(), endM = q.end.getUTCMonth() + 1, out = [];
@@ -4105,6 +4105,34 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
     return out;
   }
 
+  /* debt quarterly (Reg 50 / 52 / 54 / 52(7)) and half-yearly report, for one quarter-end. Only quarters ending on or after DEBT_AUTO_FROM are filled by themselves; earlier ones need the owner's OK. */
+  var DEBT_AUTO_FROM = '2026-12-31';
+  function autoDebtQ(list, qEnd) {
+    var day = 86400000, endMs = qEnd.getTime(), out = {}, MNUM = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+    (list || []).forEach(function (f) {
+      var sub = (f.subcategory || '').toLowerCase(), head = (f.headline || '').toLowerCase(), all = sub + ' ' + head;
+      var key = null;
+      if (/52\s*\(\s*7\s*\)/.test(all)) key = 'dq527';
+      else if (/reg\.?\s*54\b/.test(sub) || /asset cover|security cover/.test(all)) key = 'dq54';
+      else if (/reg\.?\s*50\b/.test(sub)) key = 'dq50';
+      else if (/reg\.?\s*52\b/.test(sub)) key = 'dq52';
+      else if (/half yearly report/.test(sub)) key = 'mcirc';
+      if (!key) return;
+      var t = Date.parse(f.date + 'T00:00:00Z'); if (isNaN(t)) return;
+      var dd = (t - endMs) / day;
+      var from = key === 'dq50' ? -5 : 1, to = key === 'mcirc' ? 20 : 75;
+      if (dd < from || dd > to) return;
+      if (out[key] && f.date >= out[key].date) return;
+      var rec = { date: f.date, file: f.file || '' };
+      if (key === 'dq50') {
+        var m = /held on\s+(?:[a-z]+,\s*)?([a-z]+)\s+(\d{1,2}),?\s*(\d{4})/.exec(head);
+        if (m && MNUM[m[1]]) rec.extra = m[3] + '-' + (MNUM[m[1]] < 10 ? '0' : '') + MNUM[m[1]] + '-' + (+m[2] < 10 ? '0' : '') + +m[2];
+      }
+      out[key] = rec;
+    });
+    return out;
+  }
+
   var AUTO_KEYS = ['twc', 'dp74', 'reg29', 'ifin', 'monitor', 'investor', 'news', 'outcome', 'transcript', 'call'];
 
   /* BSE keeps today's attachments in AttachLive and older ones in AttachHis */
@@ -4207,6 +4235,17 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
         });
       });
       /* ---- debt (Reg 60 / Reg 57), month by month, from the debt scrip's own announcements ---- */
+      /* a new debt ISIN listed in config.json is added to the dashboard by itself */
+      if (j.debt_inst && j.debt_inst.length) {
+        var have = instruments();
+        j.debt_inst.forEach(function (x) {
+          if (!x.isin || have.some(function (h) { return h.isin === x.isin; })) return;
+          var firstM = '';
+          (j.debt || []).forEach(function (f) { if (String(f.scrip) === String(x.scrip) && f.date && (!firstM || f.date.slice(0, 7) < firstM)) firstM = f.date.slice(0, 7); });
+          D().instruments.push({ id: 'i' + Date.now() + have.length, isin: x.isin, bse: String(x.scrip), from: x.from || firstM || DEBT_FROM, to: x.to || '2029-08', day60: x.day60 || 9, day57: x.day57 || 30 });
+          have = instruments(); changed = true; invalidateCaches();
+        });
+      }
       if (j.debt && j.debt.length) {
         var insl = instruments();
         insl.forEach(function (ins) {
@@ -4218,6 +4257,32 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
           });
           if (!mine.length) return;
           var firstM = ins.from > DEBT_FROM ? ins.from : DEBT_FROM;
+          /* quarterly and half-yearly debt items (only quarters from DEBT_AUTO_FROM onwards) */
+          FYS.forEach(function (fy) {
+            quartersFor(fy).forEach(function (q) {
+              if (isoOf(q.end) < DEBT_AUTO_FROM) return;
+              var fq = autoDebtQ(mine, q.end);
+              Object.keys(fq).forEach(function (k) {
+                var rec = fq[k], id;
+                if (k === 'mcirc') {
+                  if (q.id !== 'q2' && q.id !== 'q4') return;
+                  id = keyOf(fy.id, 'dh' + (q.id === 'q2' ? 'h1' : 'h2'), 'mcirc');
+                } else id = keyOf(fy.id, 'dq' + q.id, k + '-' + ins.id);
+                if (isFuture(rec.date)) return;
+                if (d.subs[id] === rec.date) {
+                  if (rec.file && !d.autoFile[id]) { d.autoFile[id] = { d: rec.date, f: rec.file }; changed = true; }
+                } else if (!d.subs[id] && !d.autoSeen[id]) {
+                  d.subs[id] = rec.date; d.autoSeen[id] = 1; added++; changed = true;
+                  if (rec.file) d.autoFile[id] = { d: rec.date, f: rec.file };
+                }
+                if (k === 'dq50' && rec.extra) {
+                  var bk = fy.id + '-' + q.id;
+                  if (!d.dbm) d.dbm = {};
+                  if (!d.dbm[bk] && !d.autoSeen['dbm:' + bk]) { d.dbm[bk] = rec.extra; d.autoSeen['dbm:' + bk] = 1; changed = true; }
+                }
+              });
+            });
+          });
           var byKey = autoDebt(mine);
           Object.keys(byKey).forEach(function (k) {
             Object.keys(byKey[k]).forEach(function (mo) {
