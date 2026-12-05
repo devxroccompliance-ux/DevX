@@ -2952,7 +2952,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
         '<td class="sub" data-l="Submission date"><div class="sub__row">' +
           '<input type="text" inputmode="numeric" class="datein" maxlength="10" placeholder="dd/mm/yyyy" data-act="sub" data-id="' + r.id + '" value="' + (r.sub ? shortDate(parseISO(r.sub)) : '') + '" aria-label="Submission date, dd/mm/yyyy">' +
           '<span class="calwrap"><svg class="calico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><input type="date" class="calnative" data-cal="sub" data-id="' + r.id + '" value="' + esc(r.sub) + '"></span>' +
-        '</div></td>' +
+          pdfLinkFor(r.id, r.sub) + '</div></td>' +
         '<td class="web"><input type="checkbox" data-web="' + r.id + '"' + (D().web[r.id] ? ' checked' : '') + ' aria-label="Website updated"></td>' +
         '<td data-l="Status">' + statusPill(r.stt, r.due, r.sub) + '</td></tr>';
     }).join('') : '<tr><td colspan="6" class="empty">Nothing matches this view.</td></tr>';
@@ -4200,7 +4200,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
       var refill = /[?&]refill=1\b/.test(location.search);
       if (refill) {
         /* clear everything BSE can supply so it is refilled from BSE */
-        var clearKeys = AUTO_KEYS.concat(['recon']);
+        var clearKeys = AUTO_KEYS.slice();
         if (j.shp && j.shp.length) clearKeys.push('shp');
         if (j.igov && j.igov.length) clearKeys.push('igov');
         FYS.forEach(function (fy) {
@@ -4218,7 +4218,6 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
           var sh = autoQtr(j.shp, q.end), ig = autoQtr(j.igov, q.end);
           if (sh) found.shp = sh;
           if (ig) found.igov = ig;
-          if (found.dp74) found.recon = { date: found.dp74.date, file: found.dp74.file };   /* filed together with the Reg 74(5) certificate */
           Object.keys(found).forEach(function (k) {
             var rec = found[k], iso = rec.date, id = keyOf(fy.id, q.id, k);
             if (isFuture(iso)) return;
@@ -4235,6 +4234,31 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
         });
       });
       /* ---- debt (Reg 60 / Reg 57), month by month, from the debt scrip's own announcements ---- */
+      /* Reconciliation of share capital: the owner enters it by hand, so remove anything the sync filled earlier */
+      FYS.forEach(function (fy) {
+        quartersFor(fy).forEach(function (q) {
+          var rid = keyOf(fy.id, q.id, 'recon');
+          if (d.autoSeen[rid] || d.autoFile[rid]) { delete d.subs[rid]; delete d.autoSeen[rid]; delete d.autoFile[rid]; changed = true; }
+        });
+      });
+      /* annual items: Reg 24A secretarial compliance report (within 60 days after year end), large-entity initial disclosure (first 30 days of the year) */
+      FYS.forEach(function (fy) {
+        var yEnd = Date.UTC(fy.start + 1, 2, 31), yNext = Date.UTC(fy.start + 1, 3, 1), day = 86400000;
+        var best = {};
+        j.filings.forEach(function (f) {
+          var t = Date.parse(f.date + 'T00:00:00Z'); if (isNaN(t)) return;
+          var sub = (f.subcategory || '').toLowerCase(), all = sub + ' ' + (f.headline || '').toLowerCase(), key = null;
+          if (/24\s*\(?a\)?|annual secretarial compliance/.test(sub) && t > yEnd && t <= yEnd + 75 * day) key = 'a24a';
+          else if (/initial disclosure/.test(all) && /large corporate|large entit/.test(all) && t >= yNext && t <= yNext + 45 * day) key = 'alarge';
+          if (key && (!best[key] || f.date < best[key].date)) best[key] = { date: f.date, file: f.file || '' };
+        });
+        Object.keys(best).forEach(function (k) {
+          var rec = best[k], id = fy.id + '-annual-' + k;
+          if (isFuture(rec.date)) return;
+          if (d.subs[id] === rec.date) { if (rec.file && !d.autoFile[id]) { d.autoFile[id] = { d: rec.date, f: rec.file }; changed = true; } }
+          else if (!d.subs[id] && !d.autoSeen[id]) { d.subs[id] = rec.date; d.autoSeen[id] = 1; added++; changed = true; if (rec.file) d.autoFile[id] = { d: rec.date, f: rec.file }; }
+        });
+      });
       /* a new debt ISIN listed in config.json is added to the dashboard by itself */
       if (j.debt_inst && j.debt_inst.length) {
         var have = instruments();
