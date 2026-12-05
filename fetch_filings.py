@@ -206,12 +206,52 @@ def pdf_link(it):
     return "https://www.bseindia.com/xml-data/corpfiling/%s/%s" % ("AttachLive" if age <= 2 else "AttachHis", it["file"])
 
 
-def send_mail(cfg, subject, body):
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def period_for(lab, d):
+    """Which month / quarter / half-year a filing belongs to, from its BSE date."""
+    try:
+        dt = datetime.strptime(d, "%Y-%m-%d").date()
+    except ValueError:
+        return ""
+    if "Regulation 57" in lab or "Regulation 60" in lab:
+        return "%s %d" % (MONTHS[dt.month - 1], dt.year)
+    ends = [date(dt.year - 1, 12, 31), date(dt.year, 3, 31), date(dt.year, 6, 30), date(dt.year, 9, 30), date(dt.year, 12, 31)]
+    qe = max(e for e in ends if e < dt) if "Half Yearly" not in lab else max(e for e in ends if e < dt and e.month in (3, 9))
+    if "Half Yearly" in lab:
+        return "Half year ended %s %d" % (MONTHS[qe.month - 1], qe.year)
+    return "Quarter ended %s %d" % (MONTHS[qe.month - 1], qe.year)
+
+
+def mail_html(rows, synced):
+    th = "style=\"text-align:left;padding:8px 10px;background:#0f2a4a;color:#fff;font-size:13px\""
+    td = "style=\"padding:8px 10px;border-bottom:1px solid #dde3ea;font-size:13px;vertical-align:top\""
+    trs = ""
+    for lab, per, when, link in rows:
+        a = ("<a href=\"%s\" style=\"color:#1a56db;font-weight:600\">Open PDF</a>" % link) if link else "-"
+        trs += "<tr><td %s>%s</td><td %s>%s</td><td %s><b>%s</b></td><td %s>%s</td></tr>" % (td, lab, td, per, td, when, td, a)
+    return ("<div style=\"font-family:Segoe UI,Arial,sans-serif;color:#1b2430;max-width:760px\">"
+            "<p style=\"font-size:14px\">Dear Anjan,</p>"
+            "<p style=\"font-size:14px\">The following compliance submission date(s) were captured from BSE and updated on the "
+            "<b>Dev Accelerator Limited Compliance Calendar</b>.</p>"
+            "<table cellspacing=\"0\" cellpadding=\"0\" style=\"border-collapse:collapse;width:100%%\">"
+            "<tr><th %s>Compliance</th><th %s>Period</th><th %s>Submitted on BSE</th><th %s>Document</th></tr>%s</table>"
+            "<p style=\"font-size:13px;color:#4a5668\">Captured and updated on the dashboard: %s IST.<br>"
+            "Please open the PDF to verify. A date you type in the dashboard is never overwritten.</p>"
+            "<p style=\"font-size:13px\"><a href=\"https://devxroccompliance-ux.github.io/DevX-Compliance-Dashboard/\" style=\"color:#1a56db\">Open the Compliance Calendar</a></p>"
+            "<p style=\"font-size:12px;color:#7a8696\">Dev Accelerator Limited | BSE 544513 | NSE DEVX<br>Automated message from the compliance sync.</p></div>"
+            ) % (th, th, th, th, trs, synced)
+
+
+def send_mail(cfg, subject, body, html=None):
     msg = EmailMessage()
     msg["From"] = cfg["from"]
     msg["To"] = cfg.get("to") or cfg["from"]
     msg["Subject"] = subject
     msg.set_content(body)
+    if html:
+        msg.add_alternative(html, subtype="html")
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
         s.login(cfg["from"], cfg["app_password"].replace(" ", ""))
         s.send_message(msg)
@@ -256,20 +296,17 @@ def notify(filings, debt, shp, igov):
     if not fresh:
         return
     now = datetime.now().strftime("%d-%m-%Y %H:%M")
-    lines = ["Dashboard sync found %d new BSE filing(s) at %s. The dashboard fills these dates by itself within a few minutes.\n" % (len(fresh), now)]
+    rows, lines = [], ["Dear Anjan,", "", "The following compliance dates were captured from BSE and updated on the dashboard (%s IST):" % now, ""]
     for k, lab, it in sorted(fresh, key=lambda x: (x[2].get("date", ""), x[2].get("time", ""))):
         d = it.get("date", "")
-        when = "%s %s" % (d[8:10] + "-" + d[5:7] + "-" + d[:4] if len(d) == 10 else d, it.get("time", ""))
-        lines.append("- %s" % lab)
-        lines.append("  Submitted on BSE: %s" % when.strip())
-        if it.get("headline"):
-            lines.append("  BSE headline: %s" % it["headline"])
-        if pdf_link(it):
-            lines.append("  PDF: %s" % pdf_link(it))
-        lines.append("")
-    lines.append("Check the PDF if a date looks wrong. A date you type in the dashboard is never overwritten.")
+        when = ("%s-%s-%s" % (d[8:10], d[5:7], d[:4]) if len(d) == 10 else d) + (" " + it["time"][:5] if it.get("time") else "")
+        per = period_for(lab, d)
+        rows.append((lab, per, when.strip(), pdf_link(it)))
+        lines.append("%s | %s | Submitted on BSE: %s | %s" % (lab, per, when.strip(), pdf_link(it) or "-"))
+    subject = ("DevX Compliance Update: %s submitted on %s" % (rows[0][0].replace("Debt: ", ""), rows[0][2].split(" ")[0])
+               if len(rows) == 1 else "DevX Compliance Update: %d compliances updated" % len(rows))
     try:
-        send_mail(cfg, "DevX Compliance: %d new filing(s) updated" % len(fresh), "\n".join(lines))
+        send_mail(cfg, subject, "\n".join(lines), mail_html(rows, now))
     except Exception as exc:
         print("E-mail not sent (will retry next run): %s" % exc, file=sys.stderr)
         return
@@ -283,7 +320,9 @@ def main():
     if "--test-mail" in sys.argv:
         with open(MAIL_CFG, encoding="utf-8") as f:
             cfg = json.load(f)
-        send_mail(cfg, "DevX Compliance: test e-mail", "E-mail alerts are working. You will get a mail here every time a new BSE filing date is updated on the dashboard.")
+        now = datetime.now().strftime("%d-%m-%Y %H:%M")
+        rows = [("Debt: Regulation 60 - Intimation of Record Date (SAMPLE)", "December 2026", "07-12-2026 18:00", "https://www.bseindia.com/xml-data/corpfiling/AttachHis/88110edf-f475-4e3f-b8b0-08dbecfeb695.pdf")]
+        send_mail(cfg, "DevX Compliance Update: TEST e-mail (sample)", "Test e-mail. Real alerts look like this one.", mail_html(rows, now))
         print("Test e-mail sent to %s" % (cfg.get("to") or cfg["from"]))
         return
     end = date.today()
