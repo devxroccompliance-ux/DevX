@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
  "updated": "2026-12-05",
- "updated_at": "2026-12-05 14:23",
+ "updated_at": "2026-12-05 14:38",
  "filings": [
   {
    "id": "fc15d6a8-11a8-4d5b-8807-32cae8517c91",
@@ -1596,6 +1596,16 @@
    "category": "Company Update",
    "subcategory": "Analyst / Investor Meet",
    "file": "7553e603-59be-41b8-a3a7-f9b1b7f10a07.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "0ca32211-7cff-40ae-b277-6e64b09c53aa",
+   "date": "2026-12-05",
+   "time": "14:32:16",
+   "headline": "The company has fixed Regulation 60(2) Record Date Interest Payment / Redemption / Dividend for the purpose of",
+   "category": "Others",
+   "subcategory": "",
+   "file": "756fc4fa-f8cd-4b3d-96d7-9ffb4eb0924b.pdf",
    "scrip": "978033"
   }
  ],
