@@ -239,7 +239,7 @@ def mail_html(rows, synced):
             "<tr><th %s>Compliance</th><th %s>Period</th><th %s>Submitted on BSE</th><th %s>Document</th></tr>%s</table>"
             "<p style=\"font-size:13px;color:#4a5668\">Captured and updated on the dashboard: %s IST.<br>"
             "Please open the PDF to verify. A date you type in the dashboard is never overwritten.</p>"
-            "<p style=\"font-size:13px\"><a href=\"https://devxroccompliance-ux.github.io/DevX-Compliance-Dashboard/\" style=\"color:#1a56db\">Open the Compliance Calendar</a></p>"
+            "<p style=\"font-size:13px\"><a href=\"https://devxroccompliance-ux.github.io/devx/\" style=\"color:#1a56db\">Open the Compliance Calendar</a></p>"
             "<p style=\"font-size:12px;color:#7a8696\">Dev Accelerator Limited | BSE 544513 | NSE DEVX<br>Automated message from the compliance sync.</p></div>"
             ) % (th, th, th, th, trs, synced)
 
