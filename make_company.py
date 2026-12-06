@@ -24,7 +24,8 @@ sub(r"var DEFAULT_RECIPIENTS = \[[^\]]*\];", "var DEFAULT_RECIPIENTS = [];")
 sub(r"var DEFAULT_WEBAPP = '[^']*';", "var DEFAULT_WEBAPP = '';")
 sub(r"\n      /\* Reconciliation of share capital \(Reg 76 DP\).*?\n      \}\);\n", "\n", re.S)
 sub(r"      if \(!co \|\| String\(co\.bse\) !== String\(j\.scrip\)\) return;",
-    "      if (j.company && DEVX.name !== j.company) { DEVX.name = j.company; document.title = 'Compliance Calendar — ' + j.company; ensureDevx(); save(); render(); }\n"
+    "      var cn = String(j.company || '').replace(/[\\s\\-$]+$/, '');\n"
+    "      if (cn && DEVX.name !== cn) { DEVX.name = cn; document.title = 'Compliance Calendar — ' + cn; ensureDevx(); save(); render(); }\n"
     "      if (!co || String(co.bse) !== String(j.scrip)) return;")
 open("co/%s/index.html" % scrip, "w", encoding="utf-8").write(s)
 print("built co/%s/index.html" % scrip)

@@ -4199,7 +4199,8 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
       if (ageDays <= 2) bseBar('is-ok', 'BSE data last refreshed: <b>' + esc(shown) + '</b>', 'Live');
       else bseBar('is-off', 'BSE data last refreshed: <b>' + esc(shown) + '</b> · ' + ageDays + ' days ago, auto-sync is not running', 'Stale');
       var co = activeCompany();
-      if (j.company && DEVX.name !== j.company) { DEVX.name = j.company; document.title = 'Compliance Calendar — ' + j.company; ensureDevx(); save(); render(); }
+      var cn = String(j.company || '').replace(/[\s\-$]+$/, '');
+      if (cn && DEVX.name !== cn) { DEVX.name = cn; document.title = 'Compliance Calendar — ' + cn; ensureDevx(); save(); render(); }
       if (!co || String(co.bse) !== String(j.scrip)) return;
       var d = D();
       if (!d.subs) d.subs = {};
