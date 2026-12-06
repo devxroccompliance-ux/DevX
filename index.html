@@ -4229,6 +4229,10 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
             } else if (!d.subs[id] && !d.autoSeen[id]) {
               d.subs[id] = iso; d.autoSeen[id] = 1; added++; changed = true;
               if (rec.file) d.autoFile[id] = { d: iso, f: rec.file };
+            } else if (JUNE_2026[id] && d.subs[id] === JUNE_2026[id]) {
+              /* the old built-in June figure differs from what BSE shows: BSE is the source, so use its date and PDF */
+              d.subs[id] = iso; d.autoSeen[id] = 1; changed = true;
+              if (rec.file) d.autoFile[id] = { d: iso, f: rec.file };
             }
             var qk = fy.id + '-' + q.id;
             if (rec.extra && k === 'reg29' && !d.bm[qk] && !d.autoSeen['bm:' + qk]) { d.bm[qk] = rec.extra; d.autoSeen['bm:' + qk] = 1; changed = true; }
