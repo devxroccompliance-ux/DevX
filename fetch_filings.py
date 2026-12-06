@@ -317,6 +317,8 @@ def notify(filings, debt, shp, igov):
 
 
 def main():
+    if "--test-reminder" in sys.argv:
+        return
     if "--test-mail" in sys.argv:
         with open(MAIL_CFG, encoding="utf-8") as f:
             cfg = json.load(f)
@@ -429,3 +431,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    try:
+        import reminders
+        reminders.run(force="--test-reminder" in sys.argv)
+    except Exception as exc:      # reminders must never break the sync
+        print("Reminders skipped: %s" % exc, file=sys.stderr)
