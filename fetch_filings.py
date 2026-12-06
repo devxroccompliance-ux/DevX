@@ -19,8 +19,9 @@ SCRIP = os.environ.get("SCRIP", "544513")      # Dev Accelerator Limited
 DAYS_BACK = int(os.environ.get("DAYS_BACK", "500"))      # first run / new debt scrip: read this far back
 QUICK_DAYS = int(os.environ.get("QUICK_DAYS", "40"))     # normal run (every 10 minutes): only the latest days
 HEARTBEAT_MIN = 14                                      # rewrite the file at least this often so the dashboard time keeps moving
-OUT = "filings.json"
-CONFIG = "config.json"   # {"debt": [{"isin": "INE...", "scrip": "978033"}, ...]}  one line per debt ISIN
+OUT = os.environ.get("OUT", "filings.json")
+SECONDARY = os.environ.get("SECONDARY") == "1"   # another company run by the main one: no e-mails, no reminders, no backup
+CONFIG = os.environ.get("CONFIG", "config.json")   # {"debt": [{"isin": "INE...", "scrip": "978033"}, ...]}  one line per debt ISIN
 
 
 def load_debt_inst():
@@ -341,6 +342,8 @@ def send_mail(cfg, subject, body, html=None, attachments=None):
 
 def notify(filings, debt, shp, igov):
     """Mail every new compliance-related BSE filing once. Needs mail_config.json (made by setup_email.bat)."""
+    if SECONDARY:
+        return
     if not os.path.exists(MAIL_CFG):
         return
     try:
@@ -491,7 +494,8 @@ def main():
     print("Debt announcements: %d (scrips %s)" % (len(debt), ",".join(DEBT_SCRIPS)))
 
     filings = sorted(old.values(), key=lambda x: (x["date"], x["time"]))
-    payload = {"scrip": SCRIP, "filings": filings, "debt": debt, "debt_scrips": DEBT_SCRIPS, "debt_map": DEBT_MAP, "debt_inst": DEBT_INST,
+    company = next((str(r.get("SLONGNAME")).strip() for r in rows if r.get("SLONGNAME")), prev.get("company", ""))
+    payload = {"scrip": SCRIP, "company": company, "filings": filings, "debt": debt, "debt_scrips": DEBT_SCRIPS, "debt_map": DEBT_MAP, "debt_inst": DEBT_INST,
                "shp": lists["shp"], "igov": lists["igov"]}
     same = all(prev.get(k) == payload[k] for k in payload)
     try:
@@ -511,8 +515,41 @@ def main():
     notify(filings, debt, lists["shp"], lists["igov"])
 
 
+def run_extra_companies():
+    """Other companies listed in companies.json ([{"scrip": "526367"}]): each one is fetched into co/<scrip>/filings.json
+    (completely separate from the main dashboard) and pushed to GitHub."""
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    try:
+        with open(os.path.join(here, "companies.json"), encoding="utf-8") as f:
+            extra = [str(x["scrip"]).strip() for x in json.load(f) if x.get("scrip")]
+    except Exception:
+        return
+    for sc in extra:
+        folder = os.path.join("co", sc)
+        os.makedirs(os.path.join(here, folder), exist_ok=True)
+        cfgp = os.path.join(here, folder, "config.json")
+        if not os.path.exists(cfgp):
+            with open(cfgp, "w", encoding="utf-8") as f:
+                f.write('{"debt": []}')
+        env = dict(os.environ, SCRIP=sc, OUT=os.path.join(folder, "filings.json"), CONFIG=os.path.join(folder, "config.json"), SECONDARY="1")
+        try:
+            r = subprocess.run([sys.executable, os.path.join(here, "fetch_filings.py")], cwd=here, env=env, timeout=1500)
+            if r.returncode != 0:
+                print("Company %s: BSE fetch failed" % sc, file=sys.stderr)
+                continue
+            subprocess.run(["git", "add", os.path.join(folder, "filings.json")], cwd=here)
+            if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=here).returncode != 0:
+                subprocess.run(["git", "commit", "-m", "Update filings for %s" % sc], cwd=here)
+                subprocess.run(["git", "push"], cwd=here)
+        except Exception as exc:
+            print("Company %s skipped: %s" % (sc, exc), file=sys.stderr)
+
+
 if __name__ == "__main__":
     main()
+    if SECONDARY:
+        sys.exit(0)
     try:
         import reminders
         reminders.run(force="--test-reminder" in sys.argv)
@@ -522,3 +559,8 @@ if __name__ == "__main__":
         weekly_backup(force="--test-backup" in sys.argv)
     except Exception as exc:
         print("Backup skipped: %s" % exc, file=sys.stderr)
+    try:
+        if not any(a.startswith("--test") for a in sys.argv):
+            run_extra_companies()
+    except Exception as exc:
+        print("Extra companies skipped: %s" % exc, file=sys.stderr)
