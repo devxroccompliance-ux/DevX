@@ -4366,7 +4366,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
   save();
   render();
   autoFill();
-  var DEFAULT_WEBAPP = '';   /* shared register link: set once, then every device syncs without pasting */
+  var DEFAULT_WEBAPP = 'https://script.google.com/macros/s/AKfycbyTl48PgbtaqrHeyq3JteuTYF6IyacrFXnXIPT9AXEOSBH9WUHDEFzfclDVqo6c9lwS/exec';   /* shared register link: set once, then every device syncs without pasting */
   if (!S.remWebapp && DEFAULT_WEBAPP) S.remWebapp = DEFAULT_WEBAPP;
   if (S.remWebapp) { syncUI('busy', 'Reading the shared register…'); setTimeout(loadRemote, 250); }
   else syncUI('local');
