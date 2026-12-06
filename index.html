@@ -4213,6 +4213,8 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
         d.autoSeen = {}; d.autoFile = {};
       }
       var added = 0, changed = refill;
+      /* one-time repair: a shared/restored copy can carry 'already filled' flags while the dates themselves are missing */
+      if (!d.repair1) { d.autoSeen = {}; d.autoFile = {}; d.repair1 = 1; changed = true; }
       FYS.forEach(function (fy) {
         quartersFor(fy).forEach(function (q) {
           var found = autoMatch(j.filings, q.end);
