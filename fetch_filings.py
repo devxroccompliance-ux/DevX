@@ -245,10 +245,42 @@ def mail_html(rows, synced):
             ) % (th, th, th, th, trs, synced)
 
 
+WEBAPP = "https://script.google.com/macros/s/AKfycbyTl48PgbtaqrHeyq3JteuTYF6IyacrFXnXIPT9AXEOSBH9WUHDEFzfclDVqo6c9lwS/exec"
+
+
+def _token(cid="devx"):
+    h = 0
+    for ch in cid + "|reminders|v1":
+        h = (h * 31 + ord(ch)) & 0xFFFFFFFF
+        if h >= 0x80000000:
+            h -= 0x100000000
+    n, digs, out = abs(h), "0123456789abcdefghijklmnopqrstuvwxyz", ""
+    while n:
+        n, r = divmod(n, 36)
+        out = digs[r] + out
+    return "t" + (out or "0")
+
+
+def shared_recipients():
+    """e-mail addresses added in the dashboard (Email reminders box), read from the shared register"""
+    try:
+        import urllib.request
+        with urllib.request.urlopen(WEBAPP + "?token=" + _token(), timeout=20) as r:
+            j = json.loads(r.read().decode("utf-8"))
+        lst = ((j.get("state") or {}).get("remRecipients")) or []
+        return [x.strip() for x in lst if isinstance(x, str) and "@" in x]
+    except Exception:
+        return []
+
+
 def send_mail(cfg, subject, body, html=None):
     msg = EmailMessage()
     msg["From"] = cfg["from"]
-    msg["To"] = cfg.get("to") or cfg["from"]
+    to = [x.strip() for x in (cfg.get("to") or cfg["from"]).split(",") if x.strip()]
+    for x in shared_recipients():
+        if x.lower() not in [y.lower() for y in to]:
+            to.append(x)
+    msg["To"] = ", ".join(to)
     msg["Subject"] = subject
     msg.set_content(body)
     if html:
