@@ -3,3 +3,5 @@ notified.json
 auto_update.log
 __pycache__/
 reminded.json
+backups/
+backup_state.json

@@ -261,19 +261,68 @@ def _token(cid="devx"):
     return "t" + (out or "0")
 
 
-def shared_recipients():
-    """e-mail addresses added in the dashboard (Email reminders box), read from the shared register"""
+def shared_state():
+    """the whole shared register (everything the team entered in the dashboard), or None"""
     try:
         import urllib.request
-        with urllib.request.urlopen(WEBAPP + "?token=" + _token(), timeout=20) as r:
+        with urllib.request.urlopen(WEBAPP + "?token=" + _token(), timeout=30) as r:
             j = json.loads(r.read().decode("utf-8"))
-        lst = ((j.get("state") or {}).get("remRecipients")) or []
-        return [x.strip() for x in lst if isinstance(x, str) and "@" in x]
+        return j.get("state") or None
     except Exception:
-        return []
+        return None
 
 
-def send_mail(cfg, subject, body, html=None):
+def shared_recipients():
+    """e-mail addresses added in the dashboard (Email reminders box), read from the shared register"""
+    lst = (shared_state() or {}).get("remRecipients") or []
+    return [x.strip() for x in lst if isinstance(x, str) and "@" in x]
+
+
+BACKUP_STATE = "backup_state.json"
+
+
+def weekly_backup(force=False):
+    """Once a week (Monday onwards, after 09:30): save the shared register as backups/register-YYYY-MM-DD.json
+    on this PC, keep the last 12, and e-mail the file to the recipients. The dashboard's Restore button reads it."""
+    now = datetime.now()
+    week = "%d-W%02d" % now.isocalendar()[:2]
+    try:
+        with open(BACKUP_STATE, encoding="utf-8") as f:
+            last = json.load(f).get("week")
+    except Exception:
+        last = None
+    if not force and (last == week or (now.hour, now.minute) < (9, 30)):
+        return
+    st = shared_state()
+    if not st or not st.get("data"):
+        print("Backup skipped: shared register not reachable or empty.")
+        return
+    os.makedirs("backups", exist_ok=True)
+    name = "register-%s.json" % now.strftime("%Y-%m-%d")
+    path = os.path.join("backups", name)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(st, f, ensure_ascii=False, indent=1)
+    for old in sorted(x for x in os.listdir("backups") if x.startswith("register-"))[:-12]:
+        os.remove(os.path.join("backups", old))
+    with open(BACKUP_STATE, "w", encoding="utf-8") as f:
+        json.dump({"week": week}, f)
+    if os.path.exists(MAIL_CFG):
+        try:
+            with open(MAIL_CFG, encoding="utf-8") as f:
+                cfg = json.load(f)
+            body = ("Dear Sir / Madam,\n\nPlease find attached the weekly backup of the Dev Accelerator Limited Compliance Calendar "
+                    "(all dates entered by the team). To restore: open the dashboard, press Restore and choose this file.\n\n"
+                    "Regards,\nCompliance Team\nDev Accelerator Limited")
+            send_mail(cfg, "Dev Accelerator Limited - Compliance Calendar Weekly Backup", body, None,
+                      [(name, json.dumps(st, ensure_ascii=False, indent=1).encode("utf-8"))])
+            print("Weekly backup saved and e-mailed: %s" % path)
+            return
+        except Exception as exc:
+            print("Backup e-mail not sent: %s" % exc, file=sys.stderr)
+    print("Weekly backup saved: %s" % path)
+
+
+def send_mail(cfg, subject, body, html=None, attachments=None):
     msg = EmailMessage()
     msg["From"] = cfg["from"]
     to = [x.strip() for x in (cfg.get("to") or cfg["from"]).split(",") if x.strip()]
@@ -285,6 +334,8 @@ def send_mail(cfg, subject, body, html=None):
     msg.set_content(body)
     if html:
         msg.add_alternative(html, subtype="html")
+    for fname, data in (attachments or []):
+        msg.add_attachment(data, maintype="application", subtype="json", filename=fname)
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
         s.login(cfg["from"], cfg["app_password"].replace(" ", ""))
         s.send_message(msg)
@@ -469,3 +520,7 @@ if __name__ == "__main__":
         reminders.run(force="--test-reminder" in sys.argv)
     except Exception as exc:      # reminders must never break the sync
         print("Reminders skipped: %s" % exc, file=sys.stderr)
+    try:
+        weekly_backup(force="--test-backup" in sys.argv)
+    except Exception as exc:
+        print("Backup skipped: %s" % exc, file=sys.stderr)

@@ -193,7 +193,35 @@ def stream_of(r):
     return "Debt" if r["name"].startswith(("Regulation 60", "Regulation 57", "Regulation 50", "Regulation 52", "Regulation 54")) else "Equity"
 
 
-def html(rows, now):
+def recent_filed(j, today, days=7):
+    """filings captured from BSE in the last few days: (stream, label, period, date, pdf link)"""
+    out = []
+    for lst, debt in ((j.get("filings", []), False), (j.get("debt", []), True)):
+        for it in lst:
+            dt = d(it.get("date", ""))
+            if not dt or not 0 <= (today - dt).days <= days:
+                continue
+            lab = F.label_for(it, debt)
+            if lab:
+                out.append(("Debt" if debt else "Equity", lab, F.period_for(lab, it["date"]), dt.strftime("%d-%m-%Y"), F.pdf_link(it)))
+    return sorted(out, key=lambda x: (x[0], x[3]))
+
+
+def recent_html(recent):
+    if not recent:
+        return ""
+    th = 'style="text-align:left;padding:8px 10px;background:#e8f0e8;color:#1b2430;font-size:13px"'
+    td = 'style="padding:8px 10px;border-bottom:1px solid #dde3ea;font-size:13px;vertical-align:top"'
+    trs = ""
+    for st, lab, per, dt, link in recent:
+        a = ('<a href="%s" style="color:#1a56db;font-weight:600">Open PDF</a>' % link) if link else "-"
+        trs += "<tr><td %s>%s</td><td %s>%s</td><td %s>%s</td><td %s><b>%s</b></td><td %s>%s</td></tr>" % (td, st, td, lab, td, per, td, dt, td, a)
+    return ('<div style="margin:22px 0 6px;font-size:15px;font-weight:700;color:#116329">Recently filed on BSE (last 7 days)</div>'
+            '<table cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%%"><tr><th %s>Stream</th><th %s>Compliance</th><th %s>Period</th><th %s>Submitted</th><th %s>Document</th></tr>%s</table>'
+            ) % (th, th, th, th, th, trs)
+
+
+def html(rows, now, recent=None):
     t = datetime.strptime(now[:10], "%d-%m-%Y")
     today_txt = "%d %s %d" % (t.day, F.MONTHS_FULL[t.month - 1], t.year)
     th = 'style="text-align:left;padding:8px 10px;background:#0f2a4a;color:#fff;font-size:13px"'
@@ -213,7 +241,7 @@ def html(rows, now):
     return ('<div style="font-family:Segoe UI,Arial,sans-serif;color:#1b2430;max-width:760px">'
             '<p style="font-size:14px">Dear Sir / Madam,</p>'
             '<p style="font-size:14px">The following filings for <b>Dev Accelerator Limited</b> are pending as on ' + today_txt + '. Please arrange them within the dates shown.</p>'
-            + tables +
+            + tables + recent_html(recent) +
             '<p style="font-size:14px;margin-top:22px">Regards,<br>Compliance Team<br>Dev Accelerator Limited</p></div>'
             )
 
@@ -245,6 +273,7 @@ def run(force=False):
     with open(F.OUT, encoding="utf-8") as f:
         j = json.load(f)
     rows = due_list(build(j, now.date()), now.date())
+    recent = recent_filed(j, now.date())
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump({"last": now.date().isoformat()}, f)
     sample = False
@@ -264,7 +293,7 @@ def run(force=False):
     subject = "Dev Accelerator Limited - Compliances Reminder"
     text = "\n".join("[%s] %s | %s | due %s" % (stream_of(r), r["name"], r["period"], r["due"].strftime("%d-%m-%Y")) for r in sorted(rows, key=stream_of))
     try:
-        F.send_mail(cfg, subject, "Compliances not yet filed on BSE:\n" + text, html(rows, now.strftime("%d-%m-%Y %H:%M")))
+        F.send_mail(cfg, subject, "Compliances not yet filed on BSE:\n" + text, html(rows, now.strftime("%d-%m-%Y %H:%M"), recent))
         print("Reminder e-mail sent (%d items)." % len(rows))
     except Exception as exc:
         os.remove(STATE)
