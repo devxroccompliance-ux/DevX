@@ -194,6 +194,8 @@ def stream_of(r):
 
 
 def html(rows, now):
+    t = datetime.strptime(now[:10], "%d-%m-%Y")
+    today_txt = "%d %s %d" % (t.day, F.MONTHS_FULL[t.month - 1], t.year)
     th = 'style="text-align:left;padding:8px 10px;background:#0f2a4a;color:#fff;font-size:13px"'
     td = 'style="padding:8px 10px;border-bottom:1px solid #dde3ea;font-size:13px;vertical-align:top"'
     def block(title, colour, part):
@@ -209,12 +211,10 @@ def html(rows, now):
     db = [r for r in rows if stream_of(r) == "Debt"]
     tables = block("Equity compliances", "#0f2a4a", eq) + block("Debt compliances", "#7a3b00", db)
     return ('<div style="font-family:Segoe UI,Arial,sans-serif;color:#1b2430;max-width:760px">'
-            '<p style="font-size:14px">Dear Anjan,</p>'
-            '<p style="font-size:14px">These compliances of <b>Dev Accelerator Limited</b> are <b>not yet shown as filed on BSE</b> and are due soon or overdue.</p>'
+            '<p style="font-size:14px">Dear Sir / Madam,</p>'
+            '<p style="font-size:14px">The following filings for <b>Dev Accelerator Limited</b> are pending as on ' + today_txt + '. Please arrange them within the dates shown.</p>'
             + tables +
-            '<p style="font-size:13px;color:#4a5668">Checked against BSE on ' + now + ' IST. Once the filing appears on BSE it drops off this list by itself.</p>'
-            '<p style="font-size:13px"><a href="https://devxroccompliance-ux.github.io/DevX/" style="color:#1a56db">Open the Compliance Calendar</a></p>'
-            '<p style="font-size:12px;color:#7a8696">Covers: Trading Window, Shareholding Pattern, Integrated Governance, Reg 74(5), Financial Results, and debt Reg 60 / 57 / 50 / 52 / 54 / 52(7). Items you enter by hand (Reconciliation, NSDL, manual entries) are not tracked here.</p></div>'
+            '<p style="font-size:14px;margin-top:22px">Regards,<br>Compliance Team<br>Dev Accelerator Limited</p></div>'
             )
 
 
@@ -261,8 +261,7 @@ def run(force=False):
         cfg = json.load(f)
     over = sum(1 for r in rows if r["days"] < 0)
     ne = sum(1 for r in rows if stream_of(r) == "Equity")
-    subject = ("DevX Compliance Reminder: TEST (sample)" if sample
-               else "DevX Compliance Reminder: Equity %d | Debt %d (%d overdue)" % (ne, len(rows) - ne, over))
+    subject = "Dev Accelerator Limited - Compliances Reminder"
     text = "\n".join("[%s] %s | %s | due %s" % (stream_of(r), r["name"], r["period"], r["due"].strftime("%d-%m-%Y")) for r in sorted(rows, key=stream_of))
     try:
         F.send_mail(cfg, subject, "Compliances not yet filed on BSE:\n" + text, html(rows, now.strftime("%d-%m-%Y %H:%M")))

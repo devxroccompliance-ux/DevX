@@ -206,6 +206,7 @@ def pdf_link(it):
     return "https://www.bseindia.com/xml-data/corpfiling/%s/%s" % ("AttachLive" if age <= 2 else "AttachHis", it["file"])
 
 
+MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
