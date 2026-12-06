@@ -3458,6 +3458,19 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
                     : 'Local copy — paste the web app link under Email reminders to share this register');
   }
 
+  /* "06 Dec, 05:24 PM" from the shared script -> "06-12-2026 17:24", same style as the BSE refresh time */
+  function fmtAt(at) {
+    var m = /^(\d{1,2})\s+([A-Za-z]{3}),?\s+(\d{1,2}):(\d{2})\s*([AP]M)?$/i.exec(String(at).trim());
+    if (!m) return at;
+    var mon = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[2].toLowerCase());
+    if (mon < 0) return at;
+    var hh = +m[3];
+    if (m[5]) { hh = hh % 12 + (/p/i.test(m[5]) ? 12 : 0); }
+    function z(n) { return (n < 10 ? '0' : '') + n; }
+    var yr = new Date().getFullYear();
+    return z(+m[1]) + '-' + z(mon + 1) + '-' + yr + ' ' + z(hh) + ':' + m[4];
+  }
+
   function applyRemote(state, by, at) {
     if (!state || !state.data || !state.companies) return;
     _applying = true;
@@ -3475,7 +3488,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
     save(); render();
     _applying = false;
     setTimeout(autoFill, 50);   /* the shared copy may predate the latest BSE fill: refill dates + PDFs from BSE data */
-    syncUI('ok', 'Last updated by <b>' + esc(by || 'someone') + '</b>' + (at ? ' · ' + esc(at) : ''));
+    syncUI('ok', 'Last updated by <b>' + esc(by || 'someone') + '</b>' + (at ? ' · <b>' + esc(fmtAt(at)) + '</b>' : ''));
   }
 
   window.__complianceState = function (payload) {
