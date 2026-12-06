@@ -1,0 +1,1231 @@
+{
+ "scrip": "526367",
+ "updated": "2026-12-06",
+ "updated_at": "2026-12-06 17:34",
+ "company": "Ganesh Housing Ltd-$",
+ "filings": [
+  {
+   "id": "99892454-150c-45a8-b005-fa8853634942",
+   "date": "2025-08-13",
+   "time": "14:58:10",
+   "headline": "Annual Report (including Notice) of 34th Annual General Meeting of the Company for the financial year 2024-2025",
+   "category": "Others",
+   "subcategory": "Reg. 34 (1) Annual Report",
+   "file": "1603081b-35cc-4638-bb6a-4595288a50e6.pdf"
+  },
+  {
+   "id": "868ec0ee-33e3-4631-a3ba-61c170e5a088",
+   "date": "2025-08-13",
+   "time": "15:06:27",
+   "headline": "Notice of 34th Annual General Meeting of the Company",
+   "category": "AGM/EGM",
+   "subcategory": "AGM",
+   "file": "44f69567-eeba-4b3a-9bd7-387eb4d80b76.pdf"
+  },
+  {
+   "id": "5c61017f-8fb6-4121-81e7-9f3c373908c0",
+   "date": "2025-08-13",
+   "time": "15:21:23",
+   "headline": "Business Responsibility & Sustainability Report for the financial year 2024-2025",
+   "category": "Others",
+   "subcategory": "Business Responsibility and Sustainability Reporting (BRSR)",
+   "file": "df3af879-f26f-44db-b2d8-cf316c658baa.pdf"
+  },
+  {
+   "id": "eac13f09-6e28-4b13-bb64-af7561e9a840",
+   "date": "2025-08-14",
+   "time": "13:26:22",
+   "headline": "Newspaper Advertisements - Notice for 34th Annual General Meeting, Record Date and E-voting Information",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "4e017a38-f31e-49b7-a9c8-42cc9fdc825b.pdf"
+  },
+  {
+   "id": "d83ffa1c-32bd-4a1c-9baa-542e215a3c4a",
+   "date": "2025-08-14",
+   "time": "15:15:30",
+   "headline": "Intimation of Change of Name of the Company from Ganesh Housing Corporation Limited to Ganesh Housing Limited with effect from August 14, 2025",
+   "category": "Company Update",
+   "subcategory": "Change of Name",
+   "file": "b205917c-00da-4b69-9fe3-830092a5d156.pdf"
+  },
+  {
+   "id": "f6d9b0e3-cba5-4508-8f15-81e510b45bbd",
+   "date": "2025-08-14",
+   "time": "15:55:33",
+   "headline": "Intimation of Change in name of the Company from Ganesh Housing Corporation Limited to Ganesh Housing Limited and consequent alteration in Memorandum and Articles of Association of the Company",
+   "category": "Company Update",
+   "subcategory": "Amendments to Memorandum & Articles of Association",
+   "file": "db410c92-82a9-48fa-bf14-f132a11b9b11.pdf"
+  },
+  {
+   "id": "5207dde0-4bbc-430a-a48c-d87809c8d4c7",
+   "date": "2025-08-14",
+   "time": "19:33:19",
+   "headline": "Communication to Shareholders - Deduction of Tax at Source on Dividend",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "6f20df20-793c-4b3d-844a-4feaf152f896.pdf"
+  },
+  {
+   "id": "ba1b6053-a889-4dae-a9e2-07cdc3dc20d1",
+   "date": "2025-08-26",
+   "time": "18:02:24",
+   "headline": "Publication of Newspaper Advertisements under Investor Education and Protection Fund Rules",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "e21c1103-4b93-442f-aefc-1f761bafe97e.pdf"
+  },
+  {
+   "id": "bbd565b8-a26d-4145-8fa0-6db18afc6b5d",
+   "date": "2025-09-08",
+   "time": "18:06:26",
+   "headline": "Proceedings of 34th Annual General Meeting of the Company held on Monday September 08, 2025",
+   "category": "AGM/EGM",
+   "subcategory": "AGM",
+   "file": "dfc62d8b-3180-44e0-b709-cf75f228ca53.pdf"
+  },
+  {
+   "id": "80187fea-645d-4aae-8385-238980e96baf",
+   "date": "2025-09-09",
+   "time": "18:35:51",
+   "headline": "Disclosure of Voting results - 34th Annual General Meeting of the Company",
+   "category": "AGM/EGM",
+   "subcategory": "AGM",
+   "file": "899c968a-af10-4d9e-b1eb-84713d24b0f4.pdf"
+  },
+  {
+   "id": "7719f454-6c7b-4cd4-a9f9-9c7a6963b0d0",
+   "date": "2025-09-09",
+   "time": "18:41:53",
+   "headline": "Scrutinizer''s Report for the 34th Annual General Meeting of the Company",
+   "category": "AGM/EGM",
+   "subcategory": "AGM",
+   "file": "94fe9859-6ffc-4ce9-8d7b-a878131bf6f4.pdf"
+  },
+  {
+   "id": "17db8fe4-a542-4c86-8dec-15fb35128812",
+   "date": "2025-09-17",
+   "time": "16:22:52",
+   "headline": "Disclosure under Regulation 30 of SEBI Listing Regulations",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "b88ee252-0212-42c1-b010-9cf369538bff.pdf"
+  },
+  {
+   "id": "c8ff76e6-d917-4d4c-ad42-46c5098860c9",
+   "date": "2025-09-30",
+   "time": "11:44:39",
+   "headline": "Closure of Trading Window",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Closure of Trading Window",
+   "file": "b30b547e-55e7-4337-bdb7-8807b8fe5dc9.pdf"
+  },
+  {
+   "id": "3742bb5f-5518-42c2-a175-5f63a4ea4166",
+   "date": "2025-10-09",
+   "time": "14:41:30",
+   "headline": "Certificate under Regulation 74 (5) of SEBI (Depositories and Participants) Regulations, 2018 for quarter ended September 30, 2025",
+   "category": "Company Update",
+   "subcategory": "Certificate under Reg. 74 (5) of SEBI (DP) Regulations, 2018",
+   "file": "b5477571-0b43-477f-aec4-e1f3c9d1d2c6.pdf"
+  },
+  {
+   "id": "9a2a4b12-9e6a-4424-8847-a70f36d935d0",
+   "date": "2025-10-30",
+   "time": "15:13:49",
+   "headline": "Ganesh Housing Ltd-has informed BSE that the meeting of the Board of Directors of the Company is scheduled on 06/11/2025 ,inter alia, to consider and approve the Standalone and Consolidated ....",
+   "category": "Board Meeting",
+   "subcategory": "Board Meeting",
+   "file": "8a9df663-f6b3-471b-ae58-14cbf545e9eb.pdf"
+  },
+  {
+   "id": "cc7ac5bd-3668-4f9c-b721-cb7527e43d17",
+   "date": "2025-11-04",
+   "time": "13:04:45",
+   "headline": "Schedule of Q2 FY26 Earnings Conference Call to be held on Monday, November 10, 2025",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "0ed9ea1c-7e26-4848-832c-ee33bdfb4819.pdf"
+  },
+  {
+   "id": "ad571508-a367-40d1-8761-984b453f8d5a",
+   "date": "2025-11-06",
+   "time": "15:25:34",
+   "headline": "Outcome of Board Meeting held on November 06,2025",
+   "category": "Board Meeting",
+   "subcategory": "Outcome of Board Meeting",
+   "file": "595c747d-b462-4074-a27b-71bb656e7161.pdf"
+  },
+  {
+   "id": "975ca12d-c436-48a7-8e22-a8fd699489e4",
+   "date": "2025-11-06",
+   "time": "15:31:03",
+   "headline": "Unaudited Standalone & Consolidated Results for the quarter and half year ended September 30, 2025",
+   "category": "Result",
+   "subcategory": "Financial Results",
+   "file": "9bad73cf-094d-4e81-8989-571b026e297f.pdf"
+  },
+  {
+   "id": "bd9a7df2-58f9-494d-b405-e0dbc12a3ddd",
+   "date": "2025-11-06",
+   "time": "15:42:04",
+   "headline": "The Board of Directors of the Company has approved the Scheme of Amalgamation of Gatil Properties Private Limited (Wholly -Owned Subsidiary Company) with the Company",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "436154bb-2528-47ea-9e3d-ad2b7d14a8d1.pdf"
+  },
+  {
+   "id": "decc9fe4-4fb2-4b58-87cc-8fb19400bdda",
+   "date": "2025-11-07",
+   "time": "12:05:40",
+   "headline": "Q2 FY26 Earnings Presentation",
+   "category": "Company Update",
+   "subcategory": "Investor Presentation",
+   "file": "18dd350a-5416-4592-8a5d-d569d6f07427.pdf"
+  },
+  {
+   "id": "c373827a-f90e-4538-94f4-212a627fe7a4",
+   "date": "2025-11-07",
+   "time": "14:55:13",
+   "headline": "Publication of Newspaper Advertisements - Unaudited Financial Results for the quarter and half year ended September 30, 2025",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "6f17c0fe-4dac-4b17-9495-e19fb42e68e0.pdf"
+  },
+  {
+   "id": "9cf5aba3-1d13-437d-87fe-079404465208",
+   "date": "2025-11-10",
+   "time": "18:01:39",
+   "headline": "Audio Recording of Q2 FY26 Earnings Call pertaining to the Unaudited Financial Results of the Company for the quarter and half year ended September 30, 2025",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "0721f561-6716-400f-ac5b-f18f29932d88.pdf"
+  },
+  {
+   "id": "e9e597d4-c11d-4f3d-bb36-cce375a4ed79",
+   "date": "2025-11-13",
+   "time": "16:37:40",
+   "headline": "Transcript of Q2 FY26 Earnings Conference Call dated November 10, 2025",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "c7a1484a-9e92-4ae4-afa2-0598ec83877d.pdf"
+  },
+  {
+   "id": "98717360-8590-44b4-9958-c4eb2869ac9d",
+   "date": "2025-11-28",
+   "time": "13:25:14",
+   "headline": "The Exchange has sought clarification from Ganesh Housing Ltd on November 28, 2025, with reference to Movement in Volume. <BR><BR>The reply is awaited.",
+   "category": "Company Update",
+   "subcategory": "Clarification",
+   "file": ""
+  },
+  {
+   "id": "898e3a6f-7e6f-4d43-9e10-3de660515fa0",
+   "date": "2025-11-28",
+   "time": "14:20:02",
+   "headline": "Reply to the Clarification sought on Increase in Volume of Security of the Company",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "f5a2597c-d385-4f29-a746-04b7ba595b31.pdf"
+  },
+  {
+   "id": "7a5c45bc-0bd5-467c-9685-c9e9816f8808",
+   "date": "2025-12-05",
+   "time": "13:49:19",
+   "headline": "Intimation regarding Approval of Scheme of Arrangement under Regulation 30 of the SEBI (Listing Obligations and Disclosures Requirements) Regulations, 2015",
+   "category": "Company Update",
+   "subcategory": "Scheme of Arrangement",
+   "file": "1fe0dd11-3f1f-4375-a2e0-adbe7f5e3491.pdf"
+  },
+  {
+   "id": "55f3ef02-74c2-4f11-90c4-a525d67872ab",
+   "date": "2025-12-05",
+   "time": "14:34:13",
+   "headline": "Intimation regarding Approval of Scheme of Arrangement under Regulation 30 of the SEBI (Listing Obligations and Disclosures Requirements) Regulations, 2015",
+   "category": "Others",
+   "subcategory": "Outcome without intimation",
+   "file": "9319b958-a235-4c2d-872a-2aa4c6b155db.pdf"
+  },
+  {
+   "id": "419ec1ff-1f32-4fc9-bc84-cf303e20f18e",
+   "date": "2025-12-27",
+   "time": "14:57:16",
+   "headline": "Closure of Trading Window",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Closure of Trading Window",
+   "file": "b3ebf2fc-2e6e-4cf7-a6de-8b6c21030c34.pdf"
+  },
+  {
+   "id": "92e50de6-d83a-441c-b12c-1a058a1315f4",
+   "date": "2026-01-07",
+   "time": "18:01:26",
+   "headline": "Certificate under Regulation 74 (5) of SEBI (Depositories and Participants) Regulations, 2018 for quarter ended December 31, 2025",
+   "category": "Company Update",
+   "subcategory": "Certificate under Reg. 74 (5) of SEBI (DP) Regulations, 2018",
+   "file": "4ed0b15f-ddbc-4264-9f36-07b4028d0000.pdf"
+  },
+  {
+   "id": "6f40c228-e0a9-4ce1-8d6a-e9c6fad7fa71",
+   "date": "2026-01-30",
+   "time": "12:11:59",
+   "headline": "Ganesh Housing Ltd-has informed BSE that the meeting of the Board of Directors of the Company is scheduled on 06/02/2026 ,inter alia, to consider and approve the Standalone and Consolidated ....",
+   "category": "Board Meeting",
+   "subcategory": "Board Meeting",
+   "file": "2dc89b17-e1cf-418d-823e-3bd20a4ec6ea.pdf"
+  },
+  {
+   "id": "51d69a9c-4f7a-4f90-919f-1cfc170f4304",
+   "date": "2026-02-03",
+   "time": "17:23:14",
+   "headline": "Schedule of Q3 FY26 Earnings Conference Call to be held on Monday, February 09, 2026 at 1600 hrs IST (4:00 PM IST)",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "3d94e686-d2a8-46f2-8ef8-117a82a8b9e0.pdf"
+  },
+  {
+   "id": "c827dde7-edb5-47ed-bf22-53ac59f6bb45",
+   "date": "2026-02-06",
+   "time": "12:45:25",
+   "headline": "Outcome of the Board Meeting held on February 06, 2026",
+   "category": "Board Meeting",
+   "subcategory": "Outcome of Board Meeting",
+   "file": "fc390210-4b82-4200-85e5-4bacef6945f9.pdf"
+  },
+  {
+   "id": "dff638d9-908d-4b2e-a4c7-75f7535c3b98",
+   "date": "2026-02-06",
+   "time": "12:52:38",
+   "headline": "The Standalone and Consolidated Unaudited Financial Results (IND AS) for the quarter and nine months ended December 31, 2025",
+   "category": "Result",
+   "subcategory": "Financial Results",
+   "file": "401b621f-be07-4935-8b27-a5010aa1b3e1.pdf"
+  },
+  {
+   "id": "709d8884-2dad-45a4-b116-05b70ee61e05",
+   "date": "2026-02-06",
+   "time": "13:01:31",
+   "headline": "Q3 FY26 Earnings Presentation",
+   "category": "Company Update",
+   "subcategory": "Investor Presentation",
+   "file": "d5e0f1a3-5cc3-4e26-8e43-63c0d3293370.pdf"
+  },
+  {
+   "id": "1ce95b8f-985a-423d-89b7-c98bde726ade",
+   "date": "2026-02-07",
+   "time": "16:54:22",
+   "headline": "Publication of Newspaper Advertisements - Unaudited Financial Results for the quarter and nine months ended December 31, 2025",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "6729930f-9316-490c-9ae2-215e6ebee8f5.pdf"
+  },
+  {
+   "id": "43da9d2f-9631-4491-9847-0d9eae41be09",
+   "date": "2026-02-09",
+   "time": "19:05:46",
+   "headline": "Audio Recording of Q3 FY26 Earnings Call pertaining to the Unaudited Financial Results of the Company for the quarter and nine months ended DECEMBER 31, 2025",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "3a9105d3-802f-4469-8a0a-22019a9faa07.pdf"
+  },
+  {
+   "id": "8f438690-0c39-452c-be99-1e33ca166531",
+   "date": "2026-02-12",
+   "time": "14:26:13",
+   "headline": "Transcript of Q3 FY26 Earnings Conference Call dated February 09, 2026",
+   "category": "Company Update",
+   "subcategory": "Earnings Call Transcript",
+   "file": "539228b0-6394-4abc-a2de-4a22bea8473c.pdf"
+  },
+  {
+   "id": "beba7742-05a3-4253-b1bc-5f7c57e13bbe",
+   "date": "2026-02-18",
+   "time": "15:47:45",
+   "headline": "Publication of Newspaper Advertisements - Special Window for transfer and dematerialisation of physical equity shares",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "353c9894-9b1f-4ba4-8f59-9b27bb011989.pdf"
+  },
+  {
+   "id": "7fcd9117-69f4-422d-8e4e-fa91c4311356",
+   "date": "2026-03-25",
+   "time": "17:33:23",
+   "headline": "Closure of Trading Window",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Closure of Trading Window",
+   "file": "c46729d4-a7cf-474a-8419-09c276a92038.pdf"
+  },
+  {
+   "id": "3cce6af4-66e8-4886-8f4d-f1c9bc8721d1",
+   "date": "2026-04-10",
+   "time": "18:00:58",
+   "headline": "Certificate under Regulation 74 (5) of SEBI (Depositories and Participants) Regulations, 2018 for quarter ended March 31, 2026",
+   "category": "Company Update",
+   "subcategory": "Certificate under Reg. 74 (5) of SEBI (DP) Regulations, 2018",
+   "file": "c6327aa9-bba9-4e78-a2d5-18f8897488a7.pdf"
+  },
+  {
+   "id": "c340c841-1693-4708-9a23-17d5f5d41a70",
+   "date": "2026-05-22",
+   "time": "16:35:58",
+   "headline": "Ganesh Housing Ltd-has informed BSE that the meeting of the Board of Directors of the Company is scheduled on 29/05/2026 ,inter alia, to consider and approve the Audited Standalone and ....",
+   "category": "Board Meeting",
+   "subcategory": "Board Meeting",
+   "file": "90abbc95-3808-44be-90db-afb7efdf107e.pdf"
+  },
+  {
+   "id": "29fa59d6-dcaf-4a18-b183-7cdbee5385b6",
+   "date": "2026-05-26",
+   "time": "16:23:25",
+   "headline": "Schedule of Q4 FY 26 Earnings Conference Call to be held on Monday, June 01, 2026",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "58e0fe7a-e411-436e-8154-24be099092e9.pdf"
+  },
+  {
+   "id": "e7f78553-eaf7-4607-a03a-8f83e38bc1c1",
+   "date": "2026-05-26",
+   "time": "16:37:48",
+   "headline": "Publication of Newspaper Advertisements - Special Window for Transfer and Dematerialisation of Physical Equity Shares",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "9012aaba-d7e6-40db-bacb-22b3607545aa.pdf"
+  },
+  {
+   "id": "6ec18b78-e0af-42f1-9d3f-bcaeb55445ec",
+   "date": "2026-05-29",
+   "time": "13:09:40",
+   "headline": "Outcome of the Board Meeting dated May 29, 2026",
+   "category": "Board Meeting",
+   "subcategory": "Outcome of Board Meeting",
+   "file": "f61e3755-0de7-44e0-ba46-03f5b48306cc.pdf"
+  },
+  {
+   "id": "b6deaed4-fc65-4014-b6d1-7b41f50299c8",
+   "date": "2026-05-29",
+   "time": "13:22:09",
+   "headline": "As per the attached file",
+   "category": "Result",
+   "subcategory": "Financial Results",
+   "file": "989dca45-fd13-4368-a93b-98b7c7f35e95.pdf"
+  },
+  {
+   "id": "e8dd6a0c-c7a6-4783-9e07-2055b6063484",
+   "date": "2026-05-29",
+   "time": "13:26:48",
+   "headline": "The Board has recommended a dividend of Rs. 1.50/- per Equity Shares of Rs.10/- each (15%) to the shareholders of the Company for the financial year 2025-2026.",
+   "category": "Corp. Action",
+   "subcategory": "Dividend",
+   "file": "e98bcc90-4708-4d9f-ac09-e9b93a6a5d6b.pdf"
+  },
+  {
+   "id": "9d2cfeb5-1124-4cb3-a1c3-b66b5e583ea6",
+   "date": "2026-05-29",
+   "time": "13:29:40",
+   "headline": "The Board has approved the appointment of J.B Mistri & Co; Cost Accountants and the Cost Auditor for the financial year 2026-2027.",
+   "category": "Company Update",
+   "subcategory": "Change in Management",
+   "file": "dfd94752-2f65-4c07-8b25-f96a98555b9f.pdf"
+  },
+  {
+   "id": "d68af473-28ea-455c-8115-0daafe678133",
+   "date": "2026-05-29",
+   "time": "13:31:10",
+   "headline": "The Board has approved the appointment of Purnesh R. Mehta & Co, Chartered Accountant as the Internal Auditor for the financial year 2026-2027",
+   "category": "Company Update",
+   "subcategory": "Change in Management",
+   "file": "168d1063-2907-49b8-b624-a43ab97da490.pdf"
+  },
+  {
+   "id": "6f66380a-aa9f-4a22-a30c-4283369b3262",
+   "date": "2026-05-29",
+   "time": "13:42:45",
+   "headline": "The record date i.e Monday, August 31, 2026 has been fixed for ascertaining entitlement for the payment of Dividend, if approved at the AGM.",
+   "category": "Corp. Action",
+   "subcategory": "Record Date",
+   "file": "6e6a2eb3-bbd6-4918-a073-4d1d6052a18c.pdf"
+  },
+  {
+   "id": "25da355f-c537-4a87-9ad4-1d9c491de555",
+   "date": "2026-05-29",
+   "time": "14:28:47",
+   "headline": "Q4 FY26 Earnings Presentation",
+   "category": "Company Update",
+   "subcategory": "Investor Presentation",
+   "file": "d03693c8-1360-4210-aa91-0fdceb2e7378.pdf"
+  },
+  {
+   "id": "79139b97-b4c2-4eec-b505-021419793b28",
+   "date": "2026-05-30",
+   "time": "14:46:14",
+   "headline": "Publication of Newspaper Advertisements - Audited Financial Results for the quarter and year ended March 31, 2026",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "0b7516a7-3538-45b9-bdba-00abf09bb629.pdf"
+  },
+  {
+   "id": "5167f69b-3345-431a-9967-abb14c4e5657",
+   "date": "2026-06-01",
+   "time": "15:51:38",
+   "headline": "as per attached file",
+   "category": "Company Update",
+   "subcategory": "Reg.24(A)-Annual Secretarial Compliance",
+   "file": "4bff26c0-0c0c-44a9-a483-73ed6591821b.pdf"
+  },
+  {
+   "id": "0963ed59-cbbe-42a6-8b96-f97e45ba31c4",
+   "date": "2026-06-01",
+   "time": "19:10:59",
+   "headline": "web link of Audio Recording of Q4 FY26 Earnings Call on Audited Financial Results of the Company for the quarter and year ended March 3 I, 2026",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "217f9550-7fa2-44fa-a5a4-d9f612011acc.pdf"
+  },
+  {
+   "id": "18469708-1ef6-415e-b72b-dc6560839f6c",
+   "date": "2026-06-03",
+   "time": "16:57:44",
+   "headline": "Transcript of Q4 FY26 Earnings Conference Call dated June 01, 2026",
+   "category": "Company Update",
+   "subcategory": "Earnings Call Transcript",
+   "file": "aa03865c-088a-4aed-9c23-ceae7404afed.pdf"
+  },
+  {
+   "id": "66a2dcb8-54ae-40a7-b222-0d242d3e562b",
+   "date": "2026-06-13",
+   "time": "16:18:45",
+   "headline": "Publication of Newspaper Advertisements - Special Window for transfer and dematerialisation of physical equity shares",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "b148a8bc-74db-490d-9baf-7e4c63980c22.pdf"
+  },
+  {
+   "id": "b565eac0-79db-4d26-9944-ec896d7915e4",
+   "date": "2026-06-16",
+   "time": "18:23:18",
+   "headline": "GIA Flagship Promoters'' 2026 Conference",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "be52f954-10bc-40fa-97f9-80b4247c6b57.pdf"
+  },
+  {
+   "id": "07541c8e-c06e-46f7-9e02-327181ba1035",
+   "date": "2026-06-25",
+   "time": "16:22:58",
+   "headline": "Closure of Trading Window",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Closure of Trading Window",
+   "file": "218e3aec-62f7-4884-9df6-13bc6a2c32a3.pdf"
+  },
+  {
+   "id": "6a5216f3-3d9d-4949-b294-ebbcf0acf753",
+   "date": "2026-06-30",
+   "time": "15:52:56",
+   "headline": "Changes in Senior Managerial Personnel",
+   "category": "Company Update",
+   "subcategory": "Change in Management",
+   "file": "d81e19fa-8cea-4b13-94e0-7a4b0b1ebaa0.pdf"
+  },
+  {
+   "id": "2dc42566-0bb1-469f-86b4-0c4a74cd18dd",
+   "date": "2026-07-06",
+   "time": "18:18:45",
+   "headline": "Update on Scheme of Arrangement",
+   "category": "Company Update",
+   "subcategory": "Scheme of Arrangement",
+   "file": "b3e7eab6-aead-4226-a9dd-bb89de7d90b6.pdf"
+  },
+  {
+   "id": "fcd3c2e0-3739-4b91-986e-855b8506edc6",
+   "date": "2026-07-07",
+   "time": "17:08:09",
+   "headline": "Certificate under Regulation 74 (5) of SEBI (Depositories and Participants) Regulations, 2018 for quarter ended June 30, 2026",
+   "category": "Company Update",
+   "subcategory": "Certificate under Reg. 74 (5) of SEBI (DP) Regulations, 2018",
+   "file": "e148a748-ec13-4862-9d5f-b710df63eb1e.pdf"
+  },
+  {
+   "id": "4bb4d330-b8f2-4bd4-9322-f2ee67c9d301",
+   "date": "2026-07-08",
+   "time": "16:15:22",
+   "headline": "Publication of Newspaper Advertisements under Investor Education and Protection Fund Rules",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "9bea283c-1acc-4446-a9aa-4c6dd246f02d.pdf"
+  },
+  {
+   "id": "b60348f6-8b73-4c30-a1ca-2df805bfed7d",
+   "date": "2026-07-13",
+   "time": "11:52:02",
+   "headline": "Ganesh Housing Ltd-has informed BSE that the meeting of the Board of Directors of the Company is scheduled on 24/07/2026 ,inter alia, to consider and approve the standalone and consolidated ....",
+   "category": "Board Meeting",
+   "subcategory": "Board Meeting",
+   "file": "faee6e07-5591-4141-8913-340574fc8e1e.pdf"
+  },
+  {
+   "id": "65083548-5670-46e8-8aa0-03c026128ff8",
+   "date": "2026-07-21",
+   "time": "15:10:10",
+   "headline": "Schedule of Q1FY 27 Earnings Conference Call to be held on Monday, July 27, 2026 at 1600 hrs IST (4:00 PM IST)",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "e116aa5f-3a0f-4b0e-a001-e97da0248cf3.pdf"
+  },
+  {
+   "id": "d3d01cfb-7f8b-4ce7-b04e-e96492453406",
+   "date": "2026-07-24",
+   "time": "15:49:16",
+   "headline": "Outcome of Board Meeting dated July 24, 2026",
+   "category": "Board Meeting",
+   "subcategory": "Outcome of Board Meeting",
+   "file": "f920c909-e1bd-4ab0-bff6-232ad21d1505.pdf"
+  },
+  {
+   "id": "1a6a00c0-65ce-4f58-b59d-53b6428b569f",
+   "date": "2026-07-24",
+   "time": "15:53:24",
+   "headline": "Standalone and Consolidated Unaudited Financial Results (IND AS) along with copies of Limited Review Report given by Statutory Auditor",
+   "category": "Result",
+   "subcategory": "Financial Results",
+   "file": "523ac2fe-da0f-461c-b4e4-5192cff0b919.pdf"
+  },
+  {
+   "id": "8c7383b6-4127-46b9-af60-48efd8ef1b6c",
+   "date": "2026-07-24",
+   "time": "16:05:50",
+   "headline": "Q1 FY27 EARNINGS PRESENTATION",
+   "category": "Company Update",
+   "subcategory": "Investor Presentation",
+   "file": "0a251f61-54e7-4314-b0d2-9a2af6e3ba03.pdf"
+  },
+  {
+   "id": "0ec78883-f11a-47ad-95a5-57672dd3f6cb",
+   "date": "2026-07-25",
+   "time": "11:30:41",
+   "headline": "Publication of Newspaper Advertisements - Unaudited Financial Results for the quarter ended June 30, 2026",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "78068c0b-6bbd-4b9c-a474-2ef5e1882eec.pdf"
+  },
+  {
+   "id": "b2e6df19-4aec-4287-9916-7e03ce495ebe",
+   "date": "2026-07-27",
+   "time": "18:32:54",
+   "headline": "Audio Recording of Q1 FY27 Earnings Call pertaining to the Un-Audited Financial Results of the Company for the quarter ended June 30, 2026",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "8ec45d45-d13c-4f98-8ab2-5bce561e19f3.pdf"
+  },
+  {
+   "id": "4735d1e0-38f4-4f25-afa3-9850f9b17166",
+   "date": "2026-07-29",
+   "time": "18:27:05",
+   "headline": "Transcript of Q1 FY27 Earnings Conference Call dated July 27, 2026",
+   "category": "Company Update",
+   "subcategory": "Earnings Call Transcript",
+   "file": "a92d5232-df2d-4223-820d-90fe7171b367.pdf"
+  },
+  {
+   "id": "2a5e89d6-9e41-4af0-ad6f-4c4b6805f528",
+   "date": "2026-07-29",
+   "time": "18:41:28",
+   "headline": "Transcript of Q1 FY27 Earnings Conference Call dated July 27, 2026",
+   "category": "Company Update",
+   "subcategory": "Earnings Call Transcript",
+   "file": "90f26416-9fb6-4fe7-86dd-6e30a69871d0.pdf"
+  },
+  {
+   "id": "4754d630-88ff-4de0-ac2c-a83920d72567",
+   "date": "2026-08-06",
+   "time": "16:32:34",
+   "headline": "Publication of Newspaper Advertisements - Special Window for transfer and dematerialisation of physical equity shares",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "672becfb-e221-4047-8d2d-4d0323567a28.pdf"
+  },
+  {
+   "id": "d9ceb657-b64b-4db5-bec3-c213cf697f4a",
+   "date": "2026-08-11",
+   "time": "13:23:19",
+   "headline": "Annual Report (including Notice) of 35th Annual General Meeting of the Company",
+   "category": "Others",
+   "subcategory": "Reg. 34 (1) Annual Report",
+   "file": "d4ffc7f5-c3cd-4cae-a950-61e36c7e38ad.pdf"
+  },
+  {
+   "id": "6613641c-3f8d-40d7-930d-c792ebdc1f24",
+   "date": "2026-08-11",
+   "time": "13:34:03",
+   "headline": "Business Responsibility & Sustainability Report for the financial year 2025-2026",
+   "category": "Others",
+   "subcategory": "Business Responsibility and Sustainability Reporting (BRSR)",
+   "file": "993d159d-da01-426b-95dc-746211b2d8f9.pdf"
+  },
+  {
+   "id": "8feb4dfb-cf7d-4b93-aee9-666c0d2e2cdf",
+   "date": "2026-08-11",
+   "time": "13:44:07",
+   "headline": "Notice of the 35th Annual General Meeting of the Company scheduled to be held on Friday, September 11, 2026",
+   "category": "AGM/EGM",
+   "subcategory": "AGM",
+   "file": "82af247d-858f-4f2b-be1b-165477f297d7.pdf"
+  },
+  {
+   "id": "7948cb2e-3fec-487c-87ff-3730263a6f21",
+   "date": "2026-08-12",
+   "time": "12:25:12",
+   "headline": "Newspaper Advertisements - Notice for 35th Annual General Meeting and E-Voting Information",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "76d90d88-404f-4a47-9044-d338425a379b.pdf"
+  },
+  {
+   "id": "cc81d34c-38b2-4c83-a546-f7c80b79ba2f",
+   "date": "2026-08-12",
+   "time": "17:25:56",
+   "headline": "Communication to Shareholders - Deduction of Tax at Source on Dividend",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "f3992f99-3370-4925-b3ca-1be600abf038.pdf"
+  },
+  {
+   "id": "21a8b5a3-ae26-44fc-b1d1-29d88d265c7d",
+   "date": "2026-09-11",
+   "time": "18:40:47",
+   "headline": "The Proceedings of the 35th Annual General Meeting of the Company",
+   "category": "AGM/EGM",
+   "subcategory": "AGM",
+   "file": "f5e923c0-1588-41eb-9af4-a2b1db5664c6.pdf"
+  },
+  {
+   "id": "3eb59994-8f4f-4449-ad26-d15c45e7beb8",
+   "date": "2026-09-12",
+   "time": "15:50:48",
+   "headline": "The Voting Results along with the Consolidated Scrutinizers'' Report on voting in respect of the 35th Annual General Meeting of the Company",
+   "category": "AGM/EGM",
+   "subcategory": "AGM",
+   "file": "93762501-2921-4f61-871b-d523a6f863f7.pdf"
+  },
+  {
+   "id": "2acdcd70-52e4-4fa8-b4c6-bd4f6d5e6d65",
+   "date": "2026-09-12",
+   "time": "15:55:24",
+   "headline": "The Voting results in the format prescribed under Regulation 44(3) of the Securities and Exchange Board of India (Listing Obligations and Disclosure Requirements) Regulations, 2015",
+   "category": "AGM/EGM",
+   "subcategory": "AGM",
+   "file": "7f5767b6-9dcf-41e9-824f-566322e1c136.pdf"
+  },
+  {
+   "id": "914b865d-07a6-4cc3-a202-d894d17d4861",
+   "date": "2026-09-25",
+   "time": "18:08:49",
+   "headline": "Intimation under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 - Change in Name of Secretarial Auditor",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "4c198cdf-7433-4fd3-9e0b-df30130572ad.pdf"
+  },
+  {
+   "id": "cff4f902-5226-4723-bcef-9daf6bdc84cf",
+   "date": "2026-09-28",
+   "time": "16:28:51",
+   "headline": "Closure of Trading Window",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Closure of Trading Window",
+   "file": "7a3472c4-e7c8-4b5d-a385-923595f2b500.pdf"
+  },
+  {
+   "id": "971ad2e3-0cb4-4406-86a9-73e59714d165",
+   "date": "2026-10-05",
+   "time": "17:33:30",
+   "headline": "Certificate under Regulation 74 (5) of SEBI (Depositories and Participants) Regulations, 2018 for quarter ended September 30, 2026",
+   "category": "Company Update",
+   "subcategory": "Certificate under Reg. 74 (5) of SEBI (DP) Regulations, 2018",
+   "file": "209300ea-92e4-4b66-ab44-6350848fcd82.pdf"
+  },
+  {
+   "id": "9ea9dcbf-e719-4651-bf7d-5ba17c90a3ed",
+   "date": "2026-10-13",
+   "time": "12:43:24",
+   "headline": "Publication of Newspaper Advertisments - Special Window for transfer and dematerialisation of physical equity shares",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "2ba8b7ca-42e2-4239-a125-5b33d5645bba.pdf"
+  },
+  {
+   "id": "3d45ecef-9370-44d5-b32a-7bb018bb4d18",
+   "date": "2026-10-21",
+   "time": "16:35:34",
+   "headline": "Notice of the Meeting of the equity shareholders (which includes public shareholders) of the Company to be convened as per directions of Hon''ble National Company Law Tribunal, Ahmedabad ....",
+   "category": "AGM/EGM",
+   "subcategory": "Court Convened Meeting",
+   "file": "6f761ec3-3bc5-494c-ab33-60a877aaa7b3.pdf"
+  },
+  {
+   "id": "46dd055b-592e-45bc-92b4-46c4e558d746",
+   "date": "2026-10-22",
+   "time": "15:15:32",
+   "headline": "Intimation regarding resignation of Internal Auditor",
+   "category": "Company Update",
+   "subcategory": "Change in Management",
+   "file": "42897b22-c0f0-4c6b-a66b-4fcd0b4d4d79.pdf"
+  },
+  {
+   "id": "ef7261a4-d222-4c09-9264-f1e132bb411f",
+   "date": "2026-10-22",
+   "time": "17:10:06",
+   "headline": "Newspaper Advertisement regarding the meeting of the equity shareholders (which includes public shareholders) pursuant to the order passed by the Hon''ble National Company Law Bench, Ahmedabad",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "efb6769f-3a7f-4fea-885e-e02f51729d05.pdf"
+  },
+  {
+   "id": "e77322cc-cbf7-4bb1-a4d4-929316245708",
+   "date": "2026-10-22",
+   "time": "17:26:40",
+   "headline": "Ganesh Housing Ltd-has informed BSE that the meeting of the Board of Directors of the Company is scheduled on 30/10/2026 ,inter alia, to consider and approve the Standalone and Consolidated ....",
+   "category": "Board Meeting",
+   "subcategory": "Board Meeting",
+   "file": "261d42c3-b126-42fa-a441-ec571b57aed5.pdf"
+  },
+  {
+   "id": "f9249a75-1da2-4d8c-b643-8120a9fbcc43",
+   "date": "2026-10-23",
+   "time": "18:17:41",
+   "headline": "Schedule of Q2 FY 27 Earnings Conference Call to be held on Monday, November 02, 2026 at 1600 hrs IST (4:00 PM IST)",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "9ed527b4-20ad-4623-b73b-7f29dd55b49d.pdf"
+  },
+  {
+   "id": "7df07519-a215-467c-b689-a150b1ea3b23",
+   "date": "2026-10-30",
+   "time": "17:13:44",
+   "headline": "Appointment of Internal Auditors of the Company for the financial year 2026-2027",
+   "category": "Company Update",
+   "subcategory": "Change in Management",
+   "file": "9280ade6-a25b-40d4-80ee-a23da262ee50.pdf"
+  },
+  {
+   "id": "56cba59c-cffe-4338-87f5-365302f081b6",
+   "date": "2026-10-30",
+   "time": "17:23:57",
+   "headline": "Outcome of Board Meeting",
+   "category": "Board Meeting",
+   "subcategory": "Outcome of Board Meeting",
+   "file": "8687e247-ac71-4582-853f-2213a2cf45cc.pdf"
+  },
+  {
+   "id": "ed4d32ab-918d-4263-b10c-04dd79f5f87a",
+   "date": "2026-10-30",
+   "time": "17:38:43",
+   "headline": "Unaudited Financial Results for the quarter and half year ended September 30, 2026 along with Limited Review Report",
+   "category": "Result",
+   "subcategory": "Financial Results",
+   "file": "a4c6ffb8-bab3-496c-ab00-e2ec3aa64788.pdf"
+  },
+  {
+   "id": "a6f6686e-4561-4491-a979-3ea2f81dc31d",
+   "date": "2026-10-30",
+   "time": "19:31:22",
+   "headline": "Q2 FY27 Earnings Presentation",
+   "category": "Company Update",
+   "subcategory": "Investor Presentation",
+   "file": "044f92c9-b98b-4d26-b0e8-e5a23b466679.pdf"
+  },
+  {
+   "id": "d4f2bbeb-7f15-4b2b-a8e3-b718f28e2657",
+   "date": "2026-10-31",
+   "time": "17:06:59",
+   "headline": "Publication of Newspaper Advertisements - Unaudited Financial Results for the quarter and half year ended September 30, 2026",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "e2012060-5061-4f52-8480-b41ace750ea1.pdf"
+  },
+  {
+   "id": "c582786d-27cc-46aa-a87c-f3cd38049ceb",
+   "date": "2026-11-02",
+   "time": "18:58:03",
+   "headline": "Audio Recording of Q2 FY27 Earnings Call pertaining to the Un-Audited Financial Results of the Company for the quarter and half year ended September 30, 2026",
+   "category": "Company Update",
+   "subcategory": "Analyst / Investor Meet",
+   "file": "06ad0a12-8c2d-4f64-afd1-e3540c514735.pdf"
+  },
+  {
+   "id": "b2cc1b94-e14a-4bad-8766-e75a0ad6d2e9",
+   "date": "2026-11-04",
+   "time": "18:01:06",
+   "headline": "Transcript of Q2FY27 Earnings Conference Call dated November 02, 2026",
+   "category": "Company Update",
+   "subcategory": "Earnings Call Transcript",
+   "file": "759633c5-fae7-4c64-85df-1a7130d7ce4e.pdf"
+  },
+  {
+   "id": "4f3ab091-e343-490b-8bda-2156c66def0f",
+   "date": "2026-11-20",
+   "time": "17:20:14",
+   "headline": "Publication of Newspaper Advertisements regrading notice of loss of share certificate",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "91234658-181a-49ca-9d75-ea921abf6697.pdf"
+  },
+  {
+   "id": "7b8b2994-cef7-4d1c-8fe5-6e947a1ea5c6",
+   "date": "2026-11-27",
+   "time": "18:07:36",
+   "headline": "Proceedings of the Meeting of the equity shareholders (which also consists public shareholders) of Ganesh Housing Limited convened as per directions of Hon''ble National Company Law Tribunal ....",
+   "category": "AGM/EGM",
+   "subcategory": "Court Convened Meeting",
+   "file": "35162449-7a99-4993-9eae-e17c0f7a6620.pdf"
+  },
+  {
+   "id": "f2d3073c-e559-40c7-88af-7ac86658c006",
+   "date": "2026-11-28",
+   "time": "13:24:44",
+   "headline": "Voting Results under Regulstion 44(3) of the Securities and Exchange Board of India (Listing Obligations and Disclosure Requirements) Regulations, 2015",
+   "category": "AGM/EGM",
+   "subcategory": "Court Convened Meeting",
+   "file": "82a40035-a0ee-4049-88f7-474c5bf2039f.pdf"
+  },
+  {
+   "id": "073d9d58-da36-4349-8d1b-2ae4e03b5957",
+   "date": "2026-11-30",
+   "time": "11:48:01",
+   "headline": "Voting Results under Regulation 44 (3) of the Securities and Exchange Board of India (Listing Obligations and Disclosure Requirements) Regulations, 2015",
+   "category": "AGM/EGM",
+   "subcategory": "Court Convened Meeting",
+   "file": "b17b12a0-d7e9-4138-9a55-646c811a2bbc.pdf"
+  }
+ ],
+ "debt": [],
+ "debt_scrips": [],
+ "debt_map": {},
+ "debt_inst": [],
+ "shp": [
+  {
+   "qtr": "September 2026",
+   "date": "2026-10-13",
+   "time": "12:47:33",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2026",
+   "date": "2026-07-08",
+   "time": "16:12:58",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2026",
+   "date": "2026-04-21",
+   "time": "15:51:50",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2025",
+   "date": "2026-01-16",
+   "time": "15:18:46",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2025",
+   "date": "2025-10-10",
+   "time": "14:36:01",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2025",
+   "date": "2025-07-19",
+   "time": "19:21:49",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2025",
+   "date": "2025-04-17",
+   "time": "17:23:34",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2024",
+   "date": "2025-01-07",
+   "time": "15:33:32",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2024",
+   "date": "2024-10-17",
+   "time": "17:49:19",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2024",
+   "date": "2024-07-15",
+   "time": "17:32:17",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2024",
+   "date": "2024-04-10",
+   "time": "16:18:41",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2023",
+   "date": "2024-01-12",
+   "time": "12:27:26",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2023",
+   "date": "2023-10-07",
+   "time": "15:51:45",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2023",
+   "date": "2023-07-08",
+   "time": "16:03:38",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2023",
+   "date": "2023-04-18",
+   "time": "17:27:00",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2022",
+   "date": "2023-01-13",
+   "time": "12:15:50",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2022",
+   "date": "2022-10-11",
+   "time": "13:02:48",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2022",
+   "date": "2022-07-15",
+   "time": "12:38:35",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2022",
+   "date": "2022-04-14",
+   "time": "15:34:23",
+   "status": "New"
+  },
+  {
+   "qtr": "09 Feb 2022",
+   "date": "2022-02-11",
+   "time": "15:22:56",
+   "status": "New"
+  },
+  {
+   "qtr": "11 Feb 2022",
+   "date": "2022-02-11",
+   "time": "15:24:35",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2021",
+   "date": "2022-03-22",
+   "time": "20:28:26",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2021",
+   "date": "2021-10-19",
+   "time": "15:25:54",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2021",
+   "date": "2021-07-07",
+   "time": "17:28:40",
+   "status": "New"
+  },
+  {
+   "qtr": "17 May 2021",
+   "date": "2021-05-19",
+   "time": "20:32:18",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2021",
+   "date": "2021-04-13",
+   "time": "15:52:51",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2020",
+   "date": "2021-01-16",
+   "time": "17:06:55",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2020",
+   "date": "2020-10-07",
+   "time": "14:58:25",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2020",
+   "date": "2020-07-07",
+   "time": "10:29:01",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2020",
+   "date": "2020-05-12",
+   "time": "18:13:10",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2019",
+   "date": "2020-01-16",
+   "time": "11:40:14",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2019",
+   "date": "2019-10-15",
+   "time": "13:04:11",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2019",
+   "date": "2019-07-20",
+   "time": "15:40:33",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2019",
+   "date": "2019-04-10",
+   "time": "16:32:13",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2018",
+   "date": "2019-01-12",
+   "time": "15:08:08",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2018",
+   "date": "2018-10-07",
+   "time": "08:35:59",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2018",
+   "date": "2018-07-17",
+   "time": "17:32:25",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2018",
+   "date": "2018-04-14",
+   "time": "17:41:13",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2017",
+   "date": "2018-01-19",
+   "time": "17:48:39",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2017",
+   "date": "2017-10-10",
+   "time": "12:53:59",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2017",
+   "date": "2017-07-13",
+   "time": "11:13:02",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2017",
+   "date": "2017-04-15",
+   "time": "15:23:10",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2016",
+   "date": "2017-01-12",
+   "time": "11:47:11",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2016",
+   "date": "2016-10-17",
+   "time": "16:12:09",
+   "status": "New"
+  },
+  {
+   "qtr": "16 Jul 2016",
+   "date": "2016-07-27",
+   "time": "09:05:59",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2016",
+   "date": "2016-07-10",
+   "time": "15:11:55",
+   "status": "New"
+  }
+ ],
+ "igov": [
+  {
+   "qtr": "September 2026",
+   "date": "2026-10-30",
+   "time": "19:37:16",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2026",
+   "date": "2026-07-30",
+   "time": "13:17:43",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2026",
+   "date": "2026-04-30",
+   "time": "15:31:51",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2025",
+   "date": "2026-01-30",
+   "time": "14:39:26",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2025",
+   "date": "2025-10-30",
+   "time": "12:21:08",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2025",
+   "date": "2025-07-28",
+   "time": "11:46:12",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2025",
+   "date": "2025-04-29",
+   "time": "17:13:39",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2024",
+   "date": "2025-01-24",
+   "time": "17:59:55",
+   "status": "New"
+  }
+ ]
+}
