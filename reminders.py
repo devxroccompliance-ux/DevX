@@ -295,6 +295,16 @@ def run(force=False):
     try:
         F.send_mail(cfg, subject, "Compliances not yet filed on BSE:\n" + text, html(rows, now.strftime("%d-%m-%Y %H:%M"), recent))
         print("Reminder e-mail sent (%d items)." % len(rows))
+        try:
+            import chat_notify
+            fmt = lambda part: [(r["name"], r["period"], r["due"].strftime("%d-%m-%Y"), r["days"]) for r in part]
+            t = now
+            for line in chat_notify.send(chat_notify.reminder_text(
+                    fmt([r for r in rows if stream_of(r) == "Equity"]), fmt([r for r in rows if stream_of(r) == "Debt"]),
+                    "%d %s %d" % (t.day, F.MONTHS_FULL[t.month - 1], t.year))):
+                print("Chat " + line)
+        except Exception as exc:
+            print("Chat message skipped: %s" % exc, file=sys.stderr)
     except Exception as exc:
         os.remove(STATE)
         print("Reminder not sent: %s" % exc, file=sys.stderr)

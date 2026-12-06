@@ -5,3 +5,4 @@ __pycache__/
 reminded.json
 backups/
 backup_state.json
+chat_config.json

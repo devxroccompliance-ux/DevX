@@ -8,6 +8,7 @@ if "%PY%"=="" (py --version >nul 2>&1 && set PY=py)
 %PY% fetch_filings.py --test-mail
 %PY% fetch_filings.py --test-reminder
 %PY% fetch_filings.py --test-backup
+%PY% fetch_filings.py --test-chat
 echo.
 echo Outlook ma 3 mail aavva joiye: TEST e-mail, Compliances Reminder, ane Weekly Backup (attachment sathe).
 pause

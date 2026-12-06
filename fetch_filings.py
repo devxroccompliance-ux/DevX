@@ -395,6 +395,12 @@ def notify(filings, debt, shp, igov):
     except Exception as exc:
         print("E-mail not sent (will retry next run): %s" % exc, file=sys.stderr)
         return
+    try:
+        import chat_notify
+        for line in chat_notify.send(chat_notify.update_text(rows)):
+            print("Chat " + line)
+    except Exception as exc:
+        print("Chat message skipped: %s" % exc, file=sys.stderr)
     done.update(k for k, _, _ in fresh)
     with open(NOTIFIED, "w", encoding="utf-8") as f:
         json.dump(sorted(done), f)
@@ -402,6 +408,11 @@ def notify(filings, debt, shp, igov):
 
 
 def main():
+    if "--test-chat" in sys.argv:
+        import chat_notify
+        res = chat_notify.send("Dev Accelerator Limited - TEST message\n\nChat reminders are working. Calendar: " + chat_notify.LINK)
+        print("\n".join(res) if res else "No chat channel set up yet (run setup_chat.bat).")
+        return
     if "--test-reminder" in sys.argv:
         return
     if "--test-mail" in sys.argv:
