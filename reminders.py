@@ -189,27 +189,44 @@ def due_list(items, today):
     return sorted(out, key=lambda x: x["due"])
 
 
+def stream_of(r):
+    return "Debt" if r["name"].startswith(("Regulation 60", "Regulation 57", "Regulation 50", "Regulation 52", "Regulation 54")) else "Equity"
+
+
 def html(rows, now):
     th = 'style="text-align:left;padding:8px 10px;background:#0f2a4a;color:#fff;font-size:13px"'
     td = 'style="padding:8px 10px;border-bottom:1px solid #dde3ea;font-size:13px;vertical-align:top"'
-    trs = ""
-    for r in rows:
-        if r["days"] < 0:
-            st = '<span style="color:#b42318;font-weight:700">Overdue by %d day(s)</span>' % -r["days"]
-        elif r["days"] == 0:
-            st = '<span style="color:#b54708;font-weight:700">Due today</span>'
-        else:
-            st = '<span style="color:#b54708;font-weight:700">Due in %d day(s)</span>' % r["days"]
-        trs += "<tr><td %s>%s</td><td %s>%s</td><td %s><b>%s</b></td><td %s>%s</td></tr>" % (
-            td, r["name"], td, r["period"], td, r["due"].strftime("%d-%m-%Y"), td, st)
+    def block(title, colour, part):
+        if not part:
+            return ""
+        trs = ""
+        for r in part:
+            trs += row_html(r, td)
+        return ('<div style="margin:18px 0 6px;font-size:15px;font-weight:700;color:%s">%s <span style="font-weight:400;color:#7a8696;font-size:13px">(%d)</span></div>'
+                '<table cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%%"><tr><th %s>Compliance</th><th %s>Period</th><th %s>Due date</th><th %s>Status</th></tr>%s</table>'
+                ) % (colour, title, len(part), th, th, th, th, trs)
+    eq = [r for r in rows if stream_of(r) == "Equity"]
+    db = [r for r in rows if stream_of(r) == "Debt"]
+    tables = block("Equity compliances", "#0f2a4a", eq) + block("Debt compliances", "#7a3b00", db)
     return ('<div style="font-family:Segoe UI,Arial,sans-serif;color:#1b2430;max-width:760px">'
             '<p style="font-size:14px">Dear Anjan,</p>'
             '<p style="font-size:14px">These compliances of <b>Dev Accelerator Limited</b> are <b>not yet shown as filed on BSE</b> and are due soon or overdue.</p>'
-            '<table cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%%"><tr><th %s>Compliance</th><th %s>Period</th><th %s>Due date</th><th %s>Status</th></tr>%s</table>'
+            + tables +
             '<p style="font-size:13px;color:#4a5668">Checked against BSE on %s IST. Once the filing appears on BSE it drops off this list by itself.</p>'
             '<p style="font-size:13px"><a href="https://devxroccompliance-ux.github.io/DevX/" style="color:#1a56db">Open the Compliance Calendar</a></p>'
             '<p style="font-size:12px;color:#7a8696">Covers: Trading Window, Shareholding Pattern, Integrated Governance, Reg 74(5), Financial Results, and debt Reg 60 / 57 / 50 / 52 / 54 / 52(7). Items you enter by hand (Reconciliation, NSDL, manual entries) are not tracked here.</p></div>'
-            ) % (th, th, th, th, trs, now)
+            ) % now
+
+
+def row_html(r, td):
+    if r["days"] < 0:
+        st = '<span style="color:#b42318;font-weight:700">Overdue by %d day(s)</span>' % -r["days"]
+    elif r["days"] == 0:
+        st = '<span style="color:#b54708;font-weight:700">Due today</span>'
+    else:
+        st = '<span style="color:#b54708;font-weight:700">Due in %d day(s)</span>' % r["days"]
+    return "<tr><td %s>%s</td><td %s>%s</td><td %s><b>%s</b></td><td %s>%s</td></tr>" % (
+        td, r["name"], td, r["period"], td, r["due"].strftime("%d-%m-%Y"), td, st)
 
 
 def run(force=False):
@@ -234,16 +251,19 @@ def run(force=False):
     if not rows and force:
         sample = True
         rows = [{"name": "SAMPLE - Closure of Trading Window", "period": "Quarter ended December 2026", "due": date(2026, 12, 29), "days": 7},
-                {"name": "SAMPLE - Regulation 57 - Intimation of Payment of Interest", "period": "December 2026", "due": date(2026, 12, 30), "days": -2}]
+                {"name": "SAMPLE - Integrated Filing - Financial Results (Reg 33)", "period": "Quarter ended December 2026", "due": date(2027, 2, 14), "days": 70},
+                {"name": "Regulation 57 - SAMPLE Intimation of Payment of Interest", "period": "December 2026", "due": date(2026, 12, 30), "days": -2},
+                {"name": "Regulation 52(1) - SAMPLE Financial Results", "period": "Quarter ended December 2026", "due": date(2027, 2, 14), "days": 5}]
     if not rows:
         print("Reminders: nothing due or overdue.")
         return
     with open(F.MAIL_CFG, encoding="utf-8") as f:
         cfg = json.load(f)
     over = sum(1 for r in rows if r["days"] < 0)
+    ne = sum(1 for r in rows if stream_of(r) == "Equity")
     subject = ("DevX Compliance Reminder: TEST (sample)" if sample
-               else "DevX Compliance Reminder: %d due soon, %d overdue" % (len(rows) - over, over))
-    text = "\n".join("%s | %s | due %s" % (r["name"], r["period"], r["due"].strftime("%d-%m-%Y")) for r in rows)
+               else "DevX Compliance Reminder: Equity %d | Debt %d (%d overdue)" % (ne, len(rows) - ne, over))
+    text = "\n".join("[%s] %s | %s | due %s" % (stream_of(r), r["name"], r["period"], r["due"].strftime("%d-%m-%Y")) for r in sorted(rows, key=stream_of))
     try:
         F.send_mail(cfg, subject, "Compliances not yet filed on BSE:\n" + text, html(rows, now.strftime("%d-%m-%Y %H:%M")))
         print("Reminder e-mail sent (%d items)." % len(rows))
