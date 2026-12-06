@@ -144,7 +144,10 @@ def build(j, today):
                 ("igov", "Integrated Filing - Governance (Reg 27(2))", qe + timedelta(days=30)),
                 ("dp74", "Regulation 74(5) SEBI (DP) Regulations certificate", qe + timedelta(days=15)),
                 ("ifin", "Integrated Filing - Financial Results (Reg 33)", stat)):
-            items.append({"name": name, "period": per, "due": due, "filed": fd.get(key)})
+            it = {"name": name, "period": per, "due": due, "filed": fd.get(key)}
+            if key == "twc":
+                it["start"] = date(qe.year, qe.month, 23)      # same as the dashboard: from the 23rd of the quarter-end month (7 days before quarter end)
+            items.append(it)
     cfg = F.DEBT_INST
     for ins in cfg:
         rows = [x for x in j.get("debt", []) if str(x.get("scrip")) == str(ins["scrip"])]
@@ -179,7 +182,8 @@ def due_list(items, today):
         if it["filed"]:
             continue
         days = (it["due"] - today).days
-        if -STALE_DAYS <= days <= AHEAD_DAYS:
+        early = it.get("start") is not None and today >= it["start"]
+        if -STALE_DAYS <= days and (days <= AHEAD_DAYS or early):
             it = dict(it, days=days)
             out.append(it)
     return sorted(out, key=lambda x: x["due"])
@@ -226,13 +230,19 @@ def run(force=False):
     rows = due_list(build(j, now.date()), now.date())
     with open(STATE, "w", encoding="utf-8") as f:
         json.dump({"last": now.date().isoformat()}, f)
+    sample = False
+    if not rows and force:
+        sample = True
+        rows = [{"name": "SAMPLE - Closure of Trading Window", "period": "Quarter ended December 2026", "due": date(2026, 12, 29), "days": 7},
+                {"name": "SAMPLE - Regulation 57 - Intimation of Payment of Interest", "period": "December 2026", "due": date(2026, 12, 30), "days": -2}]
     if not rows:
         print("Reminders: nothing due or overdue.")
         return
     with open(F.MAIL_CFG, encoding="utf-8") as f:
         cfg = json.load(f)
     over = sum(1 for r in rows if r["days"] < 0)
-    subject = "DevX Compliance Reminder: %d due soon, %d overdue" % (len(rows) - over, over)
+    subject = ("DevX Compliance Reminder: TEST (sample)" if sample
+               else "DevX Compliance Reminder: %d due soon, %d overdue" % (len(rows) - over, over))
     text = "\n".join("%s | %s | due %s" % (r["name"], r["period"], r["due"].strftime("%d-%m-%Y")) for r in rows)
     try:
         F.send_mail(cfg, subject, "Compliances not yet filed on BSE:\n" + text, html(rows, now.strftime("%d-%m-%Y %H:%M")))
