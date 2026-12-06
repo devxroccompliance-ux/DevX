@@ -212,10 +212,10 @@ def html(rows, now):
             '<p style="font-size:14px">Dear Anjan,</p>'
             '<p style="font-size:14px">These compliances of <b>Dev Accelerator Limited</b> are <b>not yet shown as filed on BSE</b> and are due soon or overdue.</p>'
             + tables +
-            '<p style="font-size:13px;color:#4a5668">Checked against BSE on %s IST. Once the filing appears on BSE it drops off this list by itself.</p>'
+            '<p style="font-size:13px;color:#4a5668">Checked against BSE on ' + now + ' IST. Once the filing appears on BSE it drops off this list by itself.</p>'
             '<p style="font-size:13px"><a href="https://devxroccompliance-ux.github.io/DevX/" style="color:#1a56db">Open the Compliance Calendar</a></p>'
             '<p style="font-size:12px;color:#7a8696">Covers: Trading Window, Shareholding Pattern, Integrated Governance, Reg 74(5), Financial Results, and debt Reg 60 / 57 / 50 / 52 / 54 / 52(7). Items you enter by hand (Reconciliation, NSDL, manual entries) are not tracked here.</p></div>'
-            ) % now
+            )
 
 
 def row_html(r, td):
