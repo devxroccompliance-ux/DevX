@@ -21,20 +21,38 @@ def clean(s):
 
 def fetch_bse(session):
     today = date.today()
-    url = ("https://api.bseindia.com/BseIndiaAPI/api/getDataAdvance_New/w?strTxtNoticeNo=&strTxtDate=%s&strTxtTodate=%s"
-           "&strScripcode=&strDep=&strSegment=&subject=&category=Circulars%%20Listed%%20Companies&containgtext=") % (
-        (today - timedelta(days=KEEP_DAYS)).isoformat(), today.isoformat())
-    r = session.get(url, headers=dict(UA, Referer="https://www.bseindia.com/", Origin="https://www.bseindia.com", Accept="application/json"), timeout=40)
-    r.raise_for_status()
-    out = []
-    for x in r.json().get("Table", []):
-        d = str(x.get("Notice_Date", ""))[:10]
-        t = clean(x.get("Subject", ""))
-        if not (d and t):
-            continue
-        link = x.get("FileName") or "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=%s" % x.get("Notice_No")
-        out.append({"id": "bse-%s" % x.get("Notice_No"), "date": d, "title": t, "url": link})
-    return out
+    hdr = dict(UA, Referer="https://www.bseindia.com/", Origin="https://www.bseindia.com", Accept="application/json, text/plain, */*")
+    tried = []
+    try:
+        session.get("https://www.bseindia.com/", headers=dict(UA, Accept="text/html"), timeout=30)
+    except Exception:
+        pass
+    for fmt in ("%Y-%m-%d", "%Y%m%d", "%d/%m/%Y"):
+        for cat in ("Circulars%20Listed%20Companies", "Circulars to Listed Companies", ""):
+            url = ("https://api.bseindia.com/BseIndiaAPI/api/getDataAdvance_New/w?strTxtNoticeNo=&strTxtDate=%s&strTxtTodate=%s"
+                   "&strScripcode=&strDep=&strSegment=&subject=&category=%s&containgtext=") % (
+                (today - timedelta(days=365)).strftime(fmt), today.strftime(fmt), cat)
+            try:
+                r = session.get(url, headers=hdr, timeout=40)
+                if r.status_code != 200:
+                    tried.append("%s/%s: HTTP %s" % (fmt, cat[:8], r.status_code))
+                    continue
+                table = r.json().get("Table") or []
+            except Exception as exc:
+                tried.append("%s/%s: %s" % (fmt, cat[:8], str(exc)[:60]))
+                continue
+            out = []
+            for x in table:
+                d = str(x.get("Notice_Date", ""))[:10]
+                t = clean(x.get("Subject", ""))
+                if not re.match(r"\d{4}-\d{2}-\d{2}$", d) or not t:
+                    continue
+                link = x.get("FileName") or "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=%s" % x.get("Notice_No")
+                out.append({"id": "bse-%s" % x.get("Notice_No"), "date": d, "title": t, "url": link})
+            if out:
+                return out
+            tried.append("%s/%s: %d rows, sample %s" % (fmt, cat[:8], len(table), json.dumps(table[0])[:160] if table else "-"))
+    raise ValueError("BSE returned nothing | " + " | ".join(tried[:6]))
 
 
 def fetch_nse(session):
@@ -219,6 +237,7 @@ def run(force=False):
         time.sleep(1)
     for e in errors:
         print("Circulars skipped - " + e)
+    out["errors"] = errors
     try:
         mail_new(session, out)
     except Exception as exc:
