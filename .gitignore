@@ -6,3 +6,4 @@ reminded.json
 backups/
 backup_state.json
 chat_config.json
+circ_mailed.json

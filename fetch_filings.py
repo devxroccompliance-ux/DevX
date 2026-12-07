@@ -333,8 +333,9 @@ def send_mail(cfg, subject, body, html=None, attachments=None):
     msg.set_content(body)
     if html:
         msg.add_alternative(html, subtype="html")
-    for fname, data in (attachments or []):
-        msg.add_attachment(data, maintype="application", subtype="json", filename=fname)
+    for att in (attachments or []):
+        fname, data = att[0], att[1]
+        msg.add_attachment(data, maintype="application", subtype=(att[2] if len(att) > 2 else "json"), filename=fname)
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
         s.login(cfg["from"], cfg["app_password"].replace(" ", ""))
         s.send_message(msg)

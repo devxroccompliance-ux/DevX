@@ -87,6 +87,87 @@ def fetch_sebi(session):
     return out
 
 
+MAILED = "circ_mailed.json"
+LABEL = {"bse": "BSE", "nse": "NSE", "sebi": "SEBI"}
+
+
+def _pdf_for(session, src, it):
+    """download the circular PDF (SEBI: the page links to it). Returns (filename, bytes) or None"""
+    try:
+        url = it["url"]
+        if src == "sebi" and not url.lower().endswith(".pdf"):
+            page = session.get(url, headers=dict(UA, Accept="text/html,*/*"), timeout=40).text
+            m = re.search(r"(?:src|href)=[\"']([^\"']*\.pdf)", page, flags=re.I)
+            if not m:
+                return None
+            url = m.group(1)
+            if url.startswith("/"):
+                url = "https://www.sebi.gov.in" + url
+            elif not url.startswith("http"):
+                url = "https://www.sebi.gov.in/" + url
+            if "file=" in url:      # SEBI's viewer wrapper: the PDF address is inside
+                url = re.sub(r".*file=", "", url)
+        r = session.get(url, headers=dict(UA, Referer="https://www.bseindia.com/" if src == "bse" else "https://www.nseindia.com/" if src == "nse" else "https://www.sebi.gov.in/"), timeout=60)
+        if r.status_code != 200 or not r.content.startswith(b"%PDF") or len(r.content) > 8 * 1024 * 1024:
+            return None
+        name = "%s_Circular_%s.pdf" % (LABEL[src], re.sub(r"[^A-Za-z0-9_.-]+", "_", it["date"] + "_" + it["title"][:40]))
+        return name, r.content
+    except Exception:
+        return None
+
+
+def mail_new(session, out):
+    """e-mail every circular not mailed before, with its PDF attached. First run only notes what exists."""
+    import fetch_filings as F
+    try:
+        with open(MAILED, encoding="utf-8") as f:
+            done = set(json.load(f))
+    except Exception:
+        done = None
+    allids = {i["id"] for k in LABEL for i in out.get(k, [])}
+    if done is None:
+        with open(MAILED, "w", encoding="utf-8") as f:
+            json.dump(sorted(allids), f)
+        print("Circular e-mails are on. Existing circulars noted; only new ones will be mailed.")
+        return
+    fresh = [(k, i) for k in LABEL for i in out.get(k, []) if i["id"] not in done]
+    if not fresh:
+        return
+    try:
+        with open(F.MAIL_CFG, encoding="utf-8") as f:
+            cfg = json.load(f)
+    except Exception:
+        return
+    atts, rows, total = [], [], 0
+    for k, i in sorted(fresh, key=lambda x: x[1]["date"]):
+        pdf = _pdf_for(session, k, i) if total < 18 * 1024 * 1024 else None
+        if pdf:
+            total += len(pdf[1])
+            atts.append((pdf[0], pdf[1], "pdf"))
+        rows.append((LABEL[k], "%s-%s-%s" % (i["date"][8:10], i["date"][5:7], i["date"][:4]), i["title"], pdf[0] if pdf else "PDF not attached", i["url"]))
+    th = 'style="text-align:left;padding:8px 10px;background:#0f2a4a;color:#fff;font-size:13px"'
+    td = 'style="padding:8px 10px;border-bottom:1px solid #dde3ea;font-size:13px;vertical-align:top"'
+    trs = "".join('<tr><td %s><b>%s</b></td><td %s>%s</td><td %s>%s</td><td %s>%s<br><a href="%s" style="color:#1a56db">Open on website</a></td></tr>'
+                  % (td, a, td, b, td, H.escape(c), td, d, e) for a, b, c, d, e in rows)
+    body = ('<div style="font-family:Segoe UI,Arial,sans-serif;color:#1b2430;max-width:760px"><p style="font-size:14px">Dear Sir / Madam,</p>'
+            '<p style="font-size:14px">The following new circular(s) have been published for listed companies.%s</p>'
+            '<table cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%%"><tr><th %s>Source</th><th %s>Date</th><th %s>Subject</th><th %s>Attached PDF</th></tr>%s</table>'
+            '<p style="font-size:13px"><a href="https://devxroccompliance-ux.github.io/DevX/" style="color:#1a56db">Open the Compliance Calendar</a></p>'
+            '<p style="font-size:14px;margin-top:22px">Regards,<br>Compliance Team<br>Dev Accelerator Limited</p></div>'
+            ) % (" The circular PDF is attached to this e-mail." if atts else "", th, th, th, th, trs)
+    srcs = ", ".join(sorted({r[0] for r in rows}))
+    text = "\n".join("%s | %s | %s | %s" % (a, b, c, e) for a, b, c, d, e in rows)
+    try:
+        F.send_mail(cfg, "Dev Accelerator Limited - New Circular: " + srcs, "New circular(s):\n" + text, body, atts)
+    except Exception as exc:
+        print("Circular e-mail not sent (will retry): %s" % exc)
+        return
+    done.update(i["id"] for _, i in fresh)
+    with open(MAILED, "w", encoding="utf-8") as f:
+        json.dump(sorted(done), f)
+    print("Circular e-mail sent (%d circulars, %d PDFs)." % (len(rows), len(atts)))
+
+
 def run(force=False):
     try:
         with open(OUT, encoding="utf-8") as f:
@@ -117,6 +198,10 @@ def run(force=False):
         time.sleep(1)
     for e in errors:
         print("Circulars skipped - " + e)
+    try:
+        mail_new(session, out)
+    except Exception as exc:
+        print("Circular e-mail skipped: %s" % exc)
     same = all(prev.get(k) == out[k] for k in out)
     if same and age < 240:
         return
