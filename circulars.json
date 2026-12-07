@@ -1,0 +1,146 @@
+{
+ "bse": [],
+ "nse": [
+  {
+   "id": "nse-equity-2026-11-12-Framework for Issuance of Depository Receipts on Units of RE",
+   "date": "2026-11-12",
+   "title": "Framework for Issuance of Depository Receipts on Units of REITs",
+   "url": "https://nsearchives.nseindia.in/web/circular/2026-11/Real_Estate_Investment_Trusts_REITs_Circular_20261112182109.pdf"
+  },
+  {
+   "id": "nse-equity-2026-11-12-Framework for Issuance of Depository Receipts on Units of In",
+   "date": "2026-11-12",
+   "title": "Framework for Issuance of Depository Receipts on Units of InvITs",
+   "url": "https://nsearchives.nseindia.in/web/circular/2026-11/Infrastructure_Investment_Trusts_InvITs_Circular_20261112182002.pdf"
+  },
+  {
+   "id": "nse-equity-2026-11-04-Update on cooling off period for offer for sale by Private l",
+   "date": "2026-11-04",
+   "title": "Update on cooling off period for offer for sale by Private listed InvITs",
+   "url": "https://nsearchives.nseindia.in/web/circular/2026-11/CoolingoffPeriod_20261104171229.pdf"
+  },
+  {
+   "id": "nse-equity-2026-10-21-Common Standard Operating Procedure (SOP) for grant of appro",
+   "date": "2026-10-21",
+   "title": "Common Standard Operating Procedure (SOP) for grant of approvals for further issues by Stock Exchanges",
+   "url": "https://nsearchives.nseindia.in/web/circular/2026-10/Common_Standard_Operating_Procedures_SOPs_for_grant_of_all_types_of_Further_issue_approvals_20261021170416.pdf"
+  },
+  {
+   "id": "nse-equity-2026-10-14-Update in the formats for publishing financial results as re",
+   "date": "2026-10-14",
+   "title": "Update in the formats for publishing financial results as required under the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 and Filing of Financial Results in XBRL Mode by all Insurers and Reinsurers",
+   "url": "https://nsearchives.nseindia.in/web/circular/2026-10/NSE_Circular_October_14_2026_20261014154604.pdf"
+  },
+  {
+   "id": "nse-debt-2026-10-08-Introduction of Credit Risk-o-Meter as an additional disclos",
+   "date": "2026-10-08",
+   "title": "Introduction of Credit Risk-o-Meter as an additional disclosure mechanism for debt securities",
+   "url": "https://nsearchives.nseindia.in/web/circular/2026-10/NSE_Circular_08102026_07_20261008170858.pdf"
+  },
+  {
+   "id": "nse-debt-2026-10-08-Review of provisions related to International Securities Ide",
+   "date": "2026-10-08",
+   "title": "Review of provisions related to International Securities Identification Number (ISIN) for debt securities issued on private placement basis",
+   "url": "https://nsearchives.nseindia.in/web/circular/2026-10/NSE_Circular_07102026_05_20261008165054.pdf"
+  },
+  {
+   "id": "nse-debt-2026-10-08-Exemption from the requirement of mandatory merchant banker ",
+   "date": "2026-10-08",
+   "title": "Exemption from the requirement of mandatory merchant banker appointment for debt issued through private placement by certain listed issuers",
+   "url": "https://nsearchives.nseindia.in/web/circular/2026-10/NSE_Circular_08102026_06_20261008170421.pdf"
+  },
+  {
+   "id": "nse-equity-2026-08-25-Framework for Calculation of Net Distributable Cash Flows fo",
+   "date": "2026-08-25",
+   "title": "Framework for Calculation of Net Distributable Cash Flows for InvITs",
+   "url": "https://nsearchives.nseindia.in/web/circular/2026-08/Circular_INVITs_25082026_20260825161754.pdf"
+  },
+  {
+   "id": "nse-debt-2026-08-12-Amendment to SEBI (Issue and Listing of Municipal Debt Secur",
+   "date": "2026-08-12",
+   "title": "Amendment to SEBI (Issue and Listing of Municipal Debt Securities) Regulations, 2015 (“ILMDS Regulations”)",
+   "url": "https://nsearchives.nseindia.in/web/circular/2026-08/NSE_Circular_12082026_01_20260812172010.pdf"
+  }
+ ],
+ "sebi": [
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-framework-related-to-exit-offer-in-case-of-change-in-sponsor-for-reits-_84390.html",
+   "date": "2026-12-03",
+   "title": "Circular: Review of Framework related to exit offer in case of change in sponsor for REITs​",
+   "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-framework-related-to-exit-offer-in-case-of-change-in-sponsor-for-reits-_84390.html"
+  },
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/dec-2026/additional-measures-to-strengthen-business-continuity-plan-bcp-and-disaster-recovery-dr-of-market-infrastructure-institutions-miis-_83903.html",
+   "date": "2026-12-03",
+   "title": "Circular: Additional measures to strengthen Business Continuity Plan (BCP) and Disaster Recovery (DR) of Market Infrastructure Institutions (MIIs)",
+   "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/additional-measures-to-strengthen-business-continuity-plan-bcp-and-disaster-recovery-dr-of-market-infrastructure-institutions-miis-_83903.html"
+  },
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/nov-2026/fpi-participation-in-exchange-traded-commodity-derivatives-etcds-_105989.html",
+   "date": "2026-11-27",
+   "title": "Circular: FPI Participation in Exchange Traded Commodity Derivatives (ETCDs)",
+   "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/fpi-participation-in-exchange-traded-commodity-derivatives-etcds-_105989.html"
+  },
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/nov-2026/simplification-of-client-on-boarding-and-rationalisation-of-risk-management-framework-at-kyc-registration-agencies_105839.html",
+   "date": "2026-11-25",
+   "title": "Circular: Simplification of client on-boarding and rationalisation of risk management framework at KYC Registration Agencies",
+   "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/simplification-of-client-on-boarding-and-rationalisation-of-risk-management-framework-at-kyc-registration-agencies_105839.html"
+  },
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/nov-2026/reporting-requirement-under-foreign-account-tax-compliance-act-fatca-and-common-reporting-standard-crs-revised-through-income-tax-act-2025-read-with-income-tax-rules-2026_105705.html",
+   "date": "2026-11-11",
+   "title": "Circular: Reporting requirement under Foreign Account Tax Compliance Act (FATCA) and Common Reporting Standard (CRS) revised through Income-Tax Act, 2025 read with Income-Tax Rules, 2026",
+   "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/reporting-requirement-under-foreign-account-tax-compliance-act-fatca-and-common-reporting-standard-crs-revised-through-income-tax-act-2025-read-with-income-tax-rules-2026_105705.html"
+  },
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/nov-2026/framework-for-net-settlement-of-funds-for-transactions-undertaken-by-mutual-fund-schemes-in-cash-market_105616.html",
+   "date": "2026-11-05",
+   "title": "Circular: Framework for net settlement of funds for transactions undertaken by mutual fund schemes in cash market",
+   "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/framework-for-net-settlement-of-funds-for-transactions-undertaken-by-mutual-fund-schemes-in-cash-market_105616.html"
+  },
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/nov-2026/review-of-know-your-client-process-for-individual-person-resident-outside-india-clients_105603.html",
+   "date": "2026-11-04",
+   "title": "Circular: Review of Know Your Client process for individual Person Resident Outside India clients",
+   "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/review-of-know-your-client-process-for-individual-person-resident-outside-india-clients_105603.html"
+  },
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/nov-2026/framework-for-issuance-of-depository-receipts-on-units-of-invits-_105557.html",
+   "date": "2026-11-02",
+   "title": "Circular: Framework for Issuance of Depository Receipts on Units of InvITs​",
+   "url": "https://www.sebi.gov.in/legal/circulars/nov-2026/framework-for-issuance-of-depository-receipts-on-units-of-invits-_105557.html"
+  },
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/oct-2026/extension-of-timeline-with-respect-to-compliance-of-digital-accessibility-circulars_105523.html",
+   "date": "2026-10-30",
+   "title": "Circular: Extension of timeline with respect to compliance of Digital Accessibility Circulars",
+   "url": "https://www.sebi.gov.in/legal/circulars/oct-2026/extension-of-timeline-with-respect-to-compliance-of-digital-accessibility-circulars_105523.html"
+  },
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/oct-2026/extension-of-timeline-for-compliance-with-terms-and-conditions-by-debenture-trustees-dts-for-carrying-out-activities-outside-the-purview-of-sebi_105454.html",
+   "date": "2026-10-27",
+   "title": "Circular: Extension of timeline for compliance with terms and conditions by Debenture Trustees (DTs) for carrying out activities outside the purview of SEBI",
+   "url": "https://www.sebi.gov.in/legal/circulars/oct-2026/extension-of-timeline-for-compliance-with-terms-and-conditions-by-debenture-trustees-dts-for-carrying-out-activities-outside-the-purview-of-sebi_105454.html"
+  },
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/oct-2026/margin-waiver-on-subsequent-buy-sell-transactions-post-early-pay-in-epi-in-cash-segment_105364.html",
+   "date": "2026-10-22",
+   "title": "Circular: Margin Waiver on Subsequent Buy/Sell Transactions Post Early Pay-In (EPI) in Cash Segment",
+   "url": "https://www.sebi.gov.in/legal/circulars/oct-2026/margin-waiver-on-subsequent-buy-sell-transactions-post-early-pay-in-epi-in-cash-segment_105364.html"
+  },
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/oct-2026/introduction-of-credit-risk-o-meter-as-an-additional-disclosure-mechanism-for-debt-securities_105081.html",
+   "date": "2026-10-07",
+   "title": "Circular: Introduction of Credit Risk-o-Meter as an additional disclosure mechanism for debt securities",
+   "url": "https://www.sebi.gov.in/legal/circulars/oct-2026/introduction-of-credit-risk-o-meter-as-an-additional-disclosure-mechanism-for-debt-securities_105081.html"
+  },
+  {
+   "id": "sebi-https://www.sebi.gov.in/legal/master-circulars/sep-2026/master-circular-for-debenture-trustees_104743.html",
+   "date": "2026-09-28",
+   "title": "Master Circular: Master Circular for Debenture Trustees",
+   "url": "https://www.sebi.gov.in/legal/master-circulars/sep-2026/master-circular-for-debenture-trustees_104743.html"
+  }
+ ],
+ "updated_at": "2026-12-07 11:08"
+}
