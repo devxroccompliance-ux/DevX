@@ -408,6 +408,8 @@ def notify(filings, debt, shp, igov):
 
 
 def main():
+    if "--test-circulars" in sys.argv:
+        return
     if "--test-chat" in sys.argv:
         import chat_notify
         res = chat_notify.send("Dev Accelerator Limited - TEST message\n\nChat reminders are working. Calendar: " + chat_notify.LINK)
@@ -566,6 +568,11 @@ if __name__ == "__main__":
         reminders.run(force="--test-reminder" in sys.argv)
     except Exception as exc:      # reminders must never break the sync
         print("Reminders skipped: %s" % exc, file=sys.stderr)
+    try:
+        import circulars
+        circulars.run(force="--test-circulars" in sys.argv)
+    except Exception as exc:
+        print("Circulars skipped: %s" % exc, file=sys.stderr)
     try:
         weekly_backup(force="--test-backup" in sys.argv)
     except Exception as exc:
