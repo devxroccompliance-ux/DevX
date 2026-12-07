@@ -4239,6 +4239,10 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
             } else if (!d.subs[id] && !d.autoSeen[id]) {
               d.subs[id] = iso; d.autoSeen[id] = 1; added++; changed = true;
               if (rec.file) d.autoFile[id] = { d: iso, f: rec.file };
+            } else if ((k === 'reg29' || k === 'call') && rec.extra && d.subs[id] === rec.extra) {
+              /* the board-meeting / earnings-call DATE had been typed as the submission date: use the real BSE submission date and PDF */
+              d.subs[id] = iso; d.autoSeen[id] = 1; changed = true;
+              if (rec.file) d.autoFile[id] = { d: iso, f: rec.file };
             } else if (JUNE_2026[id] && d.subs[id] === JUNE_2026[id]) {
               /* the old built-in June figure differs from what BSE shows: BSE is the source, so use its date and PDF */
               d.subs[id] = iso; d.autoSeen[id] = 1; changed = true;
