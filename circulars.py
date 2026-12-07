@@ -138,6 +138,19 @@ def mail_new(session, out):
             cfg = json.load(f)
     except Exception:
         return
+    try:
+        res = send_circulars(session, fresh, cfg)
+    except Exception as exc:
+        print("Circular e-mail not sent (will retry): %s" % exc)
+        return
+    done.update(i["id"] for _, i in fresh)
+    with open(MAILED, "w", encoding="utf-8") as f:
+        json.dump(sorted(done), f)
+    print("Circular e-mail sent (%d circulars, %d PDFs)." % res)
+
+
+def send_circulars(session, fresh, cfg, prefix=""):
+    import fetch_filings as F
     atts, rows, total = [], [], 0
     for k, i in sorted(fresh, key=lambda x: x[1]["date"]):
         pdf = _pdf_for(session, k, i) if total < 18 * 1024 * 1024 else None
@@ -157,15 +170,23 @@ def mail_new(session, out):
             ) % (" The circular PDF is attached to this e-mail." if atts else "", th, th, th, th, trs)
     srcs = ", ".join(sorted({r[0] for r in rows}))
     text = "\n".join("%s | %s | %s | %s" % (a, b, c, e) for a, b, c, d, e in rows)
-    try:
-        F.send_mail(cfg, "Dev Accelerator Limited - New Circular: " + srcs, "New circular(s):\n" + text, body, atts)
-    except Exception as exc:
-        print("Circular e-mail not sent (will retry): %s" % exc)
+    F.send_mail(cfg, prefix + "Dev Accelerator Limited - New Circular: " + srcs, "New circular(s):\n" + text, body, atts)
+    return len(rows), len(atts)
+
+
+def test_mail(day="2026-12-02"):
+    """sample e-mail: the BSE circular(s) of that day (or the latest one) with the PDF attached"""
+    import fetch_filings as F
+    with open(F.MAIL_CFG, encoding="utf-8") as f:
+        cfg = json.load(f)
+    session = requests.Session()
+    items = fetch_bse(session)
+    pick = [i for i in items if i["date"] == day] or sorted(items, key=lambda x: x["date"], reverse=True)[:1]
+    if not pick:
+        print("No BSE circular found.")
         return
-    done.update(i["id"] for _, i in fresh)
-    with open(MAILED, "w", encoding="utf-8") as f:
-        json.dump(sorted(done), f)
-    print("Circular e-mail sent (%d circulars, %d PDFs)." % (len(rows), len(atts)))
+    res = send_circulars(session, [("bse", i) for i in pick], cfg, "TEST - ")
+    print("Test circular e-mail sent: %d circular(s), %d PDF(s)." % res)
 
 
 def run(force=False):

@@ -409,6 +409,10 @@ def notify(filings, debt, shp, igov):
 
 
 def main():
+    if "--test-circular-mail" in sys.argv:
+        import circulars
+        circulars.test_mail()
+        return
     if "--test-circulars" in sys.argv:
         return
     if "--test-chat" in sys.argv:
