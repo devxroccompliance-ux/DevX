@@ -20,26 +20,25 @@ def clean(s):
 
 
 def fetch_bse(session):
+    import fetch_filings as F
     today = date.today()
-    hdr = dict(UA, Referer="https://www.bseindia.com/", Origin="https://www.bseindia.com", Accept="application/json, text/plain, */*")
     tried = []
     try:
-        session.get("https://www.bseindia.com/", headers=dict(UA, Accept="text/html"), timeout=30)
+        session.get("https://www.bseindia.com/", headers=F.HEADERS, timeout=30)
     except Exception:
         pass
-    for fmt in ("%Y-%m-%d", "%Y%m%d", "%d/%m/%Y"):
-        for cat in ("Circulars%20Listed%20Companies", "Circulars to Listed Companies", ""):
-            url = ("https://api.bseindia.com/BseIndiaAPI/api/getDataAdvance_New/w?strTxtNoticeNo=&strTxtDate=%s&strTxtTodate=%s"
-                   "&strScripcode=&strDep=&strSegment=&subject=&category=%s&containgtext=") % (
-                (today - timedelta(days=365)).strftime(fmt), today.strftime(fmt), cat)
+    for base in ("getDataAdvance_New/w", "GetDataCirToListComp/w"):
+        for fmt in ("%Y-%m-%d", "%Y%m%d"):
+            params = {"strTxtNoticeNo": "", "strTxtDate": (today - timedelta(days=365)).strftime(fmt), "strTxtTodate": today.strftime(fmt),
+                      "strScripcode": "", "strDep": "", "strSegment": "", "subject": "", "category": "Circulars Listed Companies", "containgtext": ""}
             try:
-                r = session.get(url, headers=hdr, timeout=40)
+                r = F.get(session, "https://api.bseindia.com/BseIndiaAPI/api/" + base, params)
                 if r.status_code != 200:
-                    tried.append("%s/%s: HTTP %s" % (fmt, cat[:8], r.status_code))
+                    tried.append("%s %s: HTTP %s" % (base[:12], fmt, r.status_code))
                     continue
                 table = r.json().get("Table") or []
             except Exception as exc:
-                tried.append("%s/%s: %s" % (fmt, cat[:8], str(exc)[:60]))
+                tried.append("%s %s: %s" % (base[:12], fmt, str(exc)[:60]))
                 continue
             out = []
             for x in table:
@@ -51,7 +50,7 @@ def fetch_bse(session):
                 out.append({"id": "bse-%s" % x.get("Notice_No"), "date": d, "title": t, "url": link})
             if out:
                 return out
-            tried.append("%s/%s: %d rows, sample %s" % (fmt, cat[:8], len(table), json.dumps(table[0])[:160] if table else "-"))
+            tried.append("%s %s: %d rows %s" % (base[:12], fmt, len(table), json.dumps(table[0])[:140] if table else "-"))
     raise ValueError("BSE returned nothing | " + " | ".join(tried[:6]))
 
 
@@ -193,66 +192,29 @@ def send_circulars(session, fresh, cfg, prefix=""):
 
 
 def test_mail(day="2026-12-02"):
-    """sample e-mail: the BSE circular(s) of that day (or the latest one) with the PDF attached"""
+    """sample e-mail: the BSE circular(s) of that day (or the latest one) with the PDF attached.
+    If BSE cannot be read, the latest NSE / SEBI circular is used so that you still see the e-mail."""
     import fetch_filings as F
     with open(F.MAIL_CFG, encoding="utf-8") as f:
         cfg = json.load(f)
     session = requests.Session()
-    items = fetch_bse(session)
-    pick = [i for i in items if i["date"] == day] or sorted(items, key=lambda x: x["date"], reverse=True)[:1]
+    src, pick = "bse", []
+    try:
+        items = fetch_bse(session)
+        pick = [i for i in items if i["date"] == day] or sorted(items, key=lambda x: x["date"], reverse=True)[:1]
+    except Exception as exc:
+        print("BSE circulars could not be read (%s). Using NSE / SEBI for this test." % str(exc)[:200])
     if not pick:
-        print("No BSE circular found.")
+        for src, fn in (("sebi", fetch_sebi), ("nse", fetch_nse)):
+            try:
+                items = fn(session)
+                pick = sorted(items, key=lambda x: x["date"], reverse=True)[:1]
+                if pick:
+                    break
+            except Exception as exc:
+                print("%s: %s" % (src, exc))
+    if not pick:
+        print("No circular could be read.")
         return
-    res = send_circulars(session, [("bse", i) for i in pick], cfg, "TEST - ")
-    print("Test circular e-mail sent: %d circular(s), %d PDF(s)." % res)
-
-
-def run(force=False):
-    try:
-        with open(OUT, encoding="utf-8") as f:
-            prev = json.load(f)
-    except Exception:
-        prev = {}
-    try:
-        age = (datetime.now() - datetime.strptime(prev.get("updated_at", ""), "%Y-%m-%d %H:%M")).total_seconds() / 60
-    except ValueError:
-        age = 10 ** 6
-    if not force and age < 30:
-        return
-    session = requests.Session()
-    out, errors, cutoff = {}, [], (date.today() - timedelta(days=KEEP_DAYS)).isoformat()
-    for key, fn in (("bse", fetch_bse), ("nse", fetch_nse), ("sebi", fetch_sebi)):
-        try:
-            items = [i for i in fn(session) if i["date"] >= cutoff]
-            seen, uniq = set(), []
-            for i in sorted(items, key=lambda x: x["date"], reverse=True):
-                if i["id"] not in seen:
-                    seen.add(i["id"])
-                    uniq.append(i)
-            out[key] = uniq[:300]
-            print("Circulars %s: %d" % (key, len(uniq)))
-        except Exception as exc:
-            out[key] = prev.get(key, [])
-            errors.append("%s: %s" % (key, exc))
-        time.sleep(1)
-    for e in errors:
-        print("Circulars skipped - " + e)
-    out["errors"] = errors
-    try:
-        mail_new(session, out)
-    except Exception as exc:
-        print("Circular e-mail skipped: %s" % exc)
-    same = all(prev.get(k) == out[k] for k in out)
-    if same and age < 240:
-        return
-    out["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M")
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-    try:   # auto_update.bat only uploads filings.json, so this file is uploaded here
-        import subprocess
-        subprocess.run(["git", "add", OUT], timeout=60)
-        if subprocess.run(["git", "diff", "--cached", "--quiet", "--", OUT], timeout=60).returncode != 0:
-            subprocess.run(["git", "commit", "-m", "Update circulars.json", "--", OUT], timeout=60)
-            subprocess.run(["git", "push"], timeout=120)
-    except Exception as exc:
-        print("Circulars not uploaded: %s" % exc)
+    res = send_circulars(session, [(src, i) for i in pick], cfg, "TEST - ")
+    print("Test circular e-mail sent: %d circular(s), %d PDF(s) (source %s)." % (res + (src.upper(),)))
