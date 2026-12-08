@@ -128,7 +128,7 @@ def _pdf_for(session, src, it):
         if r.status_code != 200 or not r.content.startswith(b"%PDF") or len(r.content) > 8 * 1024 * 1024:
             return None
         name = "%s_Circular_%s.pdf" % (LABEL[src], re.sub(r"[^A-Za-z0-9_.-]+", "_", it["date"] + "_" + it["title"][:40]))
-        return name, r.content
+        return name, r.content, url
     except Exception:
         return None
 
@@ -174,17 +174,18 @@ def send_circulars(session, fresh, cfg, prefix=""):
         if pdf:
             total += len(pdf[1])
             atts.append((pdf[0], pdf[1], "pdf"))
-        rows.append((LABEL[k], "%s-%s-%s" % (i["date"][8:10], i["date"][5:7], i["date"][:4]), i["title"], pdf[0] if pdf else "PDF not attached", i["url"]))
+        rows.append((LABEL[k], "%s-%s-%s" % (i["date"][8:10], i["date"][5:7], i["date"][:4]), i["title"], pdf[0] if pdf else "", pdf[2] if pdf else i["url"]))
     th = 'style="text-align:left;padding:8px 10px;background:#0f2a4a;color:#fff;font-size:13px"'
-    td = 'style="padding:8px 10px;border-bottom:1px solid #dde3ea;font-size:13px;vertical-align:top"'
-    trs = "".join('<tr><td %s><b>%s</b></td><td %s>%s</td><td %s>%s</td><td %s>%s<br><a href="%s" style="color:#1a56db">Open on website</a></td></tr>'
-                  % (td, a, td, b, td, H.escape(c), td, d, e) for a, b, c, d, e in rows)
+    td = 'style="padding:8px 10px;border-bottom:1px solid #dde3ea;font-size:13px;vertical-align:middle"'
+    icon = ('<a href="%s" title="Open PDF" style="text-decoration:none"><span style="display:inline-block;background:#d92d20;color:#ffffff;'
+            'font:bold 10px Arial,sans-serif;letter-spacing:.5px;padding:5px 7px;border-radius:3px;border:1px solid #b42318">PDF</span></a>')
+    trs = "".join('<tr><td %s><b>%s</b></td><td %s>%s</td><td %s>%s</td><td %s align="center">%s</td></tr>'
+                  % (td, a, td, b, td, H.escape(c), td, icon % e) for a, b, c, d, e in rows)
     body = ('<div style="font-family:Segoe UI,Arial,sans-serif;color:#1b2430;max-width:760px"><p style="font-size:14px">Dear Sir / Madam,</p>'
-            '<p style="font-size:14px">The following new circular(s) have been published for listed companies.%s</p>'
-            '<table cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%%"><tr><th %s>Source</th><th %s>Date</th><th %s>Subject</th><th %s>Attached PDF</th></tr>%s</table>'
-            '<p style="font-size:13px"><a href="https://devxroccompliance-ux.github.io/DevX/" style="color:#1a56db">Open the Compliance Calendar</a></p>'
+            '<p style="font-size:14px">The following new circular(s) have been published for listed companies.</p>'
+            '<table cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%%"><tr><th %s>Source</th><th %s>Date</th><th %s>Subject</th><th %s>PDF</th></tr>%s</table>'
             '<p style="font-size:14px;margin-top:22px">Regards,<br>Compliance Team<br>Dev Accelerator Limited</p></div>'
-            ) % (" The circular PDF is attached to this e-mail." if atts else "", th, th, th, th, trs)
+            ) % (th, th, th, th, trs)
     srcs = ", ".join(sorted({r[0] for r in rows}))
     text = "\n".join("%s | %s | %s | %s" % (a, b, c, e) for a, b, c, d, e in rows)
     F.send_mail(cfg, prefix + "Dev Accelerator Limited - New Circular: " + srcs, "New circular(s):\n" + text, body, atts)
