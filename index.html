@@ -4369,6 +4369,11 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
           } else if (d.subs[id] === a[1] && !d.autoFile[id]) { d.autoFile[id] = { d: a[1], f: a[2] }; changed = true; }
         });
         if (!d.dbm['2026-27-q2'] && !d.autoSeen['dbm:2026-27-q2']) { d.dbm['2026-27-q2'] = '2026-11-03'; d.autoSeen['dbm:2026-27-q2'] = 1; changed = true; }
+        /* entered on the owner's instruction (08-12-2026): submission date = due date for these four pending items */
+        [['debt-' + iA.id + '-debt60-2026-08', '2026-08-09'], ['debt-' + iA.id + '-nsdl-2026-08', '2026-08-30'],
+         ['debt-' + iA.id + '-nsdl-2026-09', '2026-09-30'], ['debt-' + iA.id + '-nsdl-2026-10', '2026-10-30']].forEach(function (a) {
+          if (!d.subs[a[0]]) { d.subs[a[0]] = a[1]; changed = true; }
+        });
       }
       /* Reconciliation of share capital (Reg 76 DP): dates read from the owner's BSE Listing Center screenshot, approved 06-12-2026 */
       [['2026-27-q2-recon', '2026-10-06'], ['2026-27-q1-recon', '2026-07-08']].forEach(function (a) {
