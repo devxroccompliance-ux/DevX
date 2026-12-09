@@ -4,6 +4,7 @@ Fetch BSE corporate announcements for one company and save them to filings.json.
 Run by GitHub Actions on a schedule. Needs only the 'requests' package.
 Change SCRIP below (or set the SCRIP environment variable) for another company.
 """
+import html as html_mod
 import json
 import os
 import re
@@ -341,6 +342,77 @@ def send_mail(cfg, subject, body, html=None, attachments=None):
         s.send_message(msg)
 
 
+ANNOUNCED = "announced.json"
+
+
+def _fetch_pdf(session, it):
+    """download the announcement PDF from BSE (tries both BSE folders); returns bytes or None"""
+    if not it.get("file"):
+        return None
+    for folder in ("AttachLive", "AttachHis"):
+        try:
+            r = get(session, "https://www.bseindia.com/xml-data/corpfiling/%s/%s" % (folder, it["file"]), None)
+            if r.status_code == 200 and r.content.startswith(b"%PDF") and len(r.content) < 8 * 1024 * 1024:
+                return r.content
+        except Exception:
+            continue
+    return None
+
+
+def notify_general(cfg, filings, debt):
+    """E-mail every new BSE announcement that is NOT one of the regular compliances (those have their own update e-mail)."""
+    items = [("n:" + it["id"], it) for it in filings if not label_for(it, False)] + \
+            [("d:" + it["id"], it) for it in debt if not label_for(it, True)]
+    done = None
+    if os.path.exists(ANNOUNCED):
+        try:
+            with open(ANNOUNCED, encoding="utf-8") as f:
+                done = set(json.load(f))
+        except Exception:
+            done = None
+    if done is None:
+        with open(ANNOUNCED, "w", encoding="utf-8") as f:
+            json.dump(sorted(k for k, _ in items), f)
+        print("Announcement e-mails are on. Existing announcements noted; only new ones will be mailed.")
+        return
+    fresh = sorted([(k, it) for k, it in items if k not in done], key=lambda x: (x[1].get("date", ""), x[1].get("time", "")))
+    if not fresh:
+        return
+    session = requests.Session()
+    atts, rows, total = [], [], 0
+    for k, it in fresh:
+        d = it.get("date", "")
+        when = ("%s-%s-%s" % (d[8:10], d[5:7], d[:4]) if len(d) == 10 else d) + (" " + it["time"][:5] if it.get("time") else "")
+        cat = " - ".join(x for x in (it.get("category"), it.get("subcategory")) if x)
+        data = _fetch_pdf(session, it) if total < 18 * 1024 * 1024 else None
+        if data:
+            total += len(data)
+            nm = re.sub(r"[^A-Za-z0-9_.-]+", "_", "%s_%s" % (d, (it.get("headline") or it.get("subcategory") or "Announcement")[:40])) + ".pdf"
+            atts.append((nm, data, "pdf"))
+        rows.append((cat, it.get("headline") or it.get("subcategory") or "-", when.strip(), pdf_link(it)))
+    th = 'style="text-align:left;padding:8px 10px;background:#0f2a4a;color:#fff;font-size:13px"'
+    td = 'style="padding:8px 10px;border-bottom:1px solid #dde3ea;font-size:13px;vertical-align:middle"'
+    icon = ('<a href="%s" title="Open PDF" style="text-decoration:none"><span style="display:inline-block;background:#d92d20;color:#ffffff;'
+            'font:bold 10px Arial,sans-serif;letter-spacing:.5px;padding:5px 7px;border-radius:3px;border:1px solid #b42318">PDF</span></a>')
+    trs = "".join('<tr><td %s>%s</td><td %s>%s</td><td %s><b>%s</b></td><td %s align="center">%s</td></tr>'
+                  % (td, html_mod.escape(a), td, html_mod.escape(b), td, c, td, (icon % e) if e else "-") for a, b, c, e in rows)
+    body = ('<div style="font-family:Segoe UI,Arial,sans-serif;color:#1b2430;max-width:760px"><p style="font-size:14px">Dear Sir / Madam,</p>'
+            '<p style="font-size:14px">The following announcement(s) of <b>Dev Accelerator Limited</b> have been uploaded on BSE.</p>'
+            '<table cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%%"><tr><th %s>Category</th><th %s>Subject</th>'
+            '<th %s>Uploaded on BSE</th><th %s>PDF</th></tr>%s</table>'
+            '<p style="font-size:14px;margin-top:22px">Regards,<br>Compliance Team<br>Dev Accelerator Limited</p></div>') % (th, th, th, th, trs)
+    text = "\n".join("%s | %s | %s | %s" % r for r in rows)
+    try:
+        send_mail(cfg, "Dev Accelerator Limited - BSE Announcement Update", "New BSE announcement(s):\n" + text, body, atts)
+    except Exception as exc:
+        print("Announcement e-mail not sent (will retry next run): %s" % exc, file=sys.stderr)
+        return
+    done.update(k for k, _ in fresh)
+    with open(ANNOUNCED, "w", encoding="utf-8") as f:
+        json.dump(sorted(done), f)
+    print("Announcement e-mail sent (%d announcement(s), %d PDF(s))." % (len(rows), len(atts)))
+
+
 def notify(filings, debt, shp, igov):
     """Mail every new compliance-related BSE filing once. Needs mail_config.json (made by setup_email.bat)."""
     if SECONDARY:
@@ -353,6 +425,10 @@ def notify(filings, debt, shp, igov):
     except Exception as exc:
         print("mail_config.json unreadable: %s" % exc, file=sys.stderr)
         return
+    try:
+        notify_general(cfg, filings, debt)
+    except Exception as exc:
+        print("Announcement e-mail skipped: %s" % exc, file=sys.stderr)
     items = []
     for it in filings:
         lab = label_for(it, False)

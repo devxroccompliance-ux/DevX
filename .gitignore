@@ -1,5 +1,6 @@
 mail_config.json
 notified.json
+announced.json
 auto_update.log
 __pycache__/
 reminded.json
