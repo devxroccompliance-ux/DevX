@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
  "updated": "2026-12-09",
- "updated_at": "2026-12-09 14:08",
+ "updated_at": "2026-12-09 14:23",
  "company": "Dev Accelerator Ltd",
  "filings": [
   {
@@ -1607,6 +1607,16 @@
    "category": "Others",
    "subcategory": "",
    "file": "756fc4fa-f8cd-4b3d-96d7-9ffb4eb0924b.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "6e54a38e-6082-42b5-bcd0-96a1837199b7",
+   "date": "2026-12-09",
+   "time": "14:16:24",
+   "headline": "Clarification is attached.",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "9a9418ed-8d69-4d5c-a3f0-d07feb54c455.pdf",
    "scrip": "978033"
   }
  ],
