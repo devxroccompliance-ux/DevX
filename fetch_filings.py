@@ -359,12 +359,15 @@ def _fetch_pdf(session, it):
     return None
 
 
-def notify_general(cfg, filings, debt):
+def notify_general(cfg, filings, debt, test=False):
     """E-mail every new BSE announcement that is NOT one of the regular compliances (those have their own update e-mail)."""
     items = [("n:" + it["id"], it) for it in filings if not label_for(it, False)] + \
             [("d:" + it["id"], it) for it in debt if not label_for(it, True)]
     done = None
-    if os.path.exists(ANNOUNCED):
+    if test:     # sample: the newest announcement (equity or debt), sent with "TEST - " in front of the subject
+        fresh = sorted(items, key=lambda x: (x[1].get("date", ""), x[1].get("time", "")))[-1:]
+        done = set()
+    elif os.path.exists(ANNOUNCED):
         try:
             with open(ANNOUNCED, encoding="utf-8") as f:
                 done = set(json.load(f))
@@ -375,7 +378,8 @@ def notify_general(cfg, filings, debt):
             json.dump(sorted(k for k, _ in items), f)
         print("Announcement e-mails are on. Existing announcements noted; only new ones will be mailed.")
         return
-    fresh = sorted([(k, it) for k, it in items if k not in done], key=lambda x: (x[1].get("date", ""), x[1].get("time", "")))
+    if not test:
+        fresh = sorted([(k, it) for k, it in items if k not in done], key=lambda x: (x[1].get("date", ""), x[1].get("time", "")))
     if not fresh:
         return
     session = requests.Session()
@@ -403,13 +407,14 @@ def notify_general(cfg, filings, debt):
             '<p style="font-size:14px;margin-top:22px">Regards,<br>Compliance Team<br>Dev Accelerator Limited</p></div>') % (th, th, th, th, trs)
     text = "\n".join("%s | %s | %s | %s" % r for r in rows)
     try:
-        send_mail(cfg, "Dev Accelerator Limited - BSE Announcement Update", "New BSE announcement(s):\n" + text, body, atts)
+        send_mail(cfg, ("TEST - " if test else "") + "Dev Accelerator Limited - BSE Announcement Update", "New BSE announcement(s):\n" + text, body, atts)
     except Exception as exc:
         print("Announcement e-mail not sent (will retry next run): %s" % exc, file=sys.stderr)
         return
-    done.update(k for k, _ in fresh)
-    with open(ANNOUNCED, "w", encoding="utf-8") as f:
-        json.dump(sorted(done), f)
+    if not test:
+        done.update(k for k, _ in fresh)
+        with open(ANNOUNCED, "w", encoding="utf-8") as f:
+            json.dump(sorted(done), f)
     print("Announcement e-mail sent (%d announcement(s), %d PDF(s))." % (len(rows), len(atts)))
 
 
@@ -485,6 +490,13 @@ def notify(filings, debt, shp, igov):
 
 
 def main():
+    if "--test-announcement" in sys.argv:
+        with open("filings.json", encoding="utf-8") as f:
+            j = json.load(f)
+        with open(MAIL_CFG, encoding="utf-8") as f:
+            cfg = json.load(f)
+        notify_general(cfg, j.get("filings", []), j.get("debt", []), test=True)
+        return
     if "--test-circular-mail" in sys.argv:
         import circulars
         circulars.test_mail()
