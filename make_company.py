@@ -27,5 +27,9 @@ sub(r"      if \(!co \|\| String\(co\.bse\) !== String\(j\.scrip\)\) return;",
     "      var cn = String(j.company || '').replace(/[\\s\\-$]+$/, '');\n"
     "      if (cn && DEVX.name !== cn) { DEVX.name = cn; document.title = 'Compliance Calendar — ' + cn; ensureDevx(); save(); render(); }\n"
     "      if (!co || String(co.bse) !== String(j.scrip)) return;")
+# some companies' board-meeting headlines are cut before the words "financial results": also accept standalone / consolidated / audited
+old = "/financial|results/.test(head)) return 'reg29';"
+assert s.count(old) == 1
+s = s.replace(old, "/financial|results|standalone|consolidated|audited/.test(head)) return 'reg29';")
 open("co/%s/index.html" % scrip, "w", encoding="utf-8").write(s)
 print("built co/%s/index.html" % scrip)

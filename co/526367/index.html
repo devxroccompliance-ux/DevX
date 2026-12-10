@@ -4052,7 +4052,7 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
       if (/shareholding pattern|31\s*\(1\)\s*\(b\)/.test(all) && !/sast|takeover/.test(all)) return 'shp';
       if (/27\s*\(2\)|integrated filing.*governance/.test(all)) return 'igov';
       if (cat === 'result' || /financial results/.test(sub)) return 'ifin';
-      if (cat === 'board meeting' && sub === 'board meeting' && /financial|results/.test(head)) return 'reg29';
+      if (cat === 'board meeting' && sub === 'board meeting' && /financial|results|standalone|consolidated|audited/.test(head)) return 'reg29';
       return null;
     }
     function pad(n) { return (n < 10 ? '0' : '') + n; }
