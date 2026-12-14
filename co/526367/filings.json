@@ -1,7 +1,7 @@
 {
  "scrip": "526367",
  "updated": "2026-12-14",
- "updated_at": "2026-12-14 14:53",
+ "updated_at": "2026-12-14 15:08",
  "company": "Ganesh Housing Ltd-$",
  "filings": [
   {
@@ -1180,39 +1180,9 @@
  ],
  "igov": [
   {
-   "qtr": "September 2026",
-   "date": "2026-10-30",
-   "time": "19:37:16",
-   "status": "New"
-  },
-  {
-   "qtr": "June 2026",
-   "date": "2026-07-30",
-   "time": "13:17:43",
-   "status": "New"
-  },
-  {
-   "qtr": "March 2026",
-   "date": "2026-04-30",
-   "time": "15:31:51",
-   "status": "New"
-  },
-  {
-   "qtr": "December 2025",
-   "date": "2026-01-30",
-   "time": "14:39:26",
-   "status": "New"
-  },
-  {
-   "qtr": "September 2025",
-   "date": "2025-10-30",
-   "time": "12:21:08",
-   "status": "New"
-  },
-  {
-   "qtr": "June 2025",
-   "date": "2025-07-28",
-   "time": "11:46:12",
+   "qtr": "December 2024",
+   "date": "2025-01-24",
+   "time": "17:59:55",
    "status": "New"
   },
   {
@@ -1222,9 +1192,39 @@
    "status": "New"
   },
   {
-   "qtr": "December 2024",
-   "date": "2025-01-24",
-   "time": "17:59:55",
+   "qtr": "June 2025",
+   "date": "2025-07-28",
+   "time": "11:46:12",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2025",
+   "date": "2025-10-30",
+   "time": "12:21:08",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2025",
+   "date": "2026-01-30",
+   "time": "14:39:26",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2026",
+   "date": "2026-04-30",
+   "time": "15:31:51",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2026",
+   "date": "2026-07-30",
+   "time": "13:17:43",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2026",
+   "date": "2026-10-30",
+   "time": "19:37:16",
    "status": "New"
   }
  ]
