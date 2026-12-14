@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
  "updated": "2026-12-14",
- "updated_at": "2026-12-14 17:53",
+ "updated_at": "2026-12-14 18:08",
  "company": "Dev Accelerator Ltd",
  "filings": [
   {
@@ -1684,21 +1684,9 @@
  ],
  "igov": [
   {
-   "qtr": "September 2026",
-   "date": "2026-10-23",
-   "time": "12:41:14",
-   "status": "New"
-  },
-  {
-   "qtr": "June 2026",
-   "date": "2026-07-09",
-   "time": "16:55:32",
-   "status": "New"
-  },
-  {
-   "qtr": "March 2026",
-   "date": "2026-04-21",
-   "time": "18:25:56",
+   "qtr": "September 2025",
+   "date": "2025-10-29",
+   "time": "16:02:16",
    "status": "New"
   },
   {
@@ -1708,9 +1696,21 @@
    "status": "New"
   },
   {
-   "qtr": "September 2025",
-   "date": "2025-10-29",
-   "time": "16:02:16",
+   "qtr": "March 2026",
+   "date": "2026-04-21",
+   "time": "18:25:56",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2026",
+   "date": "2026-07-09",
+   "time": "16:55:32",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2026",
+   "date": "2026-10-23",
+   "time": "12:41:14",
    "status": "New"
   }
  ]
