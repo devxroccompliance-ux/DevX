@@ -1,0 +1,32 @@
+name: Watchdog
+on:
+  schedule:
+    - cron: "30 4,10 * * *"
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check data is fresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY' > stale.txt
+          import json, datetime as d
+          now = d.datetime.utcnow() + d.timedelta(hours=5, minutes=30)
+          out = []
+          for f in ("filings.json", "circulars.json"):
+              try:
+                  t = json.load(open(f))["updated_at"]
+                  age = (now - d.datetime.strptime(t[:16].replace("T", " "), "%Y-%m-%d %H:%M")).total_seconds() / 3600
+                  if age > 26: out.append("%s last updated %s (%.0f hours ago)" % (f, t, age))
+              except Exception as e:
+                  out.append("%s unreadable: %s" % (f, e))
+          print("\n".join(out))
+          PY
+          if [ -s stale.txt ]; then
+            gh issue create --title "DevX sync stopped - data is stale" --body-file stale.txt || true
+          fi
