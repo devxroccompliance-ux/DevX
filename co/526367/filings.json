@@ -1,7 +1,7 @@
 {
  "scrip": "526367",
  "updated": "2026-12-15",
- "updated_at": "2026-12-15 15:38",
+ "updated_at": "2026-12-15 17:13",
  "company": "Ganesh Housing Ltd-$",
  "filings": [
   {
@@ -1043,9 +1043,9 @@
    "status": "New"
   },
   {
-   "qtr": "December 2021",
-   "date": "2022-03-22",
-   "time": "20:28:26",
+   "qtr": "09 Feb 2022",
+   "date": "2022-02-11",
+   "time": "15:22:56",
    "status": "New"
   },
   {
@@ -1055,9 +1055,9 @@
    "status": "New"
   },
   {
-   "qtr": "09 Feb 2022",
-   "date": "2022-02-11",
-   "time": "15:22:56",
+   "qtr": "December 2021",
+   "date": "2022-03-22",
+   "time": "20:28:26",
    "status": "New"
   },
   {
@@ -1207,39 +1207,9 @@
  ],
  "igov": [
   {
-   "qtr": "December 2024",
-   "date": "2025-01-24",
-   "time": "17:59:55",
-   "status": "New"
-  },
-  {
-   "qtr": "March 2025",
-   "date": "2025-04-29",
-   "time": "17:13:39",
-   "status": "New"
-  },
-  {
-   "qtr": "June 2025",
-   "date": "2025-07-28",
-   "time": "11:46:12",
-   "status": "New"
-  },
-  {
-   "qtr": "September 2025",
-   "date": "2025-10-30",
-   "time": "12:21:08",
-   "status": "New"
-  },
-  {
-   "qtr": "December 2025",
-   "date": "2026-01-30",
-   "time": "14:39:26",
-   "status": "New"
-  },
-  {
-   "qtr": "March 2026",
-   "date": "2026-04-30",
-   "time": "15:31:51",
+   "qtr": "September 2026",
+   "date": "2026-10-30",
+   "time": "19:37:16",
    "status": "New"
   },
   {
@@ -1249,9 +1219,39 @@
    "status": "New"
   },
   {
-   "qtr": "September 2026",
-   "date": "2026-10-30",
-   "time": "19:37:16",
+   "qtr": "March 2026",
+   "date": "2026-04-30",
+   "time": "15:31:51",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2025",
+   "date": "2026-01-30",
+   "time": "14:39:26",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2025",
+   "date": "2025-10-30",
+   "time": "12:21:08",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2025",
+   "date": "2025-07-28",
+   "time": "11:46:12",
+   "status": "New"
+  },
+  {
+   "qtr": "March 2025",
+   "date": "2025-04-29",
+   "time": "17:13:39",
+   "status": "New"
+  },
+  {
+   "qtr": "December 2024",
+   "date": "2025-01-24",
+   "time": "17:59:55",
    "status": "New"
   }
  ]
