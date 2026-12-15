@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
  "updated": "2026-12-15",
- "updated_at": "2026-12-15 18:38",
+ "updated_at": "2026-12-15 18:53",
  "company": "Dev Accelerator Ltd",
  "filings": [
   {
@@ -1245,6 +1245,24 @@
    "category": "Company Update",
    "subcategory": "Allotment of Equity Shares",
    "file": "abb19239-a8f6-4f66-9c50-9049d2328562.pdf"
+  },
+  {
+   "id": "639f42ec-a431-43e5-ab57-b78339b357f9",
+   "date": "2026-12-15",
+   "time": "18:51:33",
+   "headline": "The Exchange has received Disclosure under Regulation 31(1) and 31(2) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 on December 15, 2026 for Parth Shah, Rushit ....",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Disclosures under Reg. 31(1) and 31(2) of SEBI (SAST) Regulations, 2011",
+   "file": "639F42EC_A431_43E5_AB57_B78339B357F9_185127.pdf"
+  },
+  {
+   "id": "6c2f7d41-2901-45f9-a415-c87cdd15faf0",
+   "date": "2026-12-15",
+   "time": "18:52:52",
+   "headline": "The Exchange has received the Disclosures of reasons for encumbrance by promoter of listed companies under Reg. 31(1) read with Regulation 28(3) of SEBI (SAST) Regulations, 2011 on December ....",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Disclosures under Reg. 31(1) and 31(2) of SEBI (SAST) Regulations, 2011",
+   "file": "6C2F7D41_2901_45F9_A415_C87CDD15FAF0_185244.pdf"
   }
  ],
  "debt": [
@@ -1703,21 +1721,9 @@
  ],
  "igov": [
   {
-   "qtr": "September 2026",
-   "date": "2026-10-23",
-   "time": "12:41:14",
-   "status": "New"
-  },
-  {
-   "qtr": "June 2026",
-   "date": "2026-07-09",
-   "time": "16:55:32",
-   "status": "New"
-  },
-  {
-   "qtr": "March 2026",
-   "date": "2026-04-21",
-   "time": "18:25:56",
+   "qtr": "September 2025",
+   "date": "2025-10-29",
+   "time": "16:02:16",
    "status": "New"
   },
   {
@@ -1727,9 +1733,21 @@
    "status": "New"
   },
   {
-   "qtr": "September 2025",
-   "date": "2025-10-29",
-   "time": "16:02:16",
+   "qtr": "March 2026",
+   "date": "2026-04-21",
+   "time": "18:25:56",
+   "status": "New"
+  },
+  {
+   "qtr": "June 2026",
+   "date": "2026-07-09",
+   "time": "16:55:32",
+   "status": "New"
+  },
+  {
+   "qtr": "September 2026",
+   "date": "2026-10-23",
+   "time": "12:41:14",
    "status": "New"
   }
  ]
