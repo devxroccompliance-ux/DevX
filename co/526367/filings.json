@@ -1,7 +1,7 @@
 {
  "scrip": "526367",
  "updated": "2026-12-15",
- "updated_at": "2026-12-15 14:23",
+ "updated_at": "2026-12-15 14:38",
  "company": "Ganesh Housing Ltd-$",
  "filings": [
   {
@@ -903,6 +903,15 @@
    "category": "Company Update",
    "subcategory": "Newspaper Publication",
    "file": "4f2e4afa-b36f-4e51-aa4a-4e6875c541ef.pdf"
+  },
+  {
+   "id": "669f5d23-cde2-4f15-bb6b-34148a6a44a7",
+   "date": "2026-12-15",
+   "time": "14:37:14",
+   "headline": "Newspaper Publication of Corrigendum to the Advertisement published on December 14, 2026",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "285525bd-be05-4af2-a82a-3d823de1e690.pdf"
   }
  ],
  "debt": [],
@@ -1025,9 +1034,9 @@
    "status": "New"
   },
   {
-   "qtr": "09 Feb 2022",
-   "date": "2022-02-11",
-   "time": "15:22:56",
+   "qtr": "December 2021",
+   "date": "2022-03-22",
+   "time": "20:28:26",
    "status": "New"
   },
   {
@@ -1037,9 +1046,9 @@
    "status": "New"
   },
   {
-   "qtr": "December 2021",
-   "date": "2022-03-22",
-   "time": "20:28:26",
+   "qtr": "09 Feb 2022",
+   "date": "2022-02-11",
+   "time": "15:22:56",
    "status": "New"
   },
   {
