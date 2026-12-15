@@ -143,10 +143,10 @@ def mail_new(session, out):
         done = None
     allids = {i["id"] for k in LABEL for i in out.get(k, [])}
     if done is None:
-        with open(MAILED, "w", encoding="utf-8") as f:
-            json.dump(sorted(allids), f)
-        print("Circular e-mails are on. Existing circulars noted; only new ones will be mailed.")
-        return
+        # first run: older circulars are only noted; the last 7 days are mailed so that nothing recent is missed
+        recent = (date.today() - timedelta(days=7)).isoformat()
+        done = {i["id"] for k in LABEL for i in out.get(k, []) if i["date"] < recent}
+        print("Circular e-mails are on. Circulars older than 7 days noted; the recent ones are mailed now.")
     fresh = [(k, i) for k in LABEL for i in out.get(k, []) if i["id"] not in done]
     if not fresh:
         return
@@ -219,3 +219,58 @@ def test_mail(day="2026-12-02"):
         return
     res = send_circulars(session, [(src, i) for i in pick], cfg, "TEST - ")
     print("Test circular e-mail sent: %d circular(s), %d PDF(s) (source %s)." % (res + (src.upper(),)))
+def run(force=False):
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            prev = json.load(f)
+    except Exception:
+        prev = {}
+    try:
+        age = (datetime.now() - datetime.strptime(prev.get("updated_at", ""), "%Y-%m-%d %H:%M")).total_seconds() / 60
+    except ValueError:
+        age = 10 ** 6
+    if not force and age < 30:
+        return
+    session = requests.Session()
+    out, errors, cutoff = {}, [], (date.today() - timedelta(days=KEEP_DAYS)).isoformat()
+    for key, fn in (("bse", fetch_bse), ("nse", fetch_nse), ("sebi", fetch_sebi)):
+        try:
+            items = [i for i in fn(session) if i["date"] >= cutoff]
+            seen, uniq = set(), []
+            for i in sorted(items, key=lambda x: x["date"], reverse=True):
+                if i["id"] not in seen:
+                    seen.add(i["id"])
+                    uniq.append(i)
+            out[key] = uniq[:300]
+            print("Circulars %s: %d" % (key, len(uniq)))
+        except Exception as exc:
+            out[key] = prev.get(key, [])
+            errors.append("%s: %s" % (key, exc))
+        time.sleep(1)
+    for e in errors:
+        print("Circulars skipped - " + e)
+        try:
+            import fetch_filings as F
+            F.alert_once("circ-" + e.split(":")[0], "Dev Accelerator Limited - Circular check problem: %s" % e.split(":")[0].upper(),
+                         "The automatic check of %s circulars could not read the website today:\n\n%s\n\nPlease look at the %s circulars page yourself until this is fixed." % (e.split(":")[0].upper(), e[:400], e.split(":")[0].upper()))
+        except Exception:
+            pass
+    out["errors"] = errors
+    try:
+        mail_new(session, out)
+    except Exception as exc:
+        print("Circular e-mail skipped: %s" % exc)
+    same = all(prev.get(k) == out[k] for k in out)
+    if same and age < 240:
+        return
+    out["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    try:   # auto_update.bat only uploads filings.json, so this file is uploaded here
+        import subprocess
+        subprocess.run(["git", "add", OUT], timeout=60)
+        if subprocess.run(["git", "diff", "--cached", "--quiet", "--", OUT], timeout=60).returncode != 0:
+            subprocess.run(["git", "commit", "-m", "Update circulars.json", "--", OUT], timeout=60)
+            subprocess.run(["git", "push"], timeout=120)
+    except Exception as exc:
+        print("Circulars not uploaded: %s" % exc)

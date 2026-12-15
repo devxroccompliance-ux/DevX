@@ -343,6 +343,25 @@ def send_mail(cfg, subject, body, html=None, attachments=None):
 
 
 ANNOUNCED = "announced.json"
+ALERTS = "alerts.json"
+
+
+def alert_once(key, subject, text):
+    """tell the owner by e-mail when something stops working - at most once a day per problem"""
+    try:
+        with open(ALERTS, encoding="utf-8") as fh:
+            st = json.load(fh)
+    except Exception:
+        st = {}
+    today = datetime.now().strftime("%Y-%m-%d")
+    if st.get(key) == today:
+        return
+    with open(MAIL_CFG, encoding="utf-8") as fh:
+        cfg = json.load(fh)
+    send_mail(cfg, subject, text)
+    st[key] = today
+    with open(ALERTS, "w", encoding="utf-8") as fh:
+        json.dump(st, fh)
 
 
 def _fetch_pdf(session, it):
@@ -666,6 +685,10 @@ if __name__ == "__main__":
         circulars.run(force="--test-circulars" in sys.argv)
     except Exception as exc:
         print("Circulars skipped: %s" % exc, file=sys.stderr)
+        try:
+            alert_once("circ-crash", "Dev Accelerator Limited - Circular check stopped", "The automatic circular check failed with this error:\n\n%s" % exc)
+        except Exception:
+            pass
     try:
         weekly_backup(force="--test-backup" in sys.argv)
     except Exception as exc:
