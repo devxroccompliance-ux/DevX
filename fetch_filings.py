@@ -399,6 +399,18 @@ def notify_general(cfg, filings, debt, test=False):
         return
     if not test:
         fresh = sorted([(k, it) for k, it in items if k not in done], key=lambda x: (x[1].get("date", ""), x[1].get("time", "")))
+    # the same document is often filed under both the equity and the debt scrip: mail it once
+    sig = lambda it: it.get("file") or (it.get("date"), it.get("time"), it.get("headline"))
+    seen, uniq = set(), []
+    for k, it in fresh:
+        s = sig(it)
+        if s in seen:
+            continue
+        seen.add(s)
+        uniq.append((k, it))
+    dupes = [k for k, _ in fresh if k not in {x[0] for x in uniq}]
+    fresh_all = list(fresh)
+    fresh = uniq
     if not fresh:
         return
     session = requests.Session()
@@ -431,7 +443,7 @@ def notify_general(cfg, filings, debt, test=False):
         print("Announcement e-mail not sent (will retry next run): %s" % exc, file=sys.stderr)
         return
     if not test:
-        done.update(k for k, _ in fresh)
+        done.update(k for k, _ in fresh_all)
         with open(ANNOUNCED, "w", encoding="utf-8") as f:
             json.dump(sorted(done), f)
     print("Announcement e-mail sent (%d announcement(s), %d PDF(s))." % (len(rows), len(atts)))
