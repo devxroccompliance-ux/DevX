@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
  "updated": "2026-12-15",
- "updated_at": "2026-12-15 19:08",
+ "updated_at": "2026-12-15 19:23",
  "company": "Dev Accelerator Ltd",
  "filings": [
   {
@@ -1263,6 +1263,15 @@
    "category": "Insider Trading / SAST",
    "subcategory": "Disclosures under Reg. 31(1) and 31(2) of SEBI (SAST) Regulations, 2011",
    "file": "6C2F7D41_2901_45F9_A415_C87CDD15FAF0_185244.pdf"
+  },
+  {
+   "id": "d4434cd8-9899-41c3-9223-d4a48a0365b3",
+   "date": "2026-12-15",
+   "time": "19:19:00",
+   "headline": "Intimation under Regulation 30 and 30A of SEBI Listing Regulations.",
+   "category": "Others",
+   "subcategory": "",
+   "file": "02af42c6-2a36-4ae8-85aa-88cda0ddcafc.pdf"
   }
  ],
  "debt": [
@@ -1654,6 +1663,16 @@
    "category": "Company Update",
    "subcategory": "Allotment of Equity Shares",
    "file": "abb19239-a8f6-4f66-9c50-9049d2328562.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "c764e917-44af-4f41-848c-9c7104daa2ad",
+   "date": "2026-12-15",
+   "time": "19:19:00",
+   "headline": "Intimation under Regulation 30 and 30A of SEBI Listing Regulations.",
+   "category": "Others",
+   "subcategory": "",
+   "file": "02af42c6-2a36-4ae8-85aa-88cda0ddcafc.pdf",
    "scrip": "978033"
   }
  ],
