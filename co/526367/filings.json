@@ -1,7 +1,7 @@
 {
  "scrip": "526367",
  "updated": "2026-12-15",
- "updated_at": "2026-12-15 14:38",
+ "updated_at": "2026-12-15 14:53",
  "company": "Ganesh Housing Ltd-$",
  "filings": [
   {
@@ -912,6 +912,15 @@
    "category": "Company Update",
    "subcategory": "Newspaper Publication",
    "file": "285525bd-be05-4af2-a82a-3d823de1e690.pdf"
+  },
+  {
+   "id": "c35fc26b-fe98-44c1-9176-d7be52ca29ed",
+   "date": "2026-12-15",
+   "time": "14:44:47",
+   "headline": "Publication of Newspaper Advertisements - Special Window for transfer and dematerialisation of physical equity shares",
+   "category": "Company Update",
+   "subcategory": "Newspaper Publication",
+   "file": "40a2c2e1-2644-469f-8433-8eca592082a5.pdf"
   }
  ],
  "debt": [],
@@ -1034,9 +1043,9 @@
    "status": "New"
   },
   {
-   "qtr": "December 2021",
-   "date": "2022-03-22",
-   "time": "20:28:26",
+   "qtr": "09 Feb 2022",
+   "date": "2022-02-11",
+   "time": "15:22:56",
    "status": "New"
   },
   {
@@ -1046,9 +1055,9 @@
    "status": "New"
   },
   {
-   "qtr": "09 Feb 2022",
-   "date": "2022-02-11",
-   "time": "15:22:56",
+   "qtr": "December 2021",
+   "date": "2022-03-22",
+   "time": "20:28:26",
    "status": "New"
   },
   {
