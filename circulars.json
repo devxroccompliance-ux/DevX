@@ -1,6 +1,12 @@
 {
  "bse": [
   {
+   "id": "bse-20261215-41",
+   "date": "2026-12-15",
+   "title": "XBRL based filing of disclosures under Regulation 13(3) and Regulation 50 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 (SEBI LODR Regulations)",
+   "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261215-41/20261215-41.pdf"
+  },
+  {
    "id": "bse-20261214-52",
    "date": "2026-12-14",
    "title": "Suspension of trading in Listed Companies having fundamental issues relating to their existence, financial position, performance, ownership and governance",
@@ -258,5 +264,5 @@
   }
  ],
  "errors": [],
- "updated_at": "2026-12-15 18:38"
+ "updated_at": "2026-12-15 19:08"
 }
