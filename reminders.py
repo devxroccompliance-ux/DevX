@@ -173,7 +173,42 @@ def build(j, today):
             for key, name in (("dq50", "Regulation 50 - Prior Intimation of Board Meeting"), ("dq52", "Regulation 52(1) - Financial Results"),
                               ("dq54", "Regulation 54 - Asset Cover Details"), ("dq527", "Regulation 52(7) - Utilization of issue proceeds")):
                 items.append({"name": name + tag, "period": per, "due": stat, "filed": fq.get(key)})
+    items.extend(manual_items(today))
     return items
+
+
+def manual_items(today):
+    """items the team enters by hand in the dashboard (NSDL, Reconciliation of share capital, and any Reg 60/57 date typed there).
+    Read from the shared register; if it cannot be read nothing is guessed - no false 'overdue'."""
+    st = F.shared_state()
+    if not st:
+        print("Reminders: shared register not readable - manual items (NSDL, Reconciliation) skipped this time.")
+        return []
+    data = ((st.get("data") or {}).get(st.get("active") or "devx")) or (st.get("data") or {}).get("devx") or {}
+    subs = data.get("subs") or {}
+    out = []
+    insts = data.get("instruments") or [{"id": "i1", "isin": "INE0VOV07051", "from": "2026-08", "to": "2029-08", "day57": 30}]
+    for ins in insts:
+        y, m = int(ins["from"][:4]), int(ins["from"][5:7])
+        tag = " (%s)" % ins["isin"] if len(insts) > 1 else ""
+        while date(y, m, 1) <= today + timedelta(days=AHEAD_DAYS):
+            mid = "%04d-%02d" % (y, m)
+            if mid > ins.get("to", "9999-99"):
+                break
+            day = min(int(ins.get("day57") or 30), eom(y, m).day)
+            sid = "debt-%s-nsdl-%s" % (ins["id"], mid)
+            out.append({"name": "NSDL - Updation of Interest Payment" + tag, "period": "%s %d" % (F.MONTHS[m - 1], y),
+                        "due": date(y, m, day), "filed": d(subs.get(sid) or "")})
+            m += 1
+            if m > 12:
+                y, m = y + 1, 1
+    for qe in quarter_ends(today):
+        fy = "%d-%02d" % (qe.year if qe.month > 3 else qe.year - 1, (qe.year if qe.month > 3 else qe.year - 1) % 100 + 1)
+        qn = {6: 1, 9: 2, 12: 3, 3: 4}[qe.month]
+        sid = "%s-q%d-recon" % (fy, qn)
+        out.append({"name": "Regulation 76 (DP) - Reconciliation of Share Capital Audit Report", "period": "Quarter ended %s %d" % (QNAMES[qe.month], qe.year),
+                    "due": qe + timedelta(days=30), "filed": d(subs.get(sid) or "")})
+    return out
 
 
 def due_list(items, today):
@@ -190,7 +225,7 @@ def due_list(items, today):
 
 
 def stream_of(r):
-    return "Debt" if r["name"].startswith(("Regulation 60", "Regulation 57", "Regulation 50", "Regulation 52", "Regulation 54")) else "Equity"
+    return "Debt" if r["name"].startswith(("Regulation 60", "Regulation 57", "Regulation 50", "Regulation 52", "Regulation 54", "NSDL")) else "Equity"
 
 
 def recent_filed(j, today, days=7):
