@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
  "updated": "2026-12-16",
- "updated_at": "2026-12-16 12:08",
+ "updated_at": "2026-12-16 12:38",
  "company": "Dev Accelerator Ltd",
  "filings": [
   {
@@ -1272,6 +1272,15 @@
    "category": "Others",
    "subcategory": "",
    "file": "02af42c6-2a36-4ae8-85aa-88cda0ddcafc.pdf"
+  },
+  {
+   "id": "0be8b84d-c54a-4c2c-86fe-e849fa11bd6d",
+   "date": "2026-12-16",
+   "time": "12:25:59",
+   "headline": "The Exchange has received the disclosure under Regulation 29(1) of SEBI (Substantial Acquisition of Shares & Takeovers) Regulations, 2011 for Catalyst Trusteeship Ltd",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Disclosures under Reg. 29(1) of SEBI (SAST) Regulations, 2011",
+   "file": "0BE8B84D_C54A_4C2C_86FE_E849FA11BD6D_122553.pdf"
   }
  ],
  "debt": [
