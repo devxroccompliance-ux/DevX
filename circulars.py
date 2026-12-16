@@ -143,10 +143,14 @@ def mail_new(session, out):
         done = None
     allids = {i["id"] for k in LABEL for i in out.get(k, [])}
     if done is None:
-        # first run: older circulars are only noted; the last 7 days are mailed so that nothing recent is missed
-        recent = (date.today() - timedelta(days=7)).isoformat()
-        done = {i["id"] for k in LABEL for i in out.get(k, []) if i["date"] < recent}
-        print("Circular e-mails are on. Circulars older than 7 days noted; the recent ones are mailed now.")
+        done = set()
+    # only genuinely new circulars (dated today or yesterday) are e-mailed; anything older is silently noted - no back-dated e-mails
+    recent = (date.today() - timedelta(days=1)).isoformat()
+    old = {i["id"] for k in LABEL for i in out.get(k, []) if i["date"] < recent}
+    if old - done:
+        done |= old
+        with open(MAILED, "w", encoding="utf-8") as f:
+            json.dump(sorted(done), f)
     fresh = [(k, i) for k in LABEL for i in out.get(k, []) if i["id"] not in done]
     if not fresh:
         return
