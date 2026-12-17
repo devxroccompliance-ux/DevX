@@ -165,16 +165,16 @@
    "url": "https://nsearchives.nseindia.in/web/circular/2026-10/NSE_Circular_08102026_07_20261008170858.pdf"
   },
   {
-   "id": "nse-debt-2026-10-08-Exemption from the requirement of mandatory merchant banker ",
-   "date": "2026-10-08",
-   "title": "Exemption from the requirement of mandatory merchant banker appointment for debt issued through private placement by certain listed issuers",
-   "url": "https://nsearchives.nseindia.in/web/circular/2026-10/NSE_Circular_08102026_06_20261008170421.pdf"
-  },
-  {
    "id": "nse-debt-2026-10-08-Review of provisions related to International Securities Ide",
    "date": "2026-10-08",
    "title": "Review of provisions related to International Securities Identification Number (ISIN) for debt securities issued on private placement basis",
    "url": "https://nsearchives.nseindia.in/web/circular/2026-10/NSE_Circular_07102026_05_20261008165054.pdf"
+  },
+  {
+   "id": "nse-debt-2026-10-08-Exemption from the requirement of mandatory merchant banker ",
+   "date": "2026-10-08",
+   "title": "Exemption from the requirement of mandatory merchant banker appointment for debt issued through private placement by certain listed issuers",
+   "url": "https://nsearchives.nseindia.in/web/circular/2026-10/NSE_Circular_08102026_06_20261008170421.pdf"
   },
   {
    "id": "nse-equity-2026-08-25-Framework for Calculation of Net Distributable Cash Flows fo",
@@ -264,5 +264,5 @@
   }
  ],
  "errors": [],
- "updated_at": "2026-12-17 15:23"
+ "updated_at": "2026-12-17 16:23"
 }
