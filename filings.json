@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
  "updated": "2026-12-18",
- "updated_at": "2026-12-18 10:53",
+ "updated_at": "2026-12-18 11:07",
  "company": "Dev Accelerator Ltd",
  "filings": [
   {
@@ -1686,15 +1686,23 @@
   }
  ],
  "debt_scrips": [
-  "978033"
+  "978033",
+  "978499"
  ],
  "debt_map": {
-  "INE0VOV07051": "978033"
+  "INE0VOV07051": "978033",
+  "INE0VOV07069": "978499"
  },
  "debt_inst": [
   {
    "isin": "INE0VOV07051",
    "scrip": "978033"
+  },
+  {
+   "isin": "INE0VOV07069",
+   "scrip": "978499",
+   "from": "2027-01",
+   "to": "2029-12"
   }
  ],
  "shp": [
