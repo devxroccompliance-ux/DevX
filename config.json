@@ -1,5 +1,6 @@
 {
  "debt": [
-  {"isin": "INE0VOV07051", "scrip": "978033"}
+  {"isin": "INE0VOV07051", "scrip": "978033"},
+  {"isin": "INE0VOV07069", "scrip": "978499", "from": "2027-01", "to": "2029-12"}
  ]
 }
