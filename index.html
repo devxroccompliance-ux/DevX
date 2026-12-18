@@ -3251,6 +3251,9 @@ td.sr{width:44px; font-family:var(--fm); font-size:12px; color:var(--muted)}
     var combos = [];
     insList.forEach(function (ins) {
       if (S.dqIsin && S.dqIsin !== 'all' && S.dqIsin !== ins.id) return;
+      /* a series' quarterly items start with the quarter that ends the month before its first month (Jan 2027 -> quarter ended December 2026) */
+      var qm = q.end.getUTCFullYear() * 12 + q.end.getUTCMonth(), fm = parseInt((ins.from || '2000-01').slice(0, 4), 10) * 12 + parseInt((ins.from || '2000-01').slice(5, 7), 10) - 1;
+      if (ins.from > DEBT_FROM && qm < fm - 1) return;
       items.forEach(function (it) { combos.push({ it: it, ins: ins }); });
     });
 
