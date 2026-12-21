@@ -164,8 +164,11 @@ def build(j, today):
             m += 1
             if m > 12:
                 y, m = y + 1, 1
+        # a series that was listed later starts with the quarter that ends the month before its first month (from 2027-01 -> Dec 2026 quarter)
+        fy_, fm_ = int(first[:4]), int(first[5:7])
+        series_start = eom(fy_ - (fm_ == 1), 12 if fm_ == 1 else fm_ - 1)
         for qe in quarter_ends(today):
-            if qe < date(2026, 9, 30):
+            if qe < date(2026, 9, 30) or (first > "2026-08" and qe < series_start):
                 continue
             stat = qe + timedelta(days=60 if qe.month == 3 else 45)
             fq = debt_filed_q(rows, qe)
