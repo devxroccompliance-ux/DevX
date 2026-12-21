@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
  "updated": "2026-12-21",
- "updated_at": "2026-12-21 18:38",
+ "updated_at": "2026-12-21 18:53",
  "company": "Dev Accelerator Ltd",
  "filings": [
   {
@@ -1281,6 +1281,15 @@
    "category": "Insider Trading / SAST",
    "subcategory": "Disclosures under Reg. 29(1) of SEBI (SAST) Regulations, 2011",
    "file": "0BE8B84D_C54A_4C2C_86FE_E849FA11BD6D_122553.pdf"
+  },
+  {
+   "id": "84f6d96e-7dc5-4f5b-bc8c-15ca29c84b35",
+   "date": "2026-12-21",
+   "time": "18:39:43",
+   "headline": "Press Release dated December 21, 2026",
+   "category": "Company Update",
+   "subcategory": "Press Release / Media Release",
+   "file": "30d8c1b6-624f-4da4-85fb-f3b4d6451f9f.pdf"
   }
  ],
  "debt": [
@@ -1683,6 +1692,26 @@
    "subcategory": "",
    "file": "02af42c6-2a36-4ae8-85aa-88cda0ddcafc.pdf",
    "scrip": "978033"
+  },
+  {
+   "id": "1e7df360-6139-44e5-ae86-505d199e6672",
+   "date": "2026-12-21",
+   "time": "18:39:43",
+   "headline": "Press Release dated December 21, 2026",
+   "category": "Company Update",
+   "subcategory": "Press Release / Media Release",
+   "file": "30d8c1b6-624f-4da4-85fb-f3b4d6451f9f.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "9dcd52d3-db7f-4c23-86fe-19ae5f65c668",
+   "date": "2026-12-21",
+   "time": "18:39:43",
+   "headline": "Press Release dated December 21, 2026",
+   "category": "Company Update",
+   "subcategory": "Press Release / Media Release",
+   "file": "30d8c1b6-624f-4da4-85fb-f3b4d6451f9f.pdf",
+   "scrip": "978499"
   }
  ],
  "debt_scrips": [
