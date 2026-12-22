@@ -263,6 +263,8 @@
    "url": "https://www.sebi.gov.in/legal/master-circulars/sep-2026/master-circular-for-debenture-trustees_104743.html"
   }
  ],
- "errors": [],
- "updated_at": "2026-12-21 19:23"
+ "errors": [
+  "nse: HTTPSConnectionPool(host='www.nseindia.in', port=443): Read timed out. (read timeout=40)"
+ ],
+ "updated_at": "2026-12-22 10:39"
 }
