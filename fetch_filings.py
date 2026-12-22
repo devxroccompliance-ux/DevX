@@ -346,6 +346,36 @@ ANNOUNCED = "announced.json"
 ALERTS = "alerts.json"
 
 
+def source_watch(errs, hours=3):
+    """errs = {source: [error, ...]}. A single slow/failed read is normal (the websites time out now and then) and is retried at the next run;
+    the owner is e-mailed only when a source has been failing for `hours` hours in a row."""
+    try:
+        with open(ALERTS, encoding="utf-8") as fh:
+            st = json.load(fh)
+    except Exception:
+        st = {}
+    now = datetime.now()
+    for src, lst in errs.items():
+        key = "since-" + src
+        if not lst:
+            st.pop(key, None)
+            continue
+        first = st.get(key)
+        try:
+            first_dt = datetime.strptime(first, "%Y-%m-%d %H:%M")
+        except Exception:
+            first_dt = now
+            st[key] = now.strftime("%Y-%m-%d %H:%M")
+        if (now - first_dt).total_seconds() >= hours * 3600:
+            with open(ALERTS, "w", encoding="utf-8") as fh:
+                json.dump(st, fh)
+            alert_once("circ-" + src, "Dev Accelerator Limited - Circular check problem: %s" % src.upper(),
+                       "The automatic check of %s circulars has not worked since %s (more than %d hours):\n\n%s\n\nPlease look at the %s circulars page yourself until this is fixed."
+                       % (src.upper(), first_dt.strftime("%d-%m-%Y %H:%M"), hours, lst[0][:300], src.upper()))
+    with open(ALERTS, "w", encoding="utf-8") as fh:
+        json.dump(st, fh)
+
+
 def alert_once(key, subject, text):
     """tell the owner by e-mail when something stops working - at most once a day per problem"""
     try:

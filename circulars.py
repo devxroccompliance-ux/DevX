@@ -239,7 +239,17 @@ def run(force=False):
     out, errors, cutoff = {}, [], (date.today() - timedelta(days=KEEP_DAYS)).isoformat()
     for key, fn in (("bse", fetch_bse), ("nse", fetch_nse), ("sebi", fetch_sebi)):
         try:
-            items = [i for i in fn(session) if i["date"] >= cutoff]
+            last = None
+            for attempt in range(3):          # a slow website is normal: try again before calling it a failure
+                try:
+                    items = [i for i in fn(session) if i["date"] >= cutoff]
+                    last = None
+                    break
+                except Exception as exc:
+                    last = exc
+                    time.sleep(8 * (attempt + 1))
+            if last is not None:
+                raise last
             seen, uniq = set(), []
             for i in sorted(items, key=lambda x: x["date"], reverse=True):
                 if i["id"] not in seen:
@@ -253,12 +263,11 @@ def run(force=False):
         time.sleep(1)
     for e in errors:
         print("Circulars skipped - " + e)
-        try:
-            import fetch_filings as F
-            F.alert_once("circ-" + e.split(":")[0], "Dev Accelerator Limited - Circular check problem: %s" % e.split(":")[0].upper(),
-                         "The automatic check of %s circulars could not read the website today:\n\n%s\n\nPlease look at the %s circulars page yourself until this is fixed." % (e.split(":")[0].upper(), e[:400], e.split(":")[0].upper()))
-        except Exception:
-            pass
+    try:
+        import fetch_filings as F
+        F.source_watch({k: [x for x in errors if x.startswith(k + ":")] for k in ("bse", "nse", "sebi")})
+    except Exception:
+        pass
     out["errors"] = errors
     try:
         mail_new(session, out)
