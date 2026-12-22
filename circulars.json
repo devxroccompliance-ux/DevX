@@ -203,10 +203,10 @@
    "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-periodic-reporting-format-for-credit-rating-agencies_106293.html"
   },
   {
-   "id": "sebi-https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Extension%20of%20timelines%20for%20compliance_p.pdf",
+   "id": "sebi-https://www.sebi.gov.in/legal/circulars/dec-2026/extension-of-timelines-for-compliance-with-the-implementation-of-separate-business-unit-and-the-revised-half-yearly-report-submission-_106170.html",
    "date": "2026-12-09",
    "title": "Circular: Extension of timelines for compliance with the implementation of Separate Business Unit and the revised Half Yearly Report submission.",
-   "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Extension%20of%20timelines%20for%20compliance_p.pdf"
+   "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/extension-of-timelines-for-compliance-with-the-implementation-of-separate-business-unit-and-the-revised-half-yearly-report-submission-_106170.html"
   },
   {
    "id": "sebi-https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-threshold-for-unitholder-approval-for-conversion-of-private-listed-invit-into-public-invit-and-review-of-framework-related-to-exit-offer-in-case-of-change-in-sponsor-for-invits_84285.html",
@@ -269,8 +269,6 @@
    "url": "https://www.sebi.gov.in/legal/master-circulars/sep-2026/master-circular-for-debenture-trustees_104743.html"
   }
  ],
- "errors": [
-  "sebi: no SEBI items found"
- ],
- "updated_at": "2026-12-22 12:24"
+ "errors": [],
+ "updated_at": "2026-12-22 13:08"
 }
