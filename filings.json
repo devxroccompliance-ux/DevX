@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
- "updated": "2026-12-22",
- "updated_at": "2026-12-22 16:08",
+ "updated": "2026-12-23",
+ "updated_at": "2026-12-23 12:51",
  "company": "Dev Accelerator Ltd",
  "filings": [
   {
@@ -1712,6 +1712,16 @@
    "subcategory": "Press Release / Media Release",
    "file": "30d8c1b6-624f-4da4-85fb-f3b4d6451f9f.pdf",
    "scrip": "978499"
+  },
+  {
+   "id": "357f0f68-b328-4b56-be33-a61f5b745aa1",
+   "date": "2026-12-23",
+   "time": "12:17:17",
+   "headline": "Payment of Interest to all the Non Convertible Debentures Holders.",
+   "category": "Others",
+   "subcategory": "Reg. 57 (1) - Certificate of interest payment/Principal in case of NCD",
+   "file": "b1dde4ce-158c-4fb6-af92-b2e9d8bb1496.pdf",
+   "scrip": "978033"
   }
  ],
  "debt_scrips": [
