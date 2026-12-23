@@ -14,7 +14,13 @@ import time
 from email.message import EmailMessage
 from datetime import date, datetime, timedelta
 
-import requests
+try:
+    import requests
+except ImportError:      # the PC's Python lost its 'requests' package (e.g. after a Python update): install it by itself, once
+    import subprocess
+    print("Installing the missing 'requests' package ...")
+    subprocess.call([sys.executable, "-m", "pip", "install", "--user", "--quiet", "requests"])
+    import requests
 
 SCRIP = os.environ.get("SCRIP", "544513")      # Dev Accelerator Limited
 DAYS_BACK = int(os.environ.get("DAYS_BACK", "500"))      # first run / new debt scrip: read this far back
