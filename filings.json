@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
  "updated": "2026-12-23",
- "updated_at": "2026-12-23 12:51",
+ "updated_at": "2026-12-23 13:08",
  "company": "Dev Accelerator Ltd",
  "filings": [
   {
@@ -1290,6 +1290,15 @@
    "category": "Company Update",
    "subcategory": "Press Release / Media Release",
    "file": "30d8c1b6-624f-4da4-85fb-f3b4d6451f9f.pdf"
+  },
+  {
+   "id": "056d58db-b40f-45ff-9316-72d118a23597",
+   "date": "2026-12-23",
+   "time": "12:58:40",
+   "headline": "Monthly Newsletter - November 2026 Edition",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "a955a8d1-cc46-4a0d-98d6-6f4445978d93.pdf"
   }
  ],
  "debt": [
@@ -1722,6 +1731,26 @@
    "subcategory": "Reg. 57 (1) - Certificate of interest payment/Principal in case of NCD",
    "file": "b1dde4ce-158c-4fb6-af92-b2e9d8bb1496.pdf",
    "scrip": "978033"
+  },
+  {
+   "id": "c59af083-1014-471e-86c5-728d19aea69a",
+   "date": "2026-12-23",
+   "time": "12:58:40",
+   "headline": "Monthly Newsletter - November 2026 Edition",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "a955a8d1-cc46-4a0d-98d6-6f4445978d93.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "fcb035e5-80fc-4199-9805-89e7daf83d54",
+   "date": "2026-12-23",
+   "time": "12:58:40",
+   "headline": "Monthly Newsletter - November 2026 Edition",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "a955a8d1-cc46-4a0d-98d6-6f4445978d93.pdf",
+   "scrip": "978499"
   }
  ],
  "debt_scrips": [
