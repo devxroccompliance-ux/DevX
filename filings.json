@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
- "updated": "2026-12-23",
- "updated_at": "2026-12-23 19:29",
+ "updated": "2026-12-24",
+ "updated_at": "2026-12-24 10:53",
  "company": "Dev Accelerator Ltd",
  "filings": [
   {
@@ -1299,6 +1299,15 @@
    "category": "Company Update",
    "subcategory": "General",
    "file": "a955a8d1-cc46-4a0d-98d6-6f4445978d93.pdf"
+  },
+  {
+   "id": "9cfd0256-d1c5-4038-98f4-df34f3a11ff0",
+   "date": "2026-12-23",
+   "time": "19:40:23",
+   "headline": "Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 - Capacity Addition",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "d4b6cb4f-b5d6-4648-b108-3f1965cf94d5.pdf"
   }
  ],
  "debt": [
@@ -1750,6 +1759,26 @@
    "category": "Company Update",
    "subcategory": "General",
    "file": "a955a8d1-cc46-4a0d-98d6-6f4445978d93.pdf",
+   "scrip": "978499"
+  },
+  {
+   "id": "29cf480d-fcbd-49b8-8295-6f7b2589159b",
+   "date": "2026-12-23",
+   "time": "19:40:23",
+   "headline": "Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 - Capacity Addition",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "d4b6cb4f-b5d6-4648-b108-3f1965cf94d5.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "c7cb1090-292f-4db5-9256-54055528dcad",
+   "date": "2026-12-23",
+   "time": "19:40:23",
+   "headline": "Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 - Capacity Addition",
+   "category": "Company Update",
+   "subcategory": "General",
+   "file": "d4b6cb4f-b5d6-4648-b108-3f1965cf94d5.pdf",
    "scrip": "978499"
   }
  ],
