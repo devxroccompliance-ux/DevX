@@ -1,7 +1,7 @@
 {
  "scrip": "526367",
  "updated": "2026-12-28",
- "updated_at": "2026-12-28 16:53",
+ "updated_at": "2026-12-28 17:08",
  "company": "Ganesh Housing Ltd-$",
  "filings": [
   {
@@ -921,6 +921,15 @@
    "category": "Company Update",
    "subcategory": "Newspaper Publication",
    "file": "40a2c2e1-2644-469f-8433-8eca592082a5.pdf"
+  },
+  {
+   "id": "470b6056-f2d8-41bb-9b96-c6870db00464",
+   "date": "2026-12-28",
+   "time": "17:02:24",
+   "headline": "Closure of Trading Window",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Closure of Trading Window",
+   "file": "f2e474f1-9ebe-4114-b437-a8cc99bca49c.pdf"
   }
  ],
  "debt": [],
