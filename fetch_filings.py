@@ -227,6 +227,10 @@ def period_for(lab, d):
     if "Regulation 57" in lab or "Regulation 60" in lab:
         return "%s %d" % (MONTHS[dt.month - 1], dt.year)
     ends = [date(dt.year - 1, 12, 31), date(dt.year, 3, 31), date(dt.year, 6, 30), date(dt.year, 9, 30), date(dt.year, 12, 31)]
+    if "Trading Window" in lab:
+        # the window is closed BEFORE the quarter ends (filed 24th-29th of the quarter-end month): the nearest quarter end is the one it belongs to
+        qe = min(ends + [date(dt.year + 1, 3, 31)], key=lambda e: abs((e - dt).days))
+        return "Quarter ended %s %d" % (MONTHS[qe.month - 1], qe.year)
     qe = max(e for e in ends if e < dt) if "Half Yearly" not in lab else max(e for e in ends if e < dt and e.month in (3, 9))
     if "Half Yearly" in lab:
         return "Half year ended %s %d" % (MONTHS[qe.month - 1], qe.year)
