@@ -1,7 +1,7 @@
 {
  "scrip": "544513",
  "updated": "2026-12-28",
- "updated_at": "2026-12-28 12:08",
+ "updated_at": "2026-12-28 12:23",
  "company": "Dev Accelerator Ltd",
  "filings": [
   {
@@ -1308,6 +1308,15 @@
    "category": "Company Update",
    "subcategory": "General",
    "file": "d4b6cb4f-b5d6-4648-b108-3f1965cf94d5.pdf"
+  },
+  {
+   "id": "ca5d6f5f-7d60-4e69-b638-90e9d1391490",
+   "date": "2026-12-28",
+   "time": "12:17:44",
+   "headline": "Closure of Trading Window",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Closure of Trading Window",
+   "file": "4b41fa5a-bafb-4f25-944c-babb29f03e36.pdf"
   }
  ],
  "debt": [
@@ -1779,6 +1788,26 @@
    "category": "Company Update",
    "subcategory": "General",
    "file": "d4b6cb4f-b5d6-4648-b108-3f1965cf94d5.pdf",
+   "scrip": "978499"
+  },
+  {
+   "id": "2335bea5-fa2b-4d01-b733-4f254643174d",
+   "date": "2026-12-28",
+   "time": "12:17:44",
+   "headline": "Closure of Trading Window",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Closure of Trading Window",
+   "file": "4b41fa5a-bafb-4f25-944c-babb29f03e36.pdf",
+   "scrip": "978033"
+  },
+  {
+   "id": "8a98b72c-7ae0-4f6c-bc9f-e19a1931a415",
+   "date": "2026-12-28",
+   "time": "12:17:44",
+   "headline": "Closure of Trading Window",
+   "category": "Insider Trading / SAST",
+   "subcategory": "Closure of Trading Window",
+   "file": "4b41fa5a-bafb-4f25-944c-babb29f03e36.pdf",
    "scrip": "978499"
   }
  ],
