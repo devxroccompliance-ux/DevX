@@ -111,6 +111,12 @@
  ],
  "nse": [
   {
+   "id": "nse-debt-2026-12-30-Filing of Annual Secretarial Compliance Report (ASCR) in XBR",
+   "date": "2026-12-30",
+   "title": "Filing of Annual Secretarial Compliance Report (ASCR) in XBRL format on NSE Electronic Application Processing System (NEAPS) platform",
+   "url": "https://nsearchives.nseindia.in/web/circular/2026-12/Filing_of_ASCR_20261230121648.pdf"
+  },
+  {
    "id": "nse-debt-2026-12-24-Introduction of Online Module for Refund/Release/Revocation/",
    "date": "2026-12-24",
    "title": "Introduction of Online Module for Refund/Release/Revocation/Renewal of Recovery Expense Fund (REF) Applications on NEAPS Portal",
@@ -264,5 +270,5 @@
   }
  ],
  "errors": [],
- "updated_at": "2026-12-30 12:23"
+ "updated_at": "2026-12-30 13:08"
 }
