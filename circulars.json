@@ -1,6 +1,12 @@
 {
  "bse": [
   {
+   "id": "bse-20261230-26",
+   "date": "2026-12-30",
+   "title": "Filing of Annual Secretarial Compliance Report (ASCR) in XBRL format on BSE Listing centre",
+   "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261230-26/20261230-26.pdf"
+  },
+  {
    "id": "bse-20261215-41",
    "date": "2026-12-15",
    "title": "XBRL based filing of disclosures under Regulation 13(3) and Regulation 50 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 (SEBI LODR Regulations)",
@@ -270,5 +276,5 @@
   }
  ],
  "errors": [],
- "updated_at": "2026-12-30 19:08"
+ "updated_at": "2026-12-31 10:53"
 }
